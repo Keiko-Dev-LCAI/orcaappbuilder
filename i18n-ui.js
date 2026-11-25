@@ -232,7 +232,16 @@ window.ORCAAPP_I18N = {
     lc_notes_ph: "Optional notes...",
     troubleshoot_badge: "🔧 TROUBLESHOOT",
     troubleshoot_title: "Fix a Problem",
-    troubleshoot_sub: "Pick a common issue below or describe your problem in plain English. The AI will walk you through exactly what's wrong and how to fix it.",
+    troubleshoot_sub: "Paste the live link or the file, then describe what went wrong. The checker runs the page. The AI only explains what it found.",
+    trouble_url_label: "Live link",
+    trouble_url_ph: "https://your-app.example",
+    trouble_code_label: "Or paste the file",
+    trouble_code_ph: "Paste the HTML or the script",
+    msg_need_link: "Paste the live link or the file. A sentence alone is not enough to find the bug.",
+    lc_browser_skip: "Browser pass did not run.",
+    lc_what_ran: "What ran",
+    lc_rescan_cleared: "Cleared since last scan",
+    lc_rescan_remain: "Still there",
     issue_1_title: "AIVM Not Working",
     issue_1_desc: "Getting \"invalid signature\" or authentication errors when trying to use AI",
     issue_2_title: "Railway Server Down",
@@ -257,7 +266,7 @@ window.ORCAAPP_I18N = {
     trouble_gotcha_p1: "This error appears even when your private key is perfectly valid. The real cause is a mismatch in the worker's public key format — the AIVM network sometimes returns a 33-byte compressed key instead of a 65-byte uncompressed key, and hardcoded DER headers only handle one format.",
     trouble_gotcha_p2: "The fix: In your Python server, detect the key length before building the DER header:",
     trouble_describe_title: "📝 Describe Your Problem",
-    trouble_describe_sub: "Don't see your issue above? Describe it here. Paste any error messages you're seeing.",
+    trouble_describe_sub: "Paste the link or the file. The description tells the checker what to look at first.",
     trouble_input_ph: "Describe what's happening and what you've already tried. Paste any error messages here. The more detail you give, the better the diagnosis.",
     trouble_diagnose_btn: "🔧 Diagnose My Problem",
     links_badge: "🔗 LINKS & ACCOUNTS",
@@ -3073,6 +3082,10 @@ window.applyI18n = function() {
   setHTML('trouble-gotcha-p2', 'trouble_gotcha_p2');
   set('trouble-describe-title', 'trouble_describe_title');
   set('trouble-describe-sub', 'trouble_describe_sub');
+  set('trouble-url-label', 'trouble_url_label');
+  setPh('trouble-url', 'trouble_url_ph');
+  set('trouble-code-label', 'trouble_code_label');
+  setPh('trouble-code', 'trouble_code_ph');
   setPh('trouble-input', 'trouble_input_ph');
   set('trouble-diagnose-btn', 'trouble_diagnose_btn');
   set('links-badge', 'links_badge'); set('links-title', 'links_title'); set('links-sub', 'links_sub');
