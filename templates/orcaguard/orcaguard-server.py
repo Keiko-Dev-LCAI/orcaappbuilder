@@ -33,24 +33,24 @@ VERIFIED_CONTRACTS = {
             "https://bridge.lightchain.ai/",
         ],
     },
-    # ── Lightchain official UniV2 / LCAI Swap stack (chain 9200) ─────────
+    # ── Lightchain UniV2-style contracts (chain 9200) ─────────
     "0x1f94c0a6cf48d3075f9713a79f87fa4eedaf7021": {
-        "name": "UniswapV2Router02 — Official LCAI Swap router",
+        "name": "UniswapV2Router02",
         "safe": True,
-        "note": "Official Lightchain UniV2-style router used by lightdex.app. Interacting via the official frontend is expected; always double-check the site is lightdex.app.",
-        "links": ["https://lightdex.app/", "https://mainnet.lightscan.app/address/0x1f94c0A6Cf48D3075f9713A79f87FA4eEdAF7021"],
+        "note": "A Uniswap-style router on Lightchain. Get native LCAI at the official bridge. Confirm the site in your wallet before you sign.",
+        "links": ["https://bridge.lightchain.ai/", "https://mainnet.lightscan.app/address/0x1f94c0A6Cf48D3075f9713A79f87FA4eEdAF7021"],
     },
     "0xba502917c3f7233f9100f9430f4048a224a7d8de": {
-        "name": "UniswapV2Factory — Official LCAI Swap factory",
+        "name": "UniswapV2Factory",
         "safe": True,
-        "note": "Official pair factory for Lightchain native DEX liquidity pools.",
-        "links": ["https://lightdex.app/", "https://mainnet.lightscan.app/address/0xBA502917c3F7233F9100f9430f4048a224A7D8DE"],
+        "note": "Pair factory for Uniswap-style pools on Lightchain.",
+        "links": ["https://bridge.lightchain.ai/", "https://mainnet.lightscan.app/address/0xBA502917c3F7233F9100f9430f4048a224A7D8DE"],
     },
     "0xebf97f16d843bfd9d9e6b1857b4c00d94ca7e2b2": {
-        "name": "WLCAI — Wrapped native LCAI (official)",
+        "name": "WLCAI — Wrapped native LCAI",
         "safe": True,
         "note": "Wrapped native LCAI used by UniV2-style pools on Lightchain. Native LCAI itself has no ERC-20 address.",
-        "links": ["https://mainnet.lightscan.app/address/0xeBf97f16d843bFD9d9E6B1857B4C00d94ca7e2B2", "https://lightdex.app/"],
+        "links": ["https://mainnet.lightscan.app/address/0xeBf97f16d843bFD9d9E6B1857B4C00d94ca7e2B2", "https://bridge.lightchain.ai/"],
     },
     # ── Community tokens (known-good, still use care) ───────────────────
     "0x93ed20e33e7c88cfa73348086ed1f2c7a2b50854": {
@@ -97,8 +97,6 @@ VERIFIED_CONTRACTS = {
 
 VERIFIED_SITES = {
     "lightchain.ai": {"name": "Lightchain AI — Official Site", "safe": True},
-    "lightdex.app": {"name": "LCAI Swap — Official native DEX", "safe": True},
-    "www.lightdex.app": {"name": "LCAI Swap — Official native DEX", "safe": True},
     "bridge.lightchain.ai": {"name": "Lightchain Bridge — Official", "safe": True},
     "workers.lightchain.ai": {"name": "Lightchain Worker Explorer — Official", "safe": True},
     "docs.lightchain.ai": {"name": "Lightchain Documentation — Official", "safe": True},
@@ -150,9 +148,9 @@ CoinGecko: (search LCAI)
 Official site: lightchain.ai
 
 WHERE TO BUY / GET LCAI SAFELY:
-1. Official native DEX (Lightchain Mainnet chain 9200): https://lightdex.app/ — LCAI Swap for native LCAI (gas + dApps). Bookmark only this domain.
+1. Native LCAI (Lightchain Mainnet chain 9200): ONLY https://bridge.lightchain.ai/ — the official bridge. Bookmark only this domain.
 2. ERC-20 LCAI on Ethereum: Uniswap app.uniswap.org — search by contract 0x9cA8530CA349c966Fe9ef903Df17a75B8A778927 only, never by name alone. Slippage ~1-2%.
-3. Bridge ERC-20 → native: ONLY https://bridge.lightchain.ai/ — after bridging, switch wallet to Lightchain Mainnet (9200). Native LCAI has NO contract address on Lightchain.
+3. Move ERC-20 to native LCAI on the same official bridge. After it arrives, switch the wallet to Lightchain Mainnet (9200). Native LCAI has NO contract address on Lightchain.
 4. CEXs (e.g. BitMart) only if they list the official contract — check CoinMarketCap markets. Withdraw network carefully.
 5. Any exchange that shows the exact contract 0x9cA8530CA349c966Fe9ef903Df17a75B8A778927 for the Ethereum token.
 
@@ -165,10 +163,10 @@ WHERE LCAI IS NOT LISTED (anything claiming LCAI there is a SCAM):
 - Any exchange not showing the official Ethereum contract address above (when claiming the ERC-20).
 
 Official / verified sites (ONLY trust these for LCAI / Lightchain tooling):
-- lightchain.ai, lightdex.app, bridge.lightchain.ai, workers.lightchain.ai
+- lightchain.ai, bridge.lightchain.ai, workers.lightchain.ai
 - docs.lightchain.ai, dao.lightchain.ai, forum.lightchain.ai, hub.lightchain.ai
 - mainnet.lightscan.app, deploy.lightchain.ai, chat.lightchain.ai
-- app.uniswap.org (ERC-20 only), filament.exchange (community DEX/forge — not the official LCAI Swap)
+- app.uniswap.org (ERC-20 only), filament.exchange (community forge)
 
 == COMMON CRYPTO SCAMS TO WATCH FOR ==
 
@@ -694,7 +692,7 @@ def quick_url_check(url: str) -> dict:
     if re.search(r'lightchain|lcai', domain) and domain not in VERIFIED_SITES:
         warnings.append("Looks Lightchain-related but is NOT on the official verified list")
     if re.search(r'lightdex|light-dex|lcai.?swap', domain) and domain not in VERIFIED_SITES:
-        warnings.append("Looks like the official DEX but is not lightdex.app — high phishing risk")
+        warnings.append("Looks like a swap site but is not an official lightchain.ai address — high phishing risk")
     if re.search(r'filament', domain) and domain not in VERIFIED_SITES:
         warnings.append("Looks Filament-related but is not filament.exchange")
     if re.search(r'uniswap', domain) and "uniswap.org" not in domain:
@@ -1250,7 +1248,7 @@ Be direct. Protect the user from loss."""
 URL: {url}
 Parsed domain: {_dom}
 
-Official Lightchain / LCAI tooling domains include (non-exhaustive): lightchain.ai and subdomains like bridge/docs/dao/workers/hub, lightdex.app, mainnet.lightscan.app. Official Uniswap is app.uniswap.org. Filament community is filament.exchange.
+Official Lightchain / LCAI tooling domains include (non-exhaustive): lightchain.ai and subdomains like bridge/docs/dao/workers/hub, mainnet.lightscan.app. Get native LCAI at bridge.lightchain.ai. Official Uniswap is app.uniswap.org. Filament community is filament.exchange.
 
 Check carefully for:
 - Typosquatting / lookalike domains (extra letters, numbers, wrong TLD)
@@ -1465,8 +1463,8 @@ Structure:
             "0x0000000071727de22e5e9d8baf0edac6f37da032": "ERC-4337 EntryPoint v0.7 (AA Bot)",
             "0x5ff137d4b0fdcd49dcd4dc17ae2aa8f821b42f34": "ERC-4337 EntryPoint v0.6 (AA Bot)",
             # Lightchain Mainnet (9200)
-            "0x1f94c0a6cf48d3075f9713a79f87fa4eedaf7021": "LCAI Swap / UniV2 Router (Lightchain)",
-            "0xba502917c3f7233f9100f9430f4048a224a7d8de": "LCAI Swap Factory (Lightchain)",
+            "0x1f94c0a6cf48d3075f9713a79f87fa4eedaf7021": "Uniswap-style router (Lightchain)",
+            "0xba502917c3f7233f9100f9430f4048a224a7d8de": "Uniswap-style factory (Lightchain)",
         }
 
         results = {
@@ -1682,7 +1680,7 @@ RULES you must follow:
 2. Base your verdict only on the data shown above. Do not invent facts.
 3. If data is missing or unavailable, acknowledge it and lean toward UNCLEAR.
 4. Be decisive when the evidence is strong — do not hedge if the data clearly points one way.
-5. Lightchain activity (LCAI Swap router, Filament, token transfers) counts the same as Ethereum DEX activity for bot patterns.
+5. Lightchain activity (the Lightchain router, Filament, token transfers) counts the same as Ethereum DEX activity for bot patterns.
 
 DEFINITIVE BOT signals — if any of these are present, verdict is BOT:
 - Address is a smart contract (deployed bytecode) on either chain
@@ -1690,7 +1688,7 @@ DEFINITIVE BOT signals — if any of these are present, verdict is BOT:
 - Nonce over 1000 with all activity concentrated on one or two routers
 
 LIKELY BOT signals:
-- Majority of transactions going to DEX routers (Uniswap, 1inch, SushiSwap, 0x, LCAI Swap) with no other activity
+- Majority of transactions going to DEX routers (Uniswap, 1inch, SushiSwap, 0x, the Lightchain router) with no other activity
 - High nonce (200+) with only swap/trade transactions
 
 Human signals:
@@ -1971,7 +1969,7 @@ Wallet: {address}
 Tokens:
 {token_list}
 
-Known-good Lightchain community tokens (do NOT call these scams if listed: KEIKO, WLCAI, official LCAI Swap / Filament infra) are already filtered out when possible.
+Known-good Lightchain community tokens (do NOT call these scams if listed: KEIKO, WLCAI, the Lightchain router, factory, or Filament infra) are already filtered out when possible.
 
 For each token:
 TOKEN: [chain] [name/symbol]

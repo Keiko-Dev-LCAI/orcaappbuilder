@@ -410,7 +410,7 @@
         <div id="urlOfficialBody"><p>Only connect your wallet to these official / verified domains:</p>
         <div style="display:grid;gap:8px;margin-top:12px">
           <div style="font-size:18px;color:var(--green)">✅ <a href="https://lightchain.ai" target="_blank" rel="noopener" style="color:var(--green)">lightchain.ai</a> — Official site</div>
-          <div style="font-size:18px;color:var(--green)">✅ <a href="https://lightdex.app/" target="_blank" rel="noopener" style="color:var(--green)">lightdex.app</a> — Official LCAI Swap (native)</div>
+          
           <div style="font-size:18px;color:var(--green)">✅ <a href="https://bridge.lightchain.ai" target="_blank" rel="noopener" style="color:var(--green)">bridge.lightchain.ai</a> — Official bridge</div>
           <div style="font-size:18px;color:var(--green)">✅ <a href="https://workers.lightchain.ai" target="_blank" rel="noopener" style="color:var(--green)">workers.lightchain.ai</a> — Worker explorer</div>
           <div style="font-size:18px;color:var(--green)">✅ <a href="https://dao.lightchain.ai" target="_blank" rel="noopener" style="color:var(--green)">dao.lightchain.ai</a> — Governance</div>
@@ -566,14 +566,14 @@
           <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:12px 14px"><div style="font-weight:700;color:#fff;margin-bottom:4px">3. Open only the official bridge</div><p style="margin:0">Go to <a href="https://bridge.lightchain.ai/" target="_blank" rel="noopener" style="color:var(--cyan)">bridge.lightchain.ai</a> — bookmark it. Do <strong>not</strong> use Google ads, Discord “support” links, or lookalike domains.</p></div>
           <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:12px 14px"><div style="font-weight:700;color:#fff;margin-bottom:4px">4. Bridge LCAI to Lightchain</div><p style="margin:0">Connect your wallet → choose LCAI from Ethereum to Lightchain → enter amount → approve if asked → confirm the bridge transaction. Wait until the bridge shows complete (can take several minutes).</p></div>
           <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:12px 14px"><div style="font-weight:700;color:#fff;margin-bottom:4px">5. Switch to Lightchain Mainnet (9200)</div><p style="margin:0">Add/switch network to Lightchain Mainnet in your wallet. You should see <strong style="color:#fff">native LCAI</strong> balance. Check on <a href="https://mainnet.lightscan.app" target="_blank" rel="noopener" style="color:var(--cyan)">mainnet.lightscan.app</a> if needed.</p></div>
-          <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:12px 14px"><div style="font-weight:700;color:#fff;margin-bottom:4px">6. Use native LCAI</div><p style="margin:0">Gas for dApps, and swaps on <a href="https://lightdex.app/" target="_blank" rel="noopener" style="color:var(--cyan)">lightdex.app</a>. Native LCAI has <strong>no ERC-20 contract address</strong> on Lightchain — anyone giving you a “native LCAI contract” is scamming.</p></div>
+          <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:12px 14px"><div style="font-weight:700;color:#fff;margin-bottom:4px">6. Use native LCAI</div><p style="margin:0">Gas for dApps. Native LCAI has <strong>no ERC-20 contract address</strong> on Lightchain — anyone giving you a “native LCAI contract” is scamming.</p></div>
         </div>
         <p style="margin-top:14px;color:var(--yellow)">⚠️ Never bridge through a random website. Never send ERC-20 LCAI to a Lightchain address on the wrong network. If the bridge fails, use official Discord/docs — never seed phrases.</p></div>
       </div>
 
       <div class="info-card">
         <div class="info-card-title" id="buylcaiWaysTitle">✅ Safe Ways to Buy LCAI</div>
-        <div id="buylcaiWaysBody"><p><strong style="color:#fff">1. Official Lightchain DEX — LCAI Swap (native)</strong> — Best for <strong>native LCAI</strong> on Lightchain Mainnet (chain <strong>9200</strong>): gas, dApps, minting. Use only <a href="https://lightdex.app/" target="_blank" rel="noopener" style="color:var(--cyan)">lightdex.app</a>. Bookmark it. This is <strong>not</strong> the same as ERC-20 LCAI on Ethereum.</p>
+        <div id="buylcaiWaysBody">
         <p style="margin-top:10px"><strong style="color:#fff">2. Uniswap on Ethereum (ERC-20 LCAI)</strong> — For the <strong>Ethereum</strong> token only: <a href="https://app.uniswap.org" target="_blank" rel="noopener" style="color:var(--cyan)">app.uniswap.org</a>. Search by the <strong>contract address above</strong>, never by name alone. Slippage 1–2%. ERC-20 LCAI on Ethereum <strong>cannot</strong> pay gas on Lightchain until you bridge.</p>
         <p style="margin-top:10px"><strong style="color:#fff">3. Bridge ERC-20 → native</strong> — After you hold official ERC-20 LCAI on Ethereum, use the official bridge (steps above) to receive <strong>native LCAI</strong> on Lightchain.</p>
         <p style="margin-top:10px"><strong style="color:#fff">4. Centralized exchanges</strong> — e.g. BitMart and others listed on <a href="https://coinmarketcap.com/currencies/lightchain-ai/" target="_blank" rel="noopener" style="color:var(--cyan)">CoinMarketCap</a>. Always match the official contract. Withdraw carefully (network selection matters).</p></div>
@@ -859,7 +859,7 @@ I'll give you a straight answer in plain English. 🛡️</div>
   </div>
 </div>
 
-<script src="i18n-ui.js?v=20261003-1"></script>
+<script src="i18n-ui.js?v=20261206-1"></script>
 <script>
 const BACKEND_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
   ? 'http://localhost:8186'
@@ -1294,7 +1294,7 @@ async function connectWalletAudit() {
       if (nativeBal > 0) {
         checks.push({ ok: true, text: t('audit_check_lcai_native') || 'Native LCAI balance found — you can pay gas on Lightchain dApps.' });
       } else {
-        checks.push({ ok: false, text: t('audit_check_lcai_native_low') || 'No native LCAI yet — bridge from Ethereum or buy on lightdex.app for gas.' });
+        checks.push({ ok: false, text: t('audit_check_lcai_native_low') || 'No native LCAI yet — bridge from Ethereum or get it at bridge.lightchain.ai for gas.' });
       }
     }
 
