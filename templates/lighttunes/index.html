@@ -700,7 +700,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
       <label class="form-label">Description <span class="opt">(optional)</span></label>
       <textarea class="form-textarea" id="upload-desc" placeholder="Tell listeners about this song, lyrics preview, credits…" maxlength="500"></textarea>
       <div style="margin-top:8px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
-        <button type="button" id="ai-desc-btn" onclick="generateTunesDescription()" style="font-size:18px;padding:8px 16px;background:#6c35de;color:#fff;border:none;border-radius:8px;cursor:pointer;">✨ AI Generate Description</button>
+        <button type="button" id="ai-desc-btn" onclick="generateTunesDescription()" style="font-size:18px;padding:8px 16px;background:#6c35de;color:#fff;border:none;border-radius:8px;cursor:pointer;">✨ AI Generate Description (costs the upload fee)</button>
         <span id="ai-desc-status" style="font-size:18px;color:var(--muted,#aaa)"></span>
       </div>
     </div>
@@ -774,7 +774,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 
     <!-- Upload fee display -->
     <div id="upload-fee-box" style="background:rgba(232,184,75,0.08);border:1px solid rgba(232,184,75,0.3);border-radius:10px;padding:14px 18px;margin-top:16px;font-size:18px;color:var(--gold);line-height:1.5">
-      🎁 <strong>Free to upload during the KEIKO promo</strong> (through Sept 30).<br>
+      <strong>Upload fee</strong><br>
       <span id="upload-fee-display" style="font-size:15px;color:var(--muted)">Loading…</span>
     </div>
 
@@ -782,7 +782,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     <label style="display:flex;align-items:flex-start;gap:14px;margin-top:18px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px 18px">
       <input type="checkbox" id="upload-ack" onchange="updateUploadSubmitState()" style="width:22px;height:22px;flex-shrink:0;margin-top:3px;accent-color:var(--pink)">
       <span style="font-size:17px;color:var(--text);line-height:1.6">
-        I understand that: uploads are <strong>permanent on the blockchain</strong> and cannot be undone · I <strong>must mark explicit content</strong> using the Explicit toggle — failure to do so may result in removal · if uploading as Public, I have the right to distribute this content · promo free upload ends after Sept 30
+        I understand that: uploads are <strong>permanent on the blockchain</strong> and cannot be undone · I <strong>must mark explicit content</strong> using the Explicit toggle — failure to do so may result in removal · if uploading as Public, I have the right to distribute this content
       </span>
     </label>
 
@@ -790,7 +790,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
       <button class="btn btn-outline" onclick="closeUpload()" style="flex:1">Cancel</button>
       <button class="btn btn-pink" onclick="doUpload()" style="flex:2" id="upload-submit-btn" disabled>🚀 Upload to Blockchain</button>
     </div>
-    <p style="font-size:13px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.5">You'll be asked to sign once to authorize upload — no upload fee during the KEIKO promo.</p>
+    <p style="font-size:13px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.5">You'll be asked to sign once, then pay the upload fee shown above when there is one.</p>
   </div>
 </div>
 
@@ -850,10 +850,10 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
       <ol class="info-guide-steps">
         <li><strong>Connect wallet</strong> — tap Connect in the top bar.</li>
         <li><strong>Upload</strong> — pick your audio file, song title, genre, and optional cover art.</li>
-        <li><strong>Sign</strong> — sign once (no upload fee during the KEIKO promo). The relay stores your song on-chain (usually 1–3 minutes).</li>
+        <li><strong>Sign</strong> — sign once, then pay the upload fee if one is shown. The relay stores your song on-chain (usually 1–3 minutes).</li>
         <li><strong>Keep the tab open</strong> until the progress bar finishes, or use “Browse while uploading.”</li>
       </ol>
-      <p style="margin-top:14px">Once on-chain, uploads <strong>cannot be deleted</strong> — only hidden from this app. During the KEIKO promo there is no upload fee (gas in LCAI still applies).</p>
+      <p style="margin-top:14px">Once on-chain, uploads <strong>cannot be deleted</strong> — only hidden from this app. An upload fee in LCAI is charged when the fee box shows a price. Gas is separate.</p>
     </div>
 
     <div class="info-section" id="info-albums">
@@ -3269,7 +3269,7 @@ async function doUpload() {
       await feeTx.wait(1);
       paymentTxHash = feeTx.hash;
     } else {
-      updateUploadProgressUI(2, 'No upload fee during the KEIKO promo…');
+      updateUploadProgressUI(2, 'No LCAI upload fee right now…');
     }
     setUploadStep(2);
 
