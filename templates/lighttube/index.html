@@ -2607,7 +2607,7 @@ async function doUpload() {
     overlay.style.display = 'none';
     const msg = err.reason || err.message || String(err) || 'Unknown error';
     const extra = paymentTxHash
-      ? ` Fee tx ${paymentTxHash} — if the relay never started you may retry without paying twice.`
+      ? ` Fee tx ${paymentTxHash}. If the relay was busy before the upload started, wait and submit this same fee. If the upload started and then failed, that fee is already recorded and a new upload needs a new fee.`
       : '';
     showToast('Upload failed: ' + msg + extra, true);
   }
