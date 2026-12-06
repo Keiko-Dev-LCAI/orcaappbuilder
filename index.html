@@ -4697,8 +4697,8 @@ async function callAI(message, mode = 'chat') {
   const jobId = start.job_id;
   if (!jobId) throw new Error('No job ID returned from server');
 
-  // Step 2: poll until done (up to 150 seconds)
-  const deadline = Date.now() + 150000;
+  // Step 2: poll until done. The server may run the job for 360 seconds.
+  const deadline = Date.now() + 360000;
   while (Date.now() < deadline) {
     await new Promise(r => setTimeout(r, 5000));
     const poll = await fetch(API_BASE + '/api/chat/status?job_id=' + jobId, {
@@ -4710,7 +4710,7 @@ async function callAI(message, mode = 'chat') {
     if (d.status === 'error') throw new Error(d.error || 'AI processing failed');
     // status === 'pending' — keep waiting
   }
-  throw new Error('AI took too long to respond (150s). Please try again.');
+  throw new Error('AI took too long to respond (360s). Please try again.');
 }
 
 // ── UTILS ──
