@@ -3074,15 +3074,44 @@ function renderLaneTemplates(lane) {
   if (!data) { wrap.style.display = 'none'; return; }
   const hint = document.getElementById('bld-template-hint');
   if (hint) {
-    hint.innerHTML = (lane === 'personal' || lane === 'fun')
-      ? 'These are <strong>ready to fork</strong> — pick one, download your own working copy, and deploy it anywhere. No git, no build steps. The fastest way to have something real today.'
-      : 'Remix one of these — it fills in your idea below so you don\'t start from a blank page. You can edit it after.';
+    hint.textContent = '';
+    if (lane === 'personal' || lane === 'fun') {
+      hint.appendChild(document.createTextNode('These are '));
+      const strong = document.createElement('strong');
+      strong.textContent = 'ready to fork';
+      hint.appendChild(strong);
+      hint.appendChild(document.createTextNode(' — pick one, download your own working copy, and deploy it anywhere. No git, no build steps. The fastest way to have something real today.'));
+    } else {
+      hint.textContent = 'Remix one of these — it fills in your idea below so you don\'t start from a blank page. You can edit it after.';
+    }
   }
-  grid.innerHTML = data.templates.map(tpl => `
-    <div class="choice-card" style="text-align:left;" onclick="selectTemplate(this,'${lane}','${tpl.id}')">
-      <div class="choice-label" style="margin-bottom:4px;">${tpl.name}${tpl.ready ? ' <span style="font-size:11px;font-weight:600;color:var(--green);">✓ ready to fork</span>' : ''}</div>
-      <div class="choice-sub">${tpl.tag}</div>
-    </div>`).join('');
+  grid.textContent = '';
+  data.templates.forEach(function (tpl) {
+    const card = document.createElement('div');
+    card.className = 'choice-card';
+    card.style.textAlign = 'left';
+    card.setAttribute('data-act', 'select-template');
+    card.setAttribute('data-lane', lane);
+    card.setAttribute('data-id', tpl.id);
+    const label = document.createElement('div');
+    label.className = 'choice-label';
+    label.style.marginBottom = '4px';
+    label.appendChild(document.createTextNode(tpl.name));
+    if (tpl.ready) {
+      const mark = document.createElement('span');
+      mark.style.fontSize = '11px';
+      mark.style.fontWeight = '600';
+      mark.style.color = 'var(--green)';
+      mark.textContent = ' ✓ ready to fork';
+      label.appendChild(mark);
+    }
+    const sub = document.createElement('div');
+    sub.className = 'choice-sub';
+    sub.textContent = tpl.tag;
+    card.appendChild(label);
+    card.appendChild(sub);
+    grid.appendChild(card);
+  });
   wrap.style.display = '';
 }
 
@@ -3171,18 +3200,46 @@ async function openForkModal() {
       const rank = x => x === 'YOUR_HANDLE' ? 0 : x === 'YOUR_GH_USER' ? 1 : x === 'YOUR_REPO' ? 2 : x === 'your-domain.example' ? 3 : /CONTRACT$/.test(x) ? 4 : /WALLET$/.test(x) ? 5 : 6;
       return rank(a) - rank(b) || a.localeCompare(b);
     });
-    let html = '<div class="field-sub" style="margin-bottom:14px;">Fill in what you can. Anything you leave blank keeps a placeholder you can edit later — nothing breaks, that feature just won\'t point anywhere yet.</div>';
-    order.forEach(ph => {
+    body.textContent = '';
+    const intro = document.createElement('div');
+    intro.className = 'field-sub';
+    intro.style.marginBottom = '14px';
+    intro.textContent = 'Fill in what you can. Anything you leave blank keeps a placeholder you can edit later — nothing breaks, that feature just won\'t point anywhere yet.';
+    body.appendChild(intro);
+    order.forEach(function (ph) {
       const info = _forkLabel(ph);
-      html += '<div style="margin-bottom:12px;">'
-        + '<label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">' + info.label + '</label>'
-        + '<input type="text" data-ph="' + ph + '" class="fork-field" placeholder="' + ph + '" style="width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px;">'
-        + (info.hint ? '<div style="font-size:11px;opacity:0.6;margin-top:3px;">' + info.hint + '</div>' : '')
-        + '</div>';
+      const row = document.createElement('div');
+      row.style.marginBottom = '12px';
+      const label = document.createElement('label');
+      label.style.cssText = 'display:block;font-size:13px;font-weight:600;margin-bottom:4px;';
+      label.textContent = info.label;
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'fork-field';
+      input.setAttribute('data-ph', ph);
+      input.placeholder = ph;
+      input.style.cssText = 'width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px;';
+      row.appendChild(label);
+      row.appendChild(input);
+      if (info.hint) {
+        const hintEl = document.createElement('div');
+        hintEl.style.cssText = 'font-size:11px;opacity:0.6;margin-top:3px;';
+        hintEl.textContent = info.hint;
+        row.appendChild(hintEl);
+      }
+      body.appendChild(row);
     });
-    html += '<button type="button" class="btn" onclick="generateForkZip()" style="width:100%;margin-top:6px;">📦 Build &amp; download my copy</button>';
-    html += '<div id="fork-status" style="font-size:12px;opacity:0.7;margin-top:10px;text-align:center;"></div>';
-    body.innerHTML = html;
+    const zipBtn = document.createElement('button');
+    zipBtn.type = 'button';
+    zipBtn.className = 'btn';
+    zipBtn.setAttribute('data-act', 'fork-zip');
+    zipBtn.style.cssText = 'width:100%;margin-top:6px;';
+    zipBtn.textContent = '📦 Build & download my copy';
+    body.appendChild(zipBtn);
+    const statusEl = document.createElement('div');
+    statusEl.id = 'fork-status';
+    statusEl.style.cssText = 'font-size:12px;opacity:0.7;margin-top:10px;text-align:center;';
+    body.appendChild(statusEl);
   } catch (e) {
     body.innerHTML = '<div style="padding:18px 0;color:var(--red,#e05555);">Could not load this template. Please try again.</div>';
   }
@@ -4191,8 +4248,8 @@ function renderNextStepPanel(scan) {
     html += `<div class="lc-next-step-check">✓ You'll know it worked when: ${escapeHtml(step.check)}</div>`;
   }
   html += '<div class="lc-next-step-actions">';
-  html += `<button type="button" class="btn btn-ghost" onclick="helpOnFixStep('${pb.id}',${step.num})">Need help?</button>`;
-  html += `<button type="button" class="btn btn-primary green" onclick="markFixStepDone('${pb.id}',${step.num})">Done — show next step →</button>`;
+  html += '<button type="button" class="btn btn-ghost" data-act="help-step" data-pb="' + escHtml(pb.id) + '" data-step="' + escHtml(step.num) + '">Need help?</button>';
+  html += '<button type="button" class="btn btn-primary green" data-act="done-step" data-pb="' + escHtml(pb.id) + '" data-step="' + escHtml(step.num) + '">Done — show next step →</button>';
   html += '</div></div>';
   return html;
 }
@@ -4275,10 +4332,10 @@ function renderFixPlan(scan) {
     (pb.steps || []).forEach(step => {
       const checked = isFixStepDone(pb.id, step.num);
       const isCurrent = next && next.playbook.id === pb.id && next.step.num === step.num;
-      html += `<div class="fix-step-compact${checked ? ' done' : ''}${isCurrent ? ' current' : ''}" data-pb="${escapeHtml(pb.id)}" data-step="${step.num}">`;
-      html += `<input type="checkbox" class="fix-step-check" ${checked ? 'checked' : ''} onchange="toggleFixStep('${pb.id}',${step.num},this)">`;
-      html += `<span class="fix-step-title">${step.num}. ${escapeHtml(step.title || '')}</span>`;
-      html += `<span class="fix-step-help"><button type="button" onclick="helpOnFixStep('${pb.id}',${step.num})">Help</button></span>`;
+      html += '<div class="fix-step-compact' + (checked ? ' done' : '') + (isCurrent ? ' current' : '') + '" data-pb="' + escHtml(pb.id) + '" data-step="' + escHtml(step.num) + '">';
+      html += '<input type="checkbox" class="fix-step-check"' + (checked ? ' checked' : '') + '>';
+      html += '<span class="fix-step-title">' + escHtml(step.num) + '. ' + escHtml(step.title || '') + '</span>';
+      html += '<span class="fix-step-help"><button type="button" data-act="help-step" data-pb="' + escHtml(pb.id) + '" data-step="' + escHtml(step.num) + '">Help</button></span>';
       html += '</div>';
     });
     html += '</details>';
@@ -4298,7 +4355,7 @@ function renderLaunchFindings(scan) {
   html += '</div>';
   for (const f of scan.findings) {
     if (f.severity === 'ok' || f.severity === 'info') continue;
-    const sev = f.severity || 'info';
+    const sev = (f.severity === 'critical' || f.severity === 'warning') ? f.severity : 'info';
     html += `<div class="launch-finding ${sev}" style="margin-top:10px;">`;
     html += `<span class="launch-sev ${sev}">${sev}</span>`;
     html += '<div class="launch-finding-body">';
@@ -4315,7 +4372,7 @@ function helpOnFixStep(playbookId, stepNum) {
   const scan = _lastLaunchScan;
   if (!scan) return;
   const pb = (scan.fix_plan || []).find(p => p.id === playbookId);
-  const step = pb && (pb.steps || []).find(s => s.num === stepNum);
+  const step = pb && (pb.steps || []).find(s => String(s.num) === String(stepNum));
   if (!step) return;
   const url = document.getElementById('lc-url').value.trim();
   const notes = document.getElementById('lc-notes').value.trim();
@@ -4716,11 +4773,20 @@ async function callAI(message, mode = 'chat') {
 
 // ── UTILS ──
 function escapeHtml(str) {
-  return str
+  return String(str == null ? '' : str)
     .replace(/&/g,'&amp;')
     .replace(/</g,'&lt;')
     .replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;');
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+function safeHttpUrl(value) {
+  try {
+    const url = new URL(String(value || '').trim());
+    if (url.protocol === 'https:' || url.protocol === 'http:') return url.href;
+  } catch (e) {}
+  return '';
 }
 
 // ── TERMS ──
@@ -4838,8 +4904,8 @@ function renderProjects() {
   count.textContent = t('proj_count', { n: list.length, s: s });
 
   grid.innerHTML = list.map(p => `
-    <div class="proj-card" id="pcard-${p.id}">
-      <div class="proj-status-badge">${p.status || '💡 Brainstorming'}</div>
+    <div class="proj-card" id="pcard-${escHtml(p.id)}">
+      <div class="proj-status-badge">${escHtml(p.status || '💡 Brainstorming')}</div>
       <div class="proj-card-name">${escHtml(p.name)}</div>
       ${p.desc ? `<div class="proj-card-desc">${escHtml(p.desc.slice(0,120))}${p.desc.length>120?'…':''}</div>` : ''}
       <div class="proj-card-meta">
@@ -4847,15 +4913,15 @@ function renderProjects() {
         <span>${t('dyn_proj_updated')} ${fmtDate(p.updatedAt)}</span>
       </div>
       <div class="proj-card-actions">
-        <button class="proj-btn proj-btn-open" onclick="openProject('${p.id}')">${t('dyn_proj_open')}</button>
-        <button class="proj-btn proj-btn-del" onclick="deleteProject(event,'${p.id}')">${t('dyn_proj_delete')}</button>
+        <button class="proj-btn proj-btn-open" data-act="open-project" data-id="${escHtml(p.id)}">${t('dyn_proj_open')}</button>
+        <button class="proj-btn proj-btn-del" data-act="delete-project" data-id="${escHtml(p.id)}">${t('dyn_proj_delete')}</button>
       </div>
     </div>
   `).join('');
 }
 
 function escHtml(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return escapeHtml(s);
 }
 
 function showNewProjectForm(opts) {
@@ -4942,7 +5008,7 @@ function openProject(id) {
     <div class="proj-detail-header">
       <button class="proj-back-btn" onclick="renderProjects()">${t('dyn_proj_back')}</button>
       <div style="flex:1;">
-        <div class="proj-status-badge">${p.status}</div>
+        <div class="proj-status-badge">${escHtml(p.status)}</div>
         <div style="font-size:22px;font-weight:900;">${escHtml(p.name)}</div>
       </div>
     </div>
@@ -4953,7 +5019,7 @@ function openProject(id) {
     <div class="card" style="margin-bottom:16px;">
       <div class="card-title" style="display:flex;justify-content:space-between;">
         <span>🤖 AI Brainstorm Result</span>
-        <button class="proj-btn proj-btn-edit" onclick="clearProjField('${id}','brainstormResult',this)" style="font-size:12px;padding:4px 8px;">Clear</button>
+        <button class="proj-btn proj-btn-edit" data-act="clear-field" data-id="${escHtml(id)}" data-field="brainstormResult" style="font-size:12px;padding:4px 8px;">Clear</button>
       </div>
       <div style="font-size:14px;line-height:1.8;white-space:pre-wrap;">${escHtml(p.brainstormResult)}</div>
     </div>` : ''}
@@ -4962,7 +5028,7 @@ function openProject(id) {
     <div class="card" style="margin-bottom:16px;">
       <div class="card-title" style="display:flex;justify-content:space-between;">
         <span>🔨 AI Build Plan</span>
-        <button class="proj-btn proj-btn-edit" onclick="clearProjField('${id}','buildPlan',this)" style="font-size:12px;padding:4px 8px;">Clear</button>
+        <button class="proj-btn proj-btn-edit" data-act="clear-field" data-id="${escHtml(id)}" data-field="buildPlan" style="font-size:12px;padding:4px 8px;">Clear</button>
       </div>
       <div style="font-size:14px;line-height:1.8;white-space:pre-wrap;">${escHtml(p.buildPlan)}</div>
     </div>` : ''}
@@ -4970,19 +5036,19 @@ function openProject(id) {
     <div class="card">
       <div class="card-title">📝 My Notes</div>
       <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Jot down links, decisions, questions, anything you want to remember.</p>
-      <textarea class="proj-notes-area" id="proj-notes-${id}" rows="8" placeholder="Your notes go here...">${escHtml(p.notes || '')}</textarea>
+      <textarea class="proj-notes-area" id="proj-notes-${escHtml(id)}" rows="8" placeholder="Your notes go here...">${escHtml(p.notes || '')}</textarea>
       <div style="margin-top:10px;display:flex;gap:10px;align-items:center;">
-        <button class="btn btn-primary" onclick="saveProjNotes('${id}')">💾 Save Notes</button>
-        <span id="proj-saved-msg-${id}" style="font-size:13px;color:var(--green);opacity:0;transition:opacity .3s;">✓ Saved!</span>
+        <button class="btn btn-primary" data-act="save-notes" data-id="${escHtml(id)}">💾 Save Notes</button>
+        <span id="proj-saved-msg-${escHtml(id)}" style="font-size:13px;color:var(--green);opacity:0;transition:opacity .3s;">✓ Saved!</span>
       </div>
     </div>
 
     <div class="card" style="margin-top:16px;">
       <div class="card-title">🔄 Update Status</div>
-      <div class="choice-grid" style="grid-template-columns:repeat(3,1fr);gap:10px;" id="proj-edit-status-${id}">
-        <div class="choice-card ${p.status==='💡 Brainstorming'?'selected':''}" onclick="updateProjStatus('${id}',this,'💡 Brainstorming')"><div class="choice-icon">💡</div><div class="choice-title">Brainstorming</div></div>
-        <div class="choice-card ${p.status==='🔨 Building'?'selected':''}" onclick="updateProjStatus('${id}',this,'🔨 Building')"><div class="choice-icon">🔨</div><div class="choice-title">Building</div></div>
-        <div class="choice-card ${p.status==='🚀 Launched'?'selected':''}" onclick="updateProjStatus('${id}',this,'🚀 Launched')"><div class="choice-icon">🚀</div><div class="choice-title">Launched</div></div>
+      <div class="choice-grid" style="grid-template-columns:repeat(3,1fr);gap:10px;" id="proj-edit-status-${escHtml(id)}">
+        <div class="choice-card ${p.status==='💡 Brainstorming'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="💡 Brainstorming"><div class="choice-icon">💡</div><div class="choice-title">Brainstorming</div></div>
+        <div class="choice-card ${p.status==='🔨 Building'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="🔨 Building"><div class="choice-icon">🔨</div><div class="choice-title">Building</div></div>
+        <div class="choice-card ${p.status==='🚀 Launched'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="🚀 Launched"><div class="choice-icon">🚀</div><div class="choice-title">Launched</div></div>
       </div>
     </div>
   `;
@@ -5241,13 +5307,13 @@ function openProject(id) {
     <div class="card" style="margin-bottom:16px;">
       <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
         <span>📥 Imported Project</span>
-        <button class="btn btn-primary" style="padding:8px 16px;font-size:13px;background:var(--purple);color:var(--on-accent);" id="ai-review-btn-${id}" onclick="runAiReview('${id}')">🐬 Run AI Review</button>
+        <button class="btn btn-primary" style="padding:8px 16px;font-size:13px;background:var(--purple);color:var(--on-accent);" id="ai-review-btn-${escHtml(id)}" data-act="run-review" data-id="${escHtml(id)}">🐬 Run AI Review</button>
       </div>
       ${p.desc ? `<p style="font-size:14px;margin-bottom:12px;">${escHtml(p.desc)}</p>` : ''}
       ${p.importedCode ? `<details style="margin-bottom:10px;"><summary style="cursor:pointer;font-size:13px;color:var(--muted);font-weight:700;">📄 View Pasted Code</summary><pre style="font-family:'Fira Code',monospace;font-size:12px;line-height:1.6;color:#c8d4f0;white-space:pre-wrap;margin-top:10px;padding:12px;background:var(--code-bg);border-radius:8px;overflow-x:auto;">${escHtml(p.importedCode)}</pre></details>` : ''}
       ${p.importedErrors ? `<details><summary style="cursor:pointer;font-size:13px;color:var(--muted);font-weight:700;">⚠️ View Error Messages</summary><pre style="font-size:12px;color:var(--red);white-space:pre-wrap;margin-top:10px;padding:12px;background:rgba(255,82,82,.05);border-radius:8px;">${escHtml(p.importedErrors)}</pre></details>` : ''}
-      <div id="script-check-${id}" style="margin-top:14px;">${scriptProblemHtml(p.importedCode || '')}</div>
-      <div id="ai-review-result-${id}" style="margin-top:14px;">
+      <div id="script-check-${escHtml(id)}" style="margin-top:14px;">${scriptProblemHtml(p.importedCode || '')}</div>
+      <div id="ai-review-result-${escHtml(id)}" style="margin-top:14px;">
         ${p.aiReview ? `<div class="ai-response-box"><div class="ai-response-header">🐬 AI Review (saved)</div><div class="ai-response-body">${escapeHtml(p.aiReview)}</div></div>` : ''}
       </div>
     </div>` : '';
@@ -5257,29 +5323,29 @@ function openProject(id) {
     <div class="proj-detail-header">
       <button class="proj-back-btn" onclick="renderProjects()">${t('dyn_proj_back')}</button>
       <div style="flex:1;">
-        <div class="proj-status-badge">${p.status}</div>
+        <div class="proj-status-badge">${escHtml(p.status)}</div>
         <div style="font-size:22px;font-weight:900;">${escHtml(p.name)}</div>
       </div>
     </div>
     ${importSection}
     ${p.desc && !p.importedCode ? `<div class="card" style="margin-bottom:16px;"><div class="card-title">💡 Idea</div><p>${escHtml(p.desc)}</p></div>` : ''}
-    ${p.brainstormResult ? `<div class="card" style="margin-bottom:16px;"><div class="card-title" style="display:flex;justify-content:space-between;"><span>🤖 AI Brainstorm Result</span><button class="proj-btn proj-btn-edit" onclick="clearProjField('${id}','brainstormResult',this)" style="font-size:12px;padding:4px 8px;">Clear</button></div><div style="font-size:14px;line-height:1.8;white-space:pre-wrap;">${escHtml(p.brainstormResult)}</div></div>` : ''}
-    ${p.buildPlan ? `<div class="card" style="margin-bottom:16px;"><div class="card-title" style="display:flex;justify-content:space-between;"><span>🔨 AI Build Plan</span><button class="proj-btn proj-btn-edit" onclick="clearProjField('${id}','buildPlan',this)" style="font-size:12px;padding:4px 8px;">Clear</button></div><div style="font-size:14px;line-height:1.8;white-space:pre-wrap;">${escHtml(p.buildPlan)}</div></div>` : ''}
+    ${p.brainstormResult ? `<div class="card" style="margin-bottom:16px;"><div class="card-title" style="display:flex;justify-content:space-between;"><span>🤖 AI Brainstorm Result</span><button class="proj-btn proj-btn-edit" data-act="clear-field" data-id="${escHtml(id)}" data-field="brainstormResult" style="font-size:12px;padding:4px 8px;">Clear</button></div><div style="font-size:14px;line-height:1.8;white-space:pre-wrap;">${escHtml(p.brainstormResult)}</div></div>` : ''}
+    ${p.buildPlan ? `<div class="card" style="margin-bottom:16px;"><div class="card-title" style="display:flex;justify-content:space-between;"><span>🔨 AI Build Plan</span><button class="proj-btn proj-btn-edit" data-act="clear-field" data-id="${escHtml(id)}" data-field="buildPlan" style="font-size:12px;padding:4px 8px;">Clear</button></div><div style="font-size:14px;line-height:1.8;white-space:pre-wrap;">${escHtml(p.buildPlan)}</div></div>` : ''}
     <div class="card">
       <div class="card-title">📝 My Notes</div>
       <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Jot down links, decisions, questions, anything you want to remember.</p>
-      <textarea class="proj-notes-area" id="proj-notes-${id}" rows="8" placeholder="Your notes go here...">${escHtml(p.notes || '')}</textarea>
+      <textarea class="proj-notes-area" id="proj-notes-${escHtml(id)}" rows="8" placeholder="Your notes go here...">${escHtml(p.notes || '')}</textarea>
       <div style="margin-top:10px;display:flex;gap:10px;align-items:center;">
-        <button class="btn btn-primary" onclick="saveProjNotes('${id}')">💾 Save Notes</button>
-        <span id="proj-saved-msg-${id}" style="font-size:13px;color:var(--green);opacity:0;transition:opacity .3s;">✓ Saved!</span>
+        <button class="btn btn-primary" data-act="save-notes" data-id="${escHtml(id)}">💾 Save Notes</button>
+        <span id="proj-saved-msg-${escHtml(id)}" style="font-size:13px;color:var(--green);opacity:0;transition:opacity .3s;">✓ Saved!</span>
       </div>
     </div>
     <div class="card" style="margin-top:16px;">
       <div class="card-title">🔄 Update Status</div>
-      <div class="choice-grid" style="grid-template-columns:repeat(3,1fr);gap:10px;" id="proj-edit-status-${id}">
-        <div class="choice-card ${p.status==='💡 Brainstorming'?'selected':''}" onclick="updateProjStatus('${id}',this,'💡 Brainstorming')"><div class="choice-icon">💡</div><div class="choice-title">Brainstorming</div></div>
-        <div class="choice-card ${p.status==='🔨 Building'?'selected':''}" onclick="updateProjStatus('${id}',this,'🔨 Building')"><div class="choice-icon">🔨</div><div class="choice-title">Building</div></div>
-        <div class="choice-card ${p.status==='🚀 Launched'?'selected':''}" onclick="updateProjStatus('${id}',this,'🚀 Launched')"><div class="choice-icon">🚀</div><div class="choice-title">Launched</div></div>
+      <div class="choice-grid" style="grid-template-columns:repeat(3,1fr);gap:10px;" id="proj-edit-status-${escHtml(id)}">
+        <div class="choice-card ${p.status==='💡 Brainstorming'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="💡 Brainstorming"><div class="choice-icon">💡</div><div class="choice-title">Brainstorming</div></div>
+        <div class="choice-card ${p.status==='🔨 Building'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="🔨 Building"><div class="choice-icon">🔨</div><div class="choice-title">Building</div></div>
+        <div class="choice-card ${p.status==='🚀 Launched'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="🚀 Launched"><div class="choice-icon">🚀</div><div class="choice-title">Launched</div></div>
       </div>
     </div>
   `;
@@ -5331,19 +5397,22 @@ function renderAccountsGrid() {
   const accounts = getAccounts();
   const grid = document.getElementById('accounts-grid');
   if (!grid) return;
-  grid.innerHTML = accounts.map(a => `
-    <div class="account-card" id="acct-card-${a.id}">
+  grid.innerHTML = accounts.map(a => {
+    const openUrl = safeHttpUrl(a.url);
+    return `
+    <div class="account-card" id="acct-card-${escHtml(a.id)}">
       <div class="account-card-header">
-        <span class="account-icon">${a.icon || '🔗'}</span>
+        <span class="account-icon">${escHtml(a.icon || '🔗')}</span>
         <span class="account-name">${escHtml(a.name)}</span>
       </div>
       <div class="account-input-row">
-        <input class="account-url-input" id="acct-url-${a.id}" type="url" value="${escHtml(a.url)}" placeholder="${escHtml(a.placeholder || 'https://')}">
-        <button class="account-save-btn" onclick="saveAccountUrl('${a.id}')">${t('links_save_account_btn')}</button>
-        ${a.url ? `<a class="account-open-btn" href="${escHtml(a.url)}" target="_blank" rel="noopener">↗</a>` : ''}
+        <input class="account-url-input" id="acct-url-${escHtml(a.id)}" type="url" value="${escHtml(a.url)}" placeholder="${escHtml(a.placeholder || 'https://')}">
+        <button class="account-save-btn" data-act="save-account" data-id="${escHtml(a.id)}">${t('links_save_account_btn')}</button>
+        ${openUrl ? `<a class="account-open-btn" href="${escHtml(openUrl)}" target="_blank" rel="noopener">↗</a>` : ''}
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function saveAccountUrl(id) {
@@ -5390,17 +5459,27 @@ function renderMyLinksGrid() {
   if (empty) empty.style.display = 'none';
   const typeLabel = {live:'🌐 Live App', repo:'📁 GitHub Repo', server:'🚂 Railway', other:'🔗 Other'};
   const typeCls   = {live:'mylink-type-live', repo:'mylink-type-repo', server:'mylink-type-server', other:'mylink-type-other'};
-  grid.innerHTML = links.map((l,i) => `
+  grid.innerHTML = links.map((l,i) => {
+    const typeKey = Object.prototype.hasOwnProperty.call(typeCls, l.type) ? l.type : 'other';
+    const openUrl = safeHttpUrl(l.url);
+    const openLink = openUrl
+      ? `<a class="mylink-url" href="${escHtml(openUrl)}" target="_blank" rel="noopener">${escHtml(l.url)}</a>`
+      : `<span class="mylink-url">${escHtml(l.url)}</span>`;
+    const openBtn = openUrl
+      ? `<a class="proj-btn proj-btn-open" style="text-decoration:none;font-size:12px;padding:6px 12px;" href="${escHtml(openUrl)}" target="_blank" rel="noopener">${t('dyn_mylink_open')}</a>`
+      : '';
+    return `
     <div class="mylink-card">
-      <div class="mylink-type ${typeCls[l.type]||'mylink-type-other'}">${typeLabel[l.type]||'🔗 Link'}</div>
+      <div class="mylink-type ${typeCls[typeKey]}">${typeLabel[typeKey]}</div>
       <div class="mylink-name">${escHtml(l.name)}</div>
-      <a class="mylink-url" href="${escHtml(l.url)}" target="_blank" rel="noopener">${escHtml(l.url)}</a>
+      ${openLink}
       <div style="display:flex;gap:8px;">
-        <a class="proj-btn proj-btn-open" style="text-decoration:none;font-size:12px;padding:6px 12px;" href="${escHtml(l.url)}" target="_blank" rel="noopener">${t('dyn_mylink_open')}</a>
-        <button class="proj-btn proj-btn-del" onclick="deleteMyLink(${i})">🗑</button>
+        ${openBtn}
+        <button class="proj-btn proj-btn-del" data-act="delete-link" data-index="${i}">🗑</button>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function selectMylinkType(el, value) {
@@ -5557,6 +5636,46 @@ async function doSendKeikoTip(amount) {
   status.textContent = 'Tips are not available from this page.';
   status.style.color = 'var(--yellow)';
 }
+
+document.addEventListener('click', function (event) {
+  const el = event.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.getAttribute('data-act');
+  const id = el.getAttribute('data-id');
+  if (act === 'select-template') {
+    selectTemplate(el, el.getAttribute('data-lane'), id);
+  } else if (act === 'fork-zip') {
+    generateForkZip();
+  } else if (act === 'open-project') {
+    openProject(id);
+  } else if (act === 'delete-project') {
+    deleteProject(event, id);
+  } else if (act === 'clear-field') {
+    clearProjField(id, el.getAttribute('data-field'), el);
+  } else if (act === 'save-notes') {
+    saveProjNotes(id);
+  } else if (act === 'set-status') {
+    updateProjStatus(id, el, el.getAttribute('data-status'));
+  } else if (act === 'run-review') {
+    runAiReview(id);
+  } else if (act === 'save-account') {
+    saveAccountUrl(id);
+  } else if (act === 'delete-link') {
+    deleteMyLink(Number(el.getAttribute('data-index')));
+  } else if (act === 'help-step') {
+    helpOnFixStep(el.getAttribute('data-pb'), el.getAttribute('data-step'));
+  } else if (act === 'done-step') {
+    markFixStepDone(el.getAttribute('data-pb'), el.getAttribute('data-step'));
+  }
+}, true);
+
+document.addEventListener('change', function (event) {
+  const el = event.target;
+  if (!el || !el.classList || !el.classList.contains('fix-step-check')) return;
+  const row = el.closest('[data-pb]');
+  if (!row) return;
+  toggleFixStep(row.getAttribute('data-pb'), row.getAttribute('data-step'), el);
+}, true);
 
 </script>
 <!-- X HANDLE -->
