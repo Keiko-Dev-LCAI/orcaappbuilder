@@ -1,19 +1,13 @@
-/* Orca PWA service worker — cache shell for faster reloads on mobile */
-/* Single source of truth for cache version — keep in sync with orca-sw-register.js ORCA_SW_VERSION */
-const ORCA_SW_VERSION = '10';
+/* Orca PWA service worker. One build number names the cache. */
+/* Keep ORCA_SW_VERSION equal to orca-sw-register.js and the script query on index.html. */
+const ORCA_SW_VERSION = '11';
 const CACHE = 'orca-shell-v' + ORCA_SW_VERSION;
-const PRECACHE = ['./', './index.html', './manifest.json', './i18n-ui.js'];
 
 function isHtmlRequest(url) {
   return url.pathname === '/' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html') || url.pathname.endsWith('.html');
 }
 
-self.addEventListener('install', function (e) {
-  e.waitUntil(
-    caches.open(CACHE).then(function (c) {
-      return c.addAll(PRECACHE);
-    }).catch(function () {})
-  );
+self.addEventListener('install', function () {
   self.skipWaiting();
 });
 
@@ -32,29 +26,21 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
 
+  /* The page itself is never saved. A failed load, or the maintenance page, is not replaced by an older copy. */
   if (isHtmlRequest(url)) {
-    e.respondWith(
-      fetch(e.request).then(function (res) {
-        if (res && res.ok) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-        }
-        return res;
-      }).catch(function () { return caches.match(e.request); })
-    );
+    e.respondWith(fetch(e.request));
     return;
   }
 
   e.respondWith(
-    caches.match(e.request).then(function (cached) {
-      var network = fetch(e.request).then(function (res) {
-        if (res && res.ok) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-        }
-        return res;
-      }).catch(function () { return cached; });
-      return cached || network;
+    fetch(e.request).then(function (res) {
+      if (res && res.ok) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(e.request);
     })
   );
 });
