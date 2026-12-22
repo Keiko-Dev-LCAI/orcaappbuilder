@@ -3685,7 +3685,7 @@ async function loadPermanentLists() {
   const key = sessionStorage.getItem('lt_ak');
   if (!key) return;
   try {
-    const res = await fetch(`${RELAY_SERVER}/api/lighttunes/moderation-lists?adminKey=${encodeURIComponent(key)}`);
+    const res = await fetch(`${RELAY_SERVER}/api/lighttunes/moderation-lists`, {headers: {'X-Admin-Key': key}});
     if (res.ok) {
       const data = await res.json();
       const relayHidden = new Set((data.permanent_hidden || []).map(String));
