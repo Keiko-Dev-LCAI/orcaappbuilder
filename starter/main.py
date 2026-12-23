@@ -11,14 +11,13 @@ APP = json.loads(r'''{"name": "My App", "intro": "", "item": "", "sample": "", "
 KEY = os.environ.get('LIGHTCHAIN_API_KEY', '').strip()
 PEOPLE_LIMIT = int(os.environ.get('VISITOR_LIMIT', '20'))  # answers for one visitor in a day
 DAY_LIMIT = int(os.environ.get('DAILY_LIMIT', '50'))       # answers for everyone in a day (counted again from 0 after a restart)
-# A key from the test network and a key from the real one look the same, so the app finds out which one it has.
-NETWORKS = [('real', 'https://chat-api.mainnet.lightchain.ai/v1'), ('test', 'https://chat-api.testnet.lightchain.ai/v1')]
+LIGHTCHAIN = 'https://chat-api.mainnet.lightchain.ai/v1'
 MODELS = [os.environ.get('LIGHTCHAIN_MODEL', ''), 'gemma4:26b', 'gpt-oss:20b', 'qwen3.6:27b', 'mistral-small:24b', 'gemma4:e2b', 'llama3-8b']
 
 lock = threading.Lock()
 jobs = {}
 used = {'day': '', 'all': 0}
-found = {}
+chosen = []  # the AI models to use, the best one first
 seats = threading.BoundedSemaphore(4)  # Lightchain takes four questions at a time from one key
 
 
@@ -26,38 +25,31 @@ class Told(Exception):
     """A problem with a sentence that can be shown to the visitor."""
 
 
-def call(base, path, body=None):
-    request = urllib.request.Request(base + path, data=json.dumps(body).encode() if body else None, headers={
+def call(path, body=None):
+    request = urllib.request.Request(LIGHTCHAIN + path, data=json.dumps(body).encode() if body else None, headers={
         'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'User-Agent': 'my-app/1.0'})
     with urllib.request.urlopen(request, timeout=300) as answer:
         return json.load(answer)
 
 
-def network():
-    """Which network the key belongs to, and which AI model to use there."""
+def models():
+    """The two best AI models that somebody on Lightchain is running right now."""
     with lock:
-        if found:
-            return dict(found)
+        if chosen:
+            return list(chosen)
     if not KEY:
         raise Told('The owner still has to add the Lightchain key on Railway.')
-    for name, base in NETWORKS:
-        try:
-            live = [m['id'] for m in call(base, '/models').get('data', [])]
-        except urllib.error.HTTPError as problem:
-            if problem.code == 401:
-                continue
-            raise
-        good = [m for m in MODELS if m in live] or live
-        if not good:
-            raise Told('No AI is free on Lightchain right now. Please try again in a few minutes.')
-        with lock:
-            found.update(name=name, base=base, models=good[:2])
-            return dict(found)
-    raise Told('Lightchain does not know this key. The owner should make a new one and put it in Railway.')
+    live = [m['id'] for m in call('/models').get('data', [])]
+    good = [m for m in MODELS if m in live] or live
+    if not good:
+        raise Told('No AI is free on Lightchain right now. Please try again in a few minutes.')
+    with lock:
+        chosen[:] = good[:2]
+        return list(chosen)
 
 
 def ask(question, items, today):
-    net = network()
+    use = models()
     about = ['You are the helper inside an app called ' + APP['name'] + '. ' + APP['intro'], APP['job'],
              'Use short, plain sentences and no tables. Today is ' + today + '.',
              'Use only the facts below and what the person writes. If the answer is not there, say so. Never make up a date, a price or a name.']
@@ -65,25 +57,23 @@ def ask(question, items, today):
         about.append('Facts from the owner of the app:\n- ' + '\n- '.join(APP['shown']))
     if APP['item']:
         about.append('What this person has saved in the app:\n- ' + '\n- '.join(items) if items else 'This person has not saved anything in the app yet.')
-    model = net['models'][0]
-    body = {'model': model, 'messages': [
+    body = {'model': use[0], 'messages': [
         {'role': 'system', 'content': '\n'.join(about)}, {'role': 'user', 'content': question}]}
     try:
-        reply = call(net['base'], '/chat/completions', body)
+        reply = call('/chat/completions', body)
     except urllib.error.HTTPError as problem:
-        if problem.code == 401:
-            with lock:
-                found.clear()  # the key was changed or removed, so look again next time
         if problem.code < 500:
             raise
-        time.sleep(3)  # the computers that run this AI failed, so ask the second one on the list
-        body['model'] = model = net['models'][-1]
-        reply = call(net['base'], '/chat/completions', body)
+        with lock:
+            chosen.clear()  # the computers that run this AI failed, so look again who is there
+        time.sleep(3)
+        body['model'] = use[-1]
+        reply = call('/chat/completions', body)
     text = (reply['choices'][0]['message']['content'] or '').strip()
     if not text:
         raise Told('The AI sent back an empty answer. Please ask again.')
     proof = reply.get('lightchain') or {}
-    return {'answer': text, 'job': str(proof.get('job_id') or ''), 'network': net['name'], 'model': model}
+    return {'answer': text, 'job': str(proof.get('job_id') or ''), 'model': body['model']}
 
 
 def work(number, question, items, today):
@@ -94,7 +84,8 @@ def work(number, question, items, today):
         result = {'error': str(problem)}
     except urllib.error.HTTPError as problem:
         print('Lightchain said', problem.code, problem.read(300), flush=True)  # shows in the Railway logs
-        result = {'error': 'The owner needs to add LCAI to the balance of the key, or raise its spending limit.' if problem.code == 402
+        result = {'error': 'Lightchain does not know this key. The owner should make a new one and put it in Railway.' if problem.code == 401
+                  else 'The owner needs to add LCAI to the balance of the key, or raise its spending limit.' if problem.code == 402
                   else 'The AI is busy. Please try again in a minute.' if problem.code == 429
                   else 'The AI could not answer. Please try again.'}
     except Exception as problem:
@@ -188,7 +179,7 @@ async function send() {
       catch (e) { if (++lost > 8) throw e; }
     }
     said = got.answer || got.error || 'The AI took too long. Please try again.';
-    if (got.job) $('proof').textContent = 'Answered on Lightchain' + (got.network === 'test' ? "'s test network" : '') + ' by ' + got.model + '. Job number ' + got.job + '.';
+    if (got.job) $('proof').textContent = 'Answered on Lightchain by ' + got.model + '. Job number ' + got.job + '.';
   } catch (e) { said = 'No connection. Check your internet and try again.'; }
   clearInterval(tick); $('answer').textContent = said.replace(/\*\*/g, ''); busy = false; $('send').disabled = false;
 }

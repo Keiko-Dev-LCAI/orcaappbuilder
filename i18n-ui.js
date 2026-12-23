@@ -479,7 +479,7 @@ window.ORCAAPP_I18N = {
     idea_placeholder: "Example: A page where my customers can book a dog grooming time and I see the list for the day.",
     idea_go: "Get my free plan",
     idea_need: "I need an idea",
-    idea_cost: "Planning is free, and so is trying your app with test coins. You build on a Windows PC. Later, each AI answer in your app costs you a little LCAI, which is Lightchain's money.",
+    idea_cost: "Planning is free. You build on a Windows PC, with the wallet and the LCAI you already have. Each AI answer in your app costs you a little LCAI.",
     idea_empty: "Type a few words about your idea first.",
     idea_plan_open: "You already have a plan open. Starting something new clears it from this page.",
     plan_keep: "Open my plan",
