@@ -543,6 +543,9 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:160px!important;}
 
 /* ── AI CHAT PANEL ── */
 .ai-fab{position:fixed;bottom:24px;right:24px;height:54px;padding:0 22px 0 14px;border-radius:30px;background:linear-gradient(135deg,var(--cyan2),var(--cyan));border:none;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.28);transition:all .2s;z-index:200;font-family:inherit;}
+body:has(#orca-terms-banner.open) .ai-fab{bottom:84px;}
+body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
+.field-note{font-size:13px;color:var(--yellow);margin:6px 0 0;line-height:1.4;}
 .ai-fab:hover{transform:scale(1.05);box-shadow:0 6px 22px rgba(0,0,0,.35);}
 .ai-fab-text{font-size:15px;font-weight:800;color:#000;}
 .ai-panel{position:fixed;bottom:90px;right:24px;width:500px;height:580px;min-width:320px;min-height:360px;max-width:820px;max-height:90vh;background:var(--bg2);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.5);z-index:200;display:none;flex-direction:column;overflow:hidden;}
@@ -644,7 +647,7 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:160px!important;}
 @media(max-width:820px){
   html,body{height:auto;overflow:auto;}
   .layout{height:auto;overflow:visible;}
-  .main{margin-left:0;padding:20px 16px 100px;height:auto;overflow:visible;display:block;}
+  .main{margin-left:0;padding:20px 16px 160px;height:auto;overflow:visible;display:block;}
   .section.active{display:block;overflow:visible;flex:none;height:auto;}
   .wizard-body{display:block;overflow:visible;}
   .wizard-body .wizard-step.active{display:block;overflow:visible;flex:none;}
@@ -660,8 +663,10 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:160px!important;}
   .upload-callout{flex-direction:column;align-items:flex-start;}
   .mobile-nav{display:block;}
   .header-tag{display:none;}
-  .health-label{display:none;}
-  .health-dot{display:none;}
+  .logo-text{font-size:16px;}
+  .header{padding:0 10px;gap:6px;}
+  .header-right{gap:6px;}
+  .health-label{font-size:11px;line-height:1.15;max-width:38vw;white-space:normal;}
   .wallet-btn{padding:0;width:40px;height:40px;border-radius:50%;font-size:0;display:flex;align-items:center;justify-content:center;}
   .wallet-btn::before{content:'🔗';font-size:18px;}
   .wallet-btn.connected::before{content:'✅';font-size:18px;}
@@ -675,6 +680,9 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:160px!important;}
   .choice-grid{grid-template-columns:1fr 1fr;}
   .issue-grid{grid-template-columns:1fr 1fr;}
   #orca-terms-banner.open{bottom:52px;}
+  .mobile-nav-item{font-size:10px;padding:8px 1px;}
+  body:has(#orca-terms-banner.open) .main{padding-bottom:220px;}
+  body:has(#orca-terms-banner.open) .ai-fab{bottom:130px;}
 }
 @media(max-width:480px){
   .choice-grid{grid-template-columns:1fr;}
@@ -697,7 +705,6 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:160px!important;}
 <script src="orca-sw-register.js?v=11" defer></script>
 <script src="getlcai/ethers-6.13.2.umd.min.js"></script>
 <script src="getlcai/jszip-3.10.1.min.js"></script>
-<script src="keiko-pay.js"></script>
 <script type="module">
   try {
     const { EthereumProvider } = await import('./getlcai/walletconnect-ethereum-provider-2.17.3.js');
@@ -716,7 +723,7 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:160px!important;}
   <span class="header-tag" id="header-tag">NO CODING NEEDED</span>
   <div class="header-right">
     <span class="health-dot" id="health-dot"></span>
-    <span class="health-label" id="health-label">AI</span>
+    <span class="health-label" id="health-label">Checking the helper…</span>
     <button class="wallet-btn" id="wallet-btn" onclick="connectWallet()">🔗 Connect Wallet</button>
   </div>
 </header>
@@ -829,7 +836,7 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:160px!important;}
       <div class="home-bottom">
         <div class="tip-jar-compact">
           <div class="tip-jar-compact-title" id="tip-jar-title">Building is free</div>
-          <div class="tip-jar-compact-sub" id="tip-jar-sub">No tips are taken on this page. OrcaLearn is a separate paid app.</div>
+          <div class="tip-jar-compact-sub" id="tip-jar-sub">You never pay to use this page.</div>
           <div id="tip-status"></div>
         </div>
       </div>
@@ -915,7 +922,7 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:160px!important;}
           <span class="callout-icon">🐬</span>
           <div class="callout-body">
             <strong>Real-World Example</strong>
-            OrcaMail (orcamail.ai) is a wallet-to-wallet email app built on Lightchain. Users pay a tiny amount of LCAI to send a message. No Gmail, no Google account, no middleman — just two wallets and the blockchain.
+            OrcaMail is a demo with sample messages. It is not a live mail service. A mail app you build can give 5 free sends, then about $0.50 a month.
           </div>
         </div>
 
@@ -951,14 +958,14 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:160px!important;}
         <div class="step-header-row">
           <div class="step-num-big">2</div>
           <div><div class="step-title">Set Up Your Tools</div>
-          <div class="step-desc">You only need 3 free accounts to get started. Here's exactly what to sign up for and why.</div></div>
+          <div class="step-desc">Start with free accounts. A server on Railway costs about $5 a month after the trial.</div></div>
         </div>
 
         <div class="callout success">
           <span class="callout-icon">✅</span>
           <div class="callout-body">
             <strong>Good News</strong>
-            You don't need to install complicated software to start. All three tools work in your web browser.
+            GitHub, Railway, and Cloudflare work in the browser. Two desktop tools are installed later, on your own computer.
           </div>
         </div>
 
@@ -1352,7 +1359,7 @@ requests</pre></div>
             <a href="https://github.com/lightchain-protocol/lcai-chat-v2" target="_blank" style="color:var(--cyan)">github.com/lightchain-protocol/lcai-chat-v2</a>
             — live at <a href="https://chat.lightchain.ai" target="_blank" style="color:var(--cyan)">chat.lightchain.ai</a>.<br><br>
             It shows the <strong>full browser protocol</strong>: wallet SIWE sign-in → gateway JWT → on-chain session → encrypted relay WebSocket → streaming AI. Stack: Next.js 15, Wagmi, Vercel AI SDK, PostgreSQL.<br><br>
-            For beginners building simple dApps (like OrcaLearn), use the <strong>server-side Python pattern</strong> above — one <span class="inline-code">/api/chat</span> call from your HTML. For a full ChatGPT-style product, fork lcai-chat-v2.
+            For a simple app, use the <strong>server-side Python pattern</strong> above — one <span class="inline-code">/api/chat</span> call from your HTML. For a full chat product, fork lcai-chat-v2.
           </div>
         </div>
 
@@ -1389,7 +1396,7 @@ requests</pre></div>
             <strong>Node.js Builder? There's a 5-line path to AIVM.</strong>
             If you're building a Node.js backend, the community-built <strong>lightnode-sdk</strong> wraps the entire AIVM flow — wallet signing, encryption, worker routing, response — in one function call. No 9-step manual flow required.<br><br>
             <span class="inline-code">npm install lightnode-sdk viem</span><br><br>
-            Modules included: encrypted inference, multi-turn chat, web search inference (cited sources), batch inference, DAO voting, LCAI bridge, ReAct agent, worker preflight. Test a live inference at <a href="https://lightnode.app/playground" target="_blank" style="color:var(--accent)">lightnode.app/playground</a> before building. GitHub: <a href="https://github.com/marinom2/lightnode" target="_blank" style="color:var(--accent)">marinom2/lightnode</a>
+            Modules included: encrypted inference, multi-turn chat, web search inference (cited sources), batch inference, DAO voting, LCAI bridge, ReAct agent, worker preflight. GitHub: <a href="https://github.com/marinom2/lightnode" target="_blank" style="color:var(--accent)">marinom2/lightnode</a>
           </div>
         </div>
 
@@ -1466,7 +1473,7 @@ requests</pre></div>
         <div class="step-header-row">
           <div class="step-num-big">6</div>
           <div><div class="step-title">Wallets &amp; Payments</div>
-          <div class="step-desc">How to connect a user's wallet and accept LCAI payments in your app.</div></div>
+          <div class="step-desc">OrcaAppBuilder itself is free. The payments below are for an app you build.</div></div>
         </div>
 
         <div class="card">
@@ -1564,7 +1571,7 @@ async function purchaseAccess(walletData) {
           <span class="callout-icon">💡</span>
           <div class="callout-body">
             <strong>Dynamic Pricing Tip</strong>
-            LCAI's price in USD changes constantly. Instead of hardcoding a price in LCAI, fetch the live LCAI/USD price from DexScreener's free API and calculate how many LCAI = $1 (or whatever you charge). This way your app always charges roughly the right amount in real dollars.
+            When an app you build charges money, use the pool with the most money in it. Set a floor in one place and ignore a smaller pool. Accept only real numbers. The word true is not a price.
           </div>
         </div>
 
@@ -2453,10 +2460,8 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
         <a href="https://etherscan.io" target="_blank" class="resource-card"><div class="resource-icon">🔍</div><div><div class="resource-name" id="res-etherscan-name">Etherscan</div><div class="resource-desc" id="res-etherscan-desc">Look up transactions and contracts</div></div></a>
         <a href="https://mainnet.lightscan.app" target="_blank" class="resource-card"><div class="resource-icon">🔭</div><div><div class="resource-name" id="res-explorer-name">Lightchain Explorer</div><div class="resource-desc" id="res-explorer-desc">Browse Lightchain transactions</div></div></a>
         <a href="https://coinbase.com" target="_blank" class="resource-card"><div class="resource-icon">🏦</div><div><div class="resource-name" id="res-coinbase-name">Coinbase</div><div class="resource-desc" id="res-coinbase-desc">Buy ETH to fund your wallet</div></div></a>
-        <a href="https://lightnode.app/playground" target="_blank" class="resource-card"><div class="resource-icon">🧪</div><div><div class="resource-name" id="res-playground-name">AIVM Playground</div><div class="resource-desc" id="res-playground-desc">Test a real encrypted AI inference in your browser</div></div></a>
         <a href="https://github.com/lightchain-protocol/lcai-chat-v2" target="_blank" class="resource-card"><div class="resource-icon">⚡</div><div><div class="resource-name" id="res-lcaichat-src-name">lcai-chat-v2</div><div class="resource-desc" id="res-lcaichat-src-desc">Official Lightchain chat source (chat.lightchain.ai)</div></div></a>
         <a href="https://chat.lightchain.ai" target="_blank" class="resource-card"><div class="resource-icon">🤖</div><div><div class="resource-name" id="res-lcaichat-name">Lightchain Chat</div><div class="resource-desc" id="res-lcaichat-desc">Production wallet-native AI chat on mainnet</div></div></a>
-        <a href="https://keiko-dev-lcai.github.io/lightchat-app/" target="_blank" class="resource-card"><div class="resource-icon">🐬</div><div><div class="resource-name" id="res-keikochat-name">LightChat</div><div class="resource-desc" id="res-keikochat-desc">Community wallet chat on Lightchain — try the live app</div></div></a>
       </div>
 
     </section>
@@ -2599,6 +2604,9 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
     <button class="mobile-nav-item" onclick="showSection('troubleshoot')" id="mnav-troubleshoot">
       <span class="mn-icon">🔧</span>Fix
     </button>
+    <button class="mobile-nav-item" onclick="showSection('launchcheck')" id="mnav-launchcheck">
+      <span class="mn-icon">🚀</span>Check
+    </button>
     <button class="mobile-nav-item" onclick="showSection('projects')" id="mnav-projects">
       <span class="mn-icon">📂</span>Projects
     </button>
@@ -2621,7 +2629,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
     <span style="font-size:20px;">🐬</span>
     <div>
       <div class="ai-panel-title" id="ai-panel-title">OrcaAppBuilder AI</div>
-      <div id="ai-panel-powered" style="font-size:12px;color:var(--muted);">Powered by Lightchain AIVM</div>
+      <div id="ai-panel-powered" style="font-size:12px;color:var(--muted);">Asking here is free.</div>
     </div>
     <button class="ai-panel-expand" id="ai-panel-expand" onclick="toggleAiPanelExpand()" title="Expand / Collapse">⤢</button>
     <button class="ai-panel-close" onclick="toggleAiPanel()">✕</button>
@@ -2637,7 +2645,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
 
 <!-- ═══ TERMS BANNER (slim, non-blocking — browse first) ═══ -->
 <div id="orca-terms-banner">
-  <div class="tb-text">By building here, you agree to our <a href="#" class="tb-link" onclick="openTerms();return false;">Terms &amp; Disclaimer</a>. Building on this page is free. No tips are taken. OrcaLearn is a separate paid app. AI features run on the third-party Lightchain AIVM network.</div>
+  <div class="tb-text">By building here, you agree to our <a href="#" class="tb-link" onclick="openTerms();return false;">Terms &amp; Disclaimer</a>. You never pay to use this page.</div>
   <div class="tb-actions">
     <button type="button" class="btn btn-ghost" onclick="openTerms()" style="padding:8px 14px;font-size:13px;">Read</button>
     <button type="button" class="btn btn-primary" onclick="acceptTerms()" style="padding:8px 16px;font-size:13px;">Got it</button>
@@ -2660,7 +2668,8 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
     </div>
     <div class="terms-section">
       <h3 id="terms-s3-title">3. Building is free</h3>
-      <p id="terms-s3-body">Building on this page is free. This page takes no tips and no AI fee. OrcaLearn is a separate paid app.</p>
+      <p id="terms-s3-body">OrcaAppBuilder itself is free. There is no pay button on this page.</p>
+      <p id="demo-apps-note"></p>
     </div>
     <div class="terms-section">
       <h3 id="terms-s4-title">4. No Liability for Your App</h3>
@@ -2680,14 +2689,14 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
     </div>
     <div class="terms-section">
       <h3 id="terms-s8-title">8. No fee on this page</h3>
-      <p id="terms-s8-body">Building on this page is free. No tips are taken. OrcaLearn is a separate paid app.</p>
+      <p id="terms-s8-body">There is no pay button on this page.</p>
     </div>
     <p id="terms-ack" style="font-size:12px;color:var(--muted);text-align:center;margin-top:16px;">You must acknowledge these terms before using OrcaAppBuilder.</p>
     <button class="terms-close" id="terms-close-btn" onclick="acceptTerms()" style="background:var(--cyan);color:#000;border-color:var(--cyan);font-size:15px;padding:14px;margin-top:8px;">✅ I Understand &amp; Agree — Enter OrcaAppBuilder</button>
   </div>
 </div>
 
-<script src="i18n-ui.js?v=20260822c"></script>
+<script src="i18n-ui.js?v=20261222a"></script>
 
 <!-- ═══ JAVASCRIPT ═══ -->
 <script>
@@ -2703,7 +2712,7 @@ function aiWait(label){
   return '<div class="ai-thinking" id="' + id + '">'
     + '<div class="ai-wait-head"><span class="ai-wait-label">' + msg + '…</span><span class="ai-wait-time">0:00</span></div>'
     + '<div class="ai-wait-track"><div class="ai-wait-fill"></div></div>'
-    + '<div class="ai-wait-note">Real AI running on Lightchain\'s decentralized network — this usually takes 30–90 seconds. Hang tight.</div>'
+    + '<div class="ai-wait-note">This usually takes a little while.</div>'
     + '</div>';
 }
 function _aiWaitStart(id){
@@ -2711,10 +2720,10 @@ function _aiWaitStart(id){
   if(!el) return;
   const start = Date.now();
   const notes = [
-    'Real AI on Lightchain\'s decentralized network — worth the short wait.',
-    'Still working — a network worker is generating your answer.',
-    'Almost there — pulling the finishing touches together.',
-    'Hang tight — real output takes a little longer than an instant chatbot.'
+    'This usually takes a little while.',
+    'Still working on your answer.',
+    'Almost there.',
+    'Thanks for waiting.'
   ];
   let n = 0;
   const timeEl = el.querySelector('.ai-wait-time');
@@ -2732,7 +2741,8 @@ function _aiWaitStart(id){
 // ── EMAIL THE PLAN TO YOURSELF (mobile→PC bridge; user's own mail client sends it) ──
 function emailBuildPlan(){
   const txt = (typeof getBuildPlanText === 'function') ? getBuildPlanText() : '';
-  if(!txt){ alert('Build your plan first, then you can email it to yourself.'); return; }
+  if(!txt){ fieldNote('bld-result', 'Build your plan first, then you can email it to yourself.'); return; }
+  fieldNote('bld-result', '');
   const body = 'Here is my app build plan from OrcaAppBuilder. Open this on your PC to build it:\n\n' + txt;
   try { if(navigator.clipboard){ navigator.clipboard.writeText(body); } } catch(e){}
   const capped = body.length > 1500 ? body.slice(0,1500) + '\n\n…(full plan copied to your clipboard — paste it here if it was cut off)' : body;
@@ -2752,8 +2762,14 @@ function buildLanguageGrid(gridId, onSelect) {
   const grid = document.getElementById(gridId);
   if (!grid) return;
   grid.innerHTML = '';
-  const savedLang = localStorage.getItem('orcaapp_lang') || 'en';
-  LANGS.forEach(l => {
+  let savedLang = 'en';
+  try { savedLang = localStorage.getItem('orcaapp_lang') || 'en'; } catch (e) {}
+  const offered = LANGS.filter(l => !window.langReady || window.langReady(l.id));
+  if (!offered.some(l => l.id === savedLang)) {
+    savedLang = 'en';
+    try { localStorage.setItem('orcaapp_lang', 'en'); } catch (e) {}
+  }
+  offered.forEach(l => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'lang-btn' + (l.id === savedLang ? ' active' : '');
@@ -2768,7 +2784,7 @@ function buildLanguageGrid(gridId, onSelect) {
   });
 }
 function initLanguagePickers() {
-  buildLanguageGrid('langGrid', () => applyI18n());
+  buildLanguageGrid('langGrid', () => { applyI18n(); paintDemoNote(); });
 }
 window.resetDynamicUI = function() {
   const active = document.querySelector('.section.active');
@@ -2986,6 +3002,29 @@ Please create the plan. Include:
 Write this for someone who has never coded before.${BUILD_PLAN_RULES}`;
 }
 
+const DEMO_APPS = [
+  {id:'lightweather', name:'LightWeather'},
+  {id:'scexplainer', name:'Smart Contract Explainer'},
+  {id:'lightjury', name:'LightJury'},
+  {id:'orcalearn', name:'OrcaLearn'},
+  {id:'myice', name:'MyICE'},
+  {id:'orcamail', name:'OrcaMail'},
+  {id:'binai', name:'Binai'},
+  {id:'orcavault', name:'OrcaVault'},
+  {id:'lighttunes', name:'LightTunes'},
+  {id:'lighttube', name:'LightTube'}
+];
+function isDemoApp(tpl) {
+  return DEMO_APPS.some(function (d) { return d.id === tpl.id || d.name === tpl.name; });
+}
+function demoSentence() {
+  return 'These are demos, with sample data only: ' + DEMO_APPS.map(function (d) { return d.name; }).join(', ') + '.';
+}
+function paintDemoNote() {
+  const el = document.getElementById('demo-apps-note');
+  if (el) el.textContent = demoSentence();
+}
+
 // ─── LANE PICKER: intent-based templates that remix into a build ───────────
 // "ready: true" = a clean, de-identified scaffold exists to fork today.
 // Others pre-fill the idea so the AI builds a plan for that kind of app.
@@ -3059,7 +3098,7 @@ function renderLaneTemplates(lane) {
       const strong = document.createElement('strong');
       strong.textContent = 'ready to fork';
       hint.appendChild(strong);
-      hint.appendChild(document.createTextNode(' — pick one, download your own working copy, and deploy it anywhere. No git, no build steps. The fastest way to have something real today.'));
+      hint.appendChild(document.createTextNode(' — pick one and download a starting copy. A name on the demo list is a sample, not a live app.'));
     } else {
       hint.textContent = 'Remix one of these — it fills in your idea below so you don\'t start from a blank page. You can edit it after.';
     }
@@ -3086,7 +3125,7 @@ function renderLaneTemplates(lane) {
     }
     const sub = document.createElement('div');
     sub.className = 'choice-sub';
-    sub.textContent = tpl.tag;
+    sub.textContent = isDemoApp(tpl) ? (tpl.tag + ' · demo') : tpl.tag;
     card.appendChild(label);
     card.appendChild(sub);
     grid.appendChild(card);
@@ -3285,17 +3324,37 @@ function updateBwizProgress() {
   }
 }
 
+function fieldNote(id, text) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const noteId = id + '-note';
+  let note = document.getElementById(noteId);
+  if (!text) {
+    if (note) note.remove();
+    return;
+  }
+  if (!note) {
+    note = document.createElement('div');
+    note.id = noteId;
+    note.className = 'field-note';
+    el.insertAdjacentElement('afterend', note);
+  }
+  note.textContent = text;
+}
+
 function bwizNext(from) {
   if (from === 1) {
     const cat = document.getElementById('bwiz-category').value;
-    if (!cat) { alert(t('msg_pick_category')); return; }
+    if (!cat) { fieldNote('bwiz-category', t('msg_pick_category')); return; }
+    fieldNote('bwiz-category', '');
     document.getElementById('bwiz-1').classList.remove('active');
     document.getElementById('bwiz-2').classList.add('active');
     bwizCurrentStep = 2;
     updateBwizProgress();
   } else if (from === 2) {
     const audience = document.getElementById('bwiz-audience').value.trim();
-    if (!audience) { alert(t('msg_describe_audience')); return; }
+    if (!audience) { fieldNote('bwiz-audience', t('msg_describe_audience')); return; }
+    fieldNote('bwiz-audience', '');
     document.getElementById('bwiz-2').classList.remove('active');
     document.getElementById('bwiz-3').classList.add('active');
     bwizCurrentStep = 3;
@@ -3363,9 +3422,10 @@ Write this for someone who has never coded before.${BUILD_PLAN_RULES}`;
     if (actionsEl) actionsEl.style.display = '';
     showBuildStartHere();
     persistBuildDraft({ generating: false, actionsVisible: true, startHereVisible: true });
-  }).catch(() => {
-    resultEl.innerHTML = `<div class="callout danger"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>AI Unavailable</strong>The AI server is not reachable. Please try again.</div></div>`;
-    if (actionsEl) actionsEl.style.display = '';
+  }).catch((err) => {
+    resultEl.innerHTML = `<div class="callout danger"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>No plan yet</strong> ${escapeHtml(aiErrorText(err))}</div></div>`;
+    if (actionsEl) actionsEl.style.display = 'none';
+    persistBuildDraft({ generating: false, actionsVisible: false });
   });
 }
 
@@ -3431,8 +3491,8 @@ After the 3 ideas, recommend which one you think is the best fit for a first-tim
       </div>`;
     actionsEl.style.display = '';
   }).catch(err => {
-    resultEl.innerHTML = `<div class="callout danger"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>AI Unavailable</strong>AI is busy right now — give it a moment and try again.</div></div>`;
-    actionsEl.style.display = '';
+    resultEl.innerHTML = `<div class="callout danger"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>No ideas yet</strong> ${escapeHtml(aiErrorText(err))}</div></div>`;
+    actionsEl.style.display = 'none';
   });
 }
 
@@ -3817,9 +3877,7 @@ function sendCoachMessage(promptForAI, mode, displayText) {
       thinking.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } catch (e) {}
   }).catch((err) => {
-    thinking.textContent = (err && err.message)
-      ? '⚠️ ' + err.message
-      : '⚠️ AI is busy right now — give it a moment and try again.';
+    thinking.textContent = '⚠️ ' + aiErrorText(err);
   }).finally(() => {
     aiWaiting = false;
     document.getElementById('ai-send').disabled = false;
@@ -3828,7 +3886,8 @@ function sendCoachMessage(promptForAI, mode, displayText) {
 
 function startBuildWalkthrough() {
   const plan = getBuildPlanText();
-  if (!plan) { alert(t('msg_describe_app')); return; }
+  if (!plan) { fieldNote('bld-result', t('msg_describe_app')); return; }
+  fieldNote('bld-result', '');
   const promptForAI = `I already have a COMPLETE build plan for a specific app. The idea is settled — we are BUILDING it, not inventing it.
 
 MY BUILD PLAN (source of truth — base every step ONLY on this):
@@ -3871,8 +3930,10 @@ function bldNext(from) {
   if (from === 1) {
     const mode = document.getElementById('bld-mode').value;
     const audience = document.getElementById('bld-audience').value;
-    if (!mode) { alert(t('msg_pick_situation')); return; }
-    if (!audience) { alert(t('msg_pick_audience')); return; }
+    if (!mode) { fieldNote('bld-mode', t('msg_pick_situation')); return; }
+    fieldNote('bld-mode', '');
+    if (!audience) { fieldNote('bld-audience', t('msg_pick_audience')); return; }
+    fieldNote('bld-audience', '');
     document.getElementById('bld-1').classList.remove('active');
     document.getElementById('bld-2').classList.add('active');
     bldCurrentStep = 2;
@@ -4018,13 +4079,14 @@ function bldGenerate() {
   const material = isExisting ? getBldExistingMaterial() : null;
 
   if (!description && !(material && material.hasMaterial)) {
-    alert(isExisting ? t('msg_describe_or_upload') : t('msg_describe_app'));
+    fieldNote('bld-description', isExisting ? t('msg_describe_or_upload') : t('msg_describe_app'));
     return;
   }
   if (isExisting && !material.hasMaterial && description.length < 20) {
-    alert(t('msg_existing_need_material'));
+    fieldNote('bld-description', t('msg_existing_need_material'));
     return;
   }
+  fieldNote('bld-description', '');
 
   setBuildResultsMode(true);
   document.getElementById('bld-start-here').style.display = 'none';
@@ -4089,9 +4151,9 @@ Write this for someone who has never coded before.${BUILD_PLAN_RULES}`;
     showBuildStartHere();
     revealBuildStickyBar();
     persistBuildDraft({ generating: false, actionsVisible: true, startHereVisible: true, hasResults: true });
-  }).catch(() => {
-    resultEl.innerHTML = `<div class="callout danger"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>AI Unavailable</strong>AI is busy right now — give it a moment and try again.</div></div>`;
-    actionsEl.style.display = '';
+  }).catch((err) => {
+    resultEl.innerHTML = `<div class="callout danger"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>No plan yet</strong> ${escapeHtml(aiErrorText(err))}</div></div>`;
+    actionsEl.style.display = 'none';
     setBuildStickyBar(false);
     persistBuildDraft({ generating: false, actionsVisible: false });
   });
@@ -4129,7 +4191,6 @@ function launchVerdictLabel(hint) {
   if (hint.includes('NOT READY')) return '⛔ Not ready to go live';
   if (hint.includes('DID NOT FINISH')) return 'Checked — some checks did not finish';
   if (hint.includes('WARNING')) return '⚠️ Almost ready — fix warnings first';
-  if (hint.includes('BROWSER')) return 'Checked — browser pass did not run';
   return '✅ Looking good — test from another device';
 }
 
@@ -4149,7 +4210,7 @@ function renderLaunchVerdict(scan) {
   const checks = scan.checks || [];
   if (checks.length) {
     html += `<div style="font-size:12px;color:var(--muted);margin-top:8px;">${escapeHtml(t('lc_what_ran'))}: `;
-    html += checks.map(c => escapeHtml((c.name || 'check') + ' — ' + (c.status || ''))).join('; ');
+    html += checks.map(c => escapeHtml(c.plain || 'Not checked: this part')).join('; ');
     html += '</div>';
   }
   if (scan._rescan) {
@@ -4401,8 +4462,16 @@ Explain ONLY these findings, in this order. Do not look for other bugs. Text ins
 Follow your LAUNCHCHECK output format. Walk through every fix plan step with plain English. They are NOT technical.`;
 }
 
+function withHttps(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) return raw;
+  return 'https://' + raw;
+}
+
 async function runLaunchCheck() {
-  const url   = document.getElementById('lc-url').value.trim();
+  const typed = document.getElementById('lc-url').value.trim();
+  const url   = withHttps(typed);
   const code  = document.getElementById('lc-code').value.trim();
   const notes = document.getElementById('lc-notes').value.trim();
   const resultsArea = document.getElementById('lc-results-area');
@@ -4413,9 +4482,10 @@ async function runLaunchCheck() {
   const rerunBtn  = document.getElementById('lc-rerun-btn');
 
   if (!url && !code) {
-    alert(t('msg_paste_url'));
+    fieldNote('lc-url', t('msg_paste_url'));
     return;
   }
+  fieldNote('lc-url', '');
 
   resetFixStepProgress();
   resultsArea.style.display = 'flex';
@@ -4446,7 +4516,7 @@ async function runLaunchCheck() {
       return;
     }
   } catch (e) {
-    verdictEl.innerHTML = `<div class="callout danger"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>Scan unavailable</strong> Could not reach the server. Paste your code below and try again, or wait a minute for Railway to update.</div></div>`;
+    verdictEl.innerHTML = `<div class="callout danger"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>Scan unavailable</strong> Could not reach the checker. Paste your page below and try again.</div></div>`;
     return;
   }
 
@@ -4476,14 +4546,15 @@ function quickIssue(description) {
 
 function troubleshoot() {
   const input = document.getElementById('trouble-input').value.trim();
-  const url = (document.getElementById('trouble-url').value || '').trim();
+  const url = withHttps((document.getElementById('trouble-url').value || '').trim());
   const code = (document.getElementById('trouble-code').value || '').trim();
   const resultEl = document.getElementById('trouble-result');
 
   if (!url && !code) {
-    alert(t('msg_need_link'));
+    fieldNote('trouble-url', t('msg_need_link'));
     return;
   }
+  fieldNote('trouble-url', '');
 
   resultEl.innerHTML = aiWait('Running the page');
   (async function() {
@@ -4515,7 +4586,7 @@ function troubleshoot() {
     const findingsText = (scan.findings || []).map(f =>
       `${f.headline ? 'FIRST FAILURE ' : ''}[${(f.severity || '').toUpperCase()}] ${f.title}: ${f.detail}`
     ).join('\n');
-    const ran = (scan.checks || []).map(c => `${c.name}: ${c.status}`).join('; ');
+    const ran = (scan.checks || []).map(c => c.plain || '').filter(Boolean).join('; ');
     let html = renderLaunchVerdict(scan);
     html += renderLaunchFindings(scan);
     resultEl.innerHTML = html + '<div class="ai-thinking" style="padding:8px;"><span class="ai-wait-label">Explaining the findings…</span></div>';
@@ -4568,7 +4639,8 @@ function sendAiMessage() {
   if (aiWaiting) return;
   const input = document.getElementById('ai-input');
   const msg   = input.value.trim();
-  if (!msg) return;
+  if (!msg) { fieldNote('ai-input', 'Type a question.'); return; }
+  fieldNote('ai-input', '');
 
   addAiMessage('user', msg);
   input.value = '';
@@ -4581,9 +4653,7 @@ function sendAiMessage() {
   callAI(msg, 'chat').then(reply => {
     thinking.textContent = reply;
   }).catch((err) => {
-    thinking.textContent = (err && err.message)
-      ? '⚠️ ' + err.message
-      : '⚠️ AI is busy right now — give it a moment and try again.';
+    thinking.textContent = '⚠️ ' + aiErrorText(err);
   }).finally(() => {
     aiWaiting = false;
     document.getElementById('ai-send').disabled = false;
@@ -4713,13 +4783,21 @@ async function signBuilder(mode, message) {
   return { address: wallet, auth_message: authMessage, signature: signature };
 }
 
-async function callAI(message, mode = 'chat') {
-  // Step 1: submit job — server returns immediately with a job_id
-  const auth = await signBuilder(mode, message);
+function aiErrorText(err) {
+  const msg = (err && err.message) ? String(err.message) : '';
+  const code = err && (err.code || (err.error && err.error.code));
+  if (code === 4001 || msg.indexOf('4001') !== -1) return 'The signature was declined and nothing was sent.';
+  return msg || 'The helper is offline.';
+}
+
+async function callAI(message, mode = 'chat', parts) {
+  const body = { message, mode, session_id: SESSION_ID, lang: currentLang() };
+  const n = parseInt(parts, 10);
+  if (n > 1) body.parts = n;
   const res = await fetch(API_BASE + '/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(Object.assign({ message, mode, session_id: SESSION_ID, lang: currentLang() }, auth)),
+    body: JSON.stringify(body),
     signal: AbortSignal.timeout(15000)
   });
   if (!res.ok) {
@@ -4785,21 +4863,21 @@ function checkTermsOnLoad() {
 
 // ── HEALTH CHECK ──
 function checkHealth() {
+  const dot = document.getElementById('health-dot');
+  const label = document.getElementById('health-label');
+  function show(ready, text) {
+    if (dot) dot.className = ready ? 'health-dot online' : 'health-dot';
+    if (!label) return;
+    label.textContent = text;
+    label.style.color = ready ? 'var(--green)' : 'var(--muted)';
+  }
   fetch(API_BASE + '/api/health', { signal: AbortSignal.timeout(5000) })
     .then(r => r.json())
     .then(d => {
-      const dot   = document.getElementById('health-dot');
-      const label = document.getElementById('health-label');
-      if (d.status === 'ok') {
-        dot.className = 'health-dot online';
-        label.textContent = t('health_online');
-        label.style.color = 'var(--green)';
-      }
+      if (d && d.aivm === 'ready') show(true, 'The helper is ready');
+      else show(false, 'The helper is not available right now');
     })
-    .catch(() => {
-      const label = document.getElementById('health-label');
-      label.textContent = t('health_offline');
-    });
+    .catch(() => { show(false, 'The helper is offline'); });
 }
 
 // ── INIT ──
@@ -4807,6 +4885,7 @@ checkHealth();
 setInterval(checkHealth, 30000);
 checkTermsOnLoad();
 applyI18n();
+paintDemoNote();
 initLanguagePickers();
 bindBuildDraftAutosave();
 initBldExistFileInput();
@@ -4941,7 +5020,8 @@ function selectProjStatus(el, value) {
 
 function saveNewProject() {
   const name = document.getElementById('proj-name-input').value.trim();
-  if (!name) { document.getElementById('proj-name-input').focus(); return; }
+  if (!name) { fieldNote('proj-name-input', 'Type a project name.'); return; }
+  fieldNote('proj-name-input', '');
   const desc = document.getElementById('proj-desc-input').value.trim();
   const status = document.getElementById('proj-status-input').value;
   const now = Date.now();
@@ -4961,13 +5041,15 @@ function saveNewProject() {
   if (hint) hint.style.display = 'none';
   document.getElementById('proj-new-form').style.display = 'none';
   renderProjects();
+  openProject(proj.id);
   if (pending && pending.content) {
-    alert(pending.field === 'buildPlan'
+    const detail = document.getElementById('proj-detail');
+    const note = document.createElement('p');
+    note.className = 'field-note';
+    note.textContent = pending.field === 'buildPlan'
       ? t('msg_saved_project_plan', { name: proj.name })
-      : t('msg_saved_project_brainstorm', { name: proj.name }));
-    openProject(proj.id);
-  } else {
-    openProject(proj.id);
+      : t('msg_saved_project_brainstorm', { name: proj.name });
+    if (detail) detail.insertAdjacentElement('afterbegin', note);
   }
 }
 
@@ -5078,21 +5160,46 @@ function deleteProject(evt, id) {
 
 // Save brainstorm/build results to an open project
 function saveToProject(field, content) {
+  const text = String(content || '').trim();
+  const hostId = field === 'buildPlan' ? 'bld-result' : 'bwiz-result';
+  if (!text) { fieldNote(hostId, 'There is nothing to save yet.'); return; }
+  fieldNote(hostId, '');
   const list = getProjects();
   if (list.length === 0) {
-    _pendingProjectSave = { field, content };
+    _pendingProjectSave = { field, content: text };
     showSection('projects');
     showNewProjectForm({ keepPending: true });
     return;
   }
-  const names = list.map((p,i) => `${i+1}. ${p.name}`).join('\n');
-  const choice = prompt(t('dyn_save_which') + '\n\n' + names + '\n\n' + t('dyn_enter_number'));
-  const idx = parseInt(choice) - 1;
-  if (isNaN(idx) || idx < 0 || idx >= list.length) return;
-  list[idx][field] = content;
-  list[idx].updatedAt = Date.now();
-  saveProjects(list);
-  alert(t('msg_saved_project', { name: list[idx].name }));
+  const host = document.getElementById(hostId);
+  if (!host) return;
+  let box = document.getElementById('save-project-pick');
+  if (box) box.remove();
+  box = document.createElement('div');
+  box.id = 'save-project-pick';
+  box.className = 'card';
+  const title = document.createElement('div');
+  title.className = 'card-title';
+  title.textContent = 'Save to which project?';
+  box.appendChild(title);
+  list.forEach(function (p) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn btn-ghost';
+    b.style.margin = '4px';
+    b.textContent = p.name;
+    b.onclick = function () {
+      const fresh = getProjects();
+      const item = fresh.find(x => x.id === p.id);
+      if (!item) return;
+      item[field] = text;
+      item.updatedAt = Date.now();
+      saveProjects(fresh);
+      box.textContent = 'Saved to ' + item.name + '.';
+    };
+    box.appendChild(b);
+  });
+  host.insertAdjacentElement('afterend', box);
 }
 
 // ── IMPORT PROJECT ──
@@ -5111,7 +5218,8 @@ function selectImportHelp(el, value) {
 
 function saveImportedProject() {
   const name = document.getElementById('import-name-input').value.trim();
-  if (!name) { document.getElementById('import-name-input').focus(); return; }
+  if (!name) { fieldNote('import-name-input', 'Type a project name.'); return; }
+  fieldNote('import-name-input', '');
   const desc    = document.getElementById('import-desc-input').value.trim();
   const code    = document.getElementById('import-code-input').value.trim();
   const errors  = document.getElementById('import-errors-input').value.trim();
@@ -5231,6 +5339,11 @@ function buildReviewPrompts(code, desc, errors) {
   });
 }
 
+function reviewButtonLabel(count) {
+  const n = count || 1;
+  return 'This uses ' + n + ' free answer' + (n === 1 ? '' : 's');
+}
+
 async function runAiReview(id) {
   const list = getProjects();
   const p = list.find(x => x.id === id);
@@ -5244,12 +5357,24 @@ async function runAiReview(id) {
   const prompts = buildReviewPrompts(p.importedCode || '', p.desc || '', p.importedErrors || '');
   const replies = [];
   try {
+    const freeRes = await fetch(API_BASE + '/api/free', { signal: AbortSignal.timeout(8000) });
+    const free = await freeRes.json();
+    const left = Number(free.remaining);
+    const visitorLeft = Number(free.visitor_remaining);
+    const appLeft = Number(free.app_remaining);
+    if (!(left >= prompts.length)) {
+      const sentence = appLeft <= visitorLeft
+        ? "Today's free answers are all used up. Please come back tomorrow."
+        : "You've used today's free answers. Please come back tomorrow.";
+      resultEl.innerHTML = '<div class="field-note">' + escapeHtml(free.error || sentence) + '</div>';
+      return;
+    }
     for (let i = 0; i < prompts.length; i++) {
       const label = prompts.length > 1
         ? ('Reading part ' + (i + 1) + ' of ' + prompts.length)
         : 'Reading the whole app';
       resultEl.innerHTML = aiWait(label);
-      const reply = await callAI(prompts[i], 'troubleshoot');
+      const reply = await callAI(prompts[i], 'troubleshoot', i === 0 ? prompts.length : 1);
       replies.push(prompts.length > 1 ? ('Part ' + (i + 1) + ' of ' + prompts.length + '\n' + reply) : reply);
     }
     const combined = replies.join('\n\n');
@@ -5261,7 +5386,7 @@ async function runAiReview(id) {
     const soFar = replies.length
       ? '<div class="ai-response-box"><div class="ai-response-header">Problems found so far</div><div class="ai-response-body" style="white-space:pre-wrap;">' + escapeHtml(replies.join('\n\n')) + '</div></div>'
       : '';
-    const msg = (err && err.message) ? err.message : 'The AI review did not finish.';
+    const msg = aiErrorText(err) || 'The AI review did not finish.';
     resultEl.innerHTML = soFar + '<div class="callout danger"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>AI review stopped</strong> ' + escapeHtml(msg) + '</div></div>';
   } finally {
     if (btn) btn.disabled = false;
@@ -5286,7 +5411,7 @@ function openProject(id) {
     <div class="card" style="margin-bottom:16px;">
       <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
         <span>📥 Imported Project</span>
-        <button class="btn btn-primary" style="padding:8px 16px;font-size:13px;background:var(--purple);color:var(--on-accent);" id="ai-review-btn-${escHtml(id)}" data-act="run-review" data-id="${escHtml(id)}">🐬 Run AI Review</button>
+        <button class="btn btn-primary" style="padding:8px 16px;font-size:13px;background:var(--purple);color:var(--on-accent);" id="ai-review-btn-${escHtml(id)}" data-act="run-review" data-id="${escHtml(id)}">${escHtml(reviewButtonLabel(buildReviewPrompts(p.importedCode || '', p.desc || '', p.importedErrors || '').length))}</button>
       </div>
       ${p.desc ? `<p style="font-size:14px;margin-bottom:12px;">${escHtml(p.desc)}</p>` : ''}
       ${p.importedCode ? `<details style="margin-bottom:10px;"><summary style="cursor:pointer;font-size:13px;color:var(--muted);font-weight:700;">📄 View Pasted Code</summary><pre style="font-family:'Fira Code',monospace;font-size:12px;line-height:1.6;color:#c8d4f0;white-space:pre-wrap;margin-top:10px;padding:12px;background:var(--code-bg);border-radius:8px;overflow-x:auto;">${escHtml(p.importedCode)}</pre></details>` : ''}
@@ -5397,12 +5522,17 @@ function renderAccountsGrid() {
 function saveAccountUrl(id) {
   const input = document.getElementById('acct-url-' + id);
   if (!input) return;
-  const url = input.value.trim();
+  const url = safeHttpUrl(input.value);
+  if (!url) {
+    fieldNote('acct-url-' + id, 'Type a web address, like https://example.com.');
+    return;
+  }
   const accounts = getAccounts();
   const a = accounts.find(x => x.id === id);
   if (a) a.url = url;
   saveAccounts(accounts);
   renderAccountsGrid();
+  fieldNote('acct-url-' + id, 'Saved.');
 }
 
 function showAddAccountForm() {
@@ -5414,7 +5544,10 @@ function addCustomAccount() {
   const name = document.getElementById('new-account-name').value.trim();
   const url  = document.getElementById('new-account-url').value.trim();
   const icon = document.getElementById('new-account-icon').value.trim() || '🔗';
-  if (!name) { document.getElementById('new-account-name').focus(); return; }
+  if (!name) { fieldNote('new-account-name', 'Type a name.'); return; }
+  fieldNote('new-account-name', '');
+  if (url && !safeHttpUrl(url)) { fieldNote('new-account-url', 'Type a web address.'); return; }
+  fieldNote('new-account-url', '');
   const accounts = getAccounts();
   accounts.push({ id: 'custom_' + Date.now(), icon, name, placeholder: 'https://', url });
   saveAccounts(accounts);
@@ -5471,9 +5604,12 @@ function addMyLink() {
   const name = document.getElementById('new-mylink-name').value.trim();
   const url  = document.getElementById('new-mylink-url').value.trim();
   const type = document.getElementById('new-mylink-type').value;
-  if (!name || !url) { alert(t('dyn_mylink_need_both')); return; }
+  const openUrl = safeHttpUrl(url);
+  fieldNote('new-mylink-name', name ? '' : 'Type a name.');
+  fieldNote('new-mylink-url', openUrl ? '' : 'Type a web address.');
+  if (!name || !openUrl) return;
   const links = getMyLinks();
-  links.push({name, url, type});
+  links.push({name, url: openUrl, type});
   saveMyLinks(links);
   document.getElementById('new-mylink-name').value = '';
   document.getElementById('new-mylink-url').value = '';
@@ -5659,9 +5795,7 @@ document.addEventListener('change', function (event) {
 </script>
 <!-- X HANDLE -->
 <div style="text-align:center;padding:6px 16px 12px;font-size:13px;opacity:0.65;"><a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener" style="color:#9b7fe8;text-decoration:none;font-weight:600;">𝕏 @KeikoDevLCAI</a></div>
-<div style="text-align:center;padding:4px 16px 12px;font-size:13px;opacity:0.75;"><a href="https://bridge.lightchain.ai/" target="_blank" rel="noopener" style="color:#7ec8e3;text-decoration:none;font-weight:600;">Get LCAI ↗</a></div>
 <!-- dev contact footer -->
-<div style="text-align:center;padding:8px 16px 16px;font-size:13px;opacity:0.5;"><a href="https://orcamail.ai" target="_blank" rel="noopener" style="color:#6c47ff;font-weight:600;text-decoration:none;">Contact Developer via OrcaMail</a></div>
 <!-- Fork-a-template modal -->
 <div id="fork-modal" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closeForkModal()">
   <div style="background:var(--card,#161b22);border:1px solid var(--border,#30363d);border-radius:16px;max-width:460px;width:100%;max-height:85vh;overflow:auto;padding:22px;box-shadow:0 8px 40px rgba(0,0,0,.5);">

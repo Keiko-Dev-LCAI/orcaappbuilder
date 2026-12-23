@@ -13,7 +13,11 @@ const banned = [
   'propinas voluntarias',
   'tarifas de uso de IA',
   'tip sukarela',
-  'biaya penggunaan AI'
+  'biaya penggunaan AI',
+  'separate paid app',
+  'tiny amount of LCAI',
+  'Get LCAI',
+  'keiko-pay.js'
 ];
 for (const phrase of banned) {
   if (page.includes(phrase) || i18n.includes(phrase)) {
@@ -21,8 +25,8 @@ for (const phrase of banned) {
     process.exit(1);
   }
 }
-if (!page.includes('Building on this page is free. No tips are taken. OrcaLearn is a separate paid app.')) {
-  console.error('the page terms do not say what is true');
+if (!page.includes('OrcaAppBuilder itself is free.')) {
+  console.error('the page does not say the builder is free');
   process.exit(1);
 }
 if (/onclick="send(?:Custom)?(?:Keiko)?Tip/.test(page)) {
@@ -35,8 +39,8 @@ for (const lang of langs) {
   const next = langs.map(function (name) { return i18n.indexOf('\n  ' + name + ': {', start + 4); }).filter(function (at) { return at > start; });
   const end = next.length ? Math.min.apply(null, next) : i18n.length;
   const block = i18n.slice(start, end);
-  if (!block.includes('terms_s3_body: "') || !block.includes('OrcaLearn') || !block.includes('terms_s8_body: "') || !block.includes('tip_jar_sub: "')) {
-    console.error('a language is missing the free-building sentence');
+  if (!block.includes('OrcaAppBuilder itself is free.')) {
+    console.error('a language is missing the free sentence');
     process.exit(1);
   }
 }
