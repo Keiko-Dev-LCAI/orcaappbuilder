@@ -581,6 +581,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 .ai-send:disabled{opacity:.4;cursor:not-allowed;}
 
 /* ── MOBILE BOTTOM NAV ── */
+.bottom-chrome{height:0;overflow:visible;}
 .mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);z-index:150;padding:0;}
 .mobile-nav-items{display:flex;}
 .mobile-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);transition:all .2s;border:none;background:none;font-family:inherit;}
@@ -657,9 +658,9 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 }
 /* ── RESPONSIVE ── */
 @media(max-width:820px){
-  html,body{height:auto;overflow:auto;}
-  .layout{height:auto;overflow:visible;}
-  .main{margin-left:0;padding:20px 16px calc(var(--nav-h, 64px) + var(--terms-h, 0px) + var(--fab-clear, 74px));height:auto;overflow:visible;display:block;}
+  html,body{height:100dvh;overflow:hidden;}
+  .layout{height:100dvh;overflow:hidden;padding-bottom:calc(var(--nav-h, 108px) + var(--terms-h, 0px));box-sizing:border-box;}
+  .main{margin-left:0;padding:20px 16px 24px;height:auto;flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;display:block;-webkit-overflow-scrolling:touch;}
   .section.active{display:block;overflow:visible;flex:none;height:auto;}
   .wizard-body{display:block;overflow:visible;}
   .wizard-body .wizard-step.active{display:block;overflow:visible;flex:none;}
@@ -673,27 +674,27 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   .pod-apps{grid-template-columns:repeat(2,1fr);}
   .tip-jar-compact{width:max-content;max-width:100%;}
   .upload-callout{flex-direction:column;align-items:flex-start;}
-  .mobile-nav{display:block;}
+  .bottom-chrome{display:flex;flex-direction:column;align-items:stretch;position:fixed;left:0;right:0;top:auto;bottom:0;height:auto;min-height:100px;overflow:visible;z-index:150;background:var(--bg2);border-top:1px solid var(--border);}
+  .mobile-nav{display:block;position:static;top:auto;bottom:auto;left:auto;right:auto;border-top:none;flex:none;min-height:56px;height:auto;}
+  .mobile-nav-items{min-height:56px;align-items:stretch;}
   .header-tag{display:none;}
   .logo-text{font-size:16px;}
   .header{padding:0 10px;gap:6px;}
   .header-right{gap:6px;}
   .health-label{font-size:11px;line-height:1.15;max-width:38vw;white-space:normal;}
-  .ai-fab{bottom:calc(var(--nav-h, 64px) + var(--terms-h, 0px) + 12px);}
-  .bld-sticky-bar{left:0;right:0;bottom:calc(var(--nav-h, 64px) + var(--terms-h, 0px));padding:10px 12px 12px;z-index:160;}
-  body.build-results-open .main{padding-bottom:calc(var(--nav-h, 64px) + var(--terms-h, 0px) + var(--fab-clear, 74px));}
-  body.bld-sticky-open .ai-fab{bottom:calc(var(--nav-h, 64px) + var(--terms-h, 0px) + var(--sticky-h, 96px) + 12px);}
-  body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--nav-h, 64px) + var(--terms-h, 0px) + var(--sticky-h, 96px) + var(--fab-clear, 74px)) !important;}
-  .ai-panel{width:calc(100vw - 28px);right:14px;bottom:calc(var(--nav-h, 64px) + var(--terms-h, 0px) + var(--fab-clear, 74px));height:70vh;min-height:300px;}
+  .ai-fab{position:static;left:auto;right:auto;bottom:auto;width:100%;height:44px;border-radius:0;justify-content:center;box-shadow:none;flex-shrink:0;padding:0 12px;}
+  .ai-fab:hover{transform:none;}
+  body.bld-sticky-open .ai-fab,body.bld-sticky-open:has(#orca-terms-banner.open) .ai-fab{display:flex;bottom:auto;}
+  .bld-sticky-bar{left:0;right:0;bottom:calc(var(--nav-h, 108px) + var(--terms-h, 0px));padding:10px 12px 12px;z-index:160;}
+  html.build-results-open,body.build-results-open{height:100dvh!important;overflow:hidden!important;}
+  body.build-results-open .layout{height:100dvh!important;overflow:hidden!important;}
+  body.build-results-open .main,body.bld-sticky-open.build-results-open .main,body:has(#orca-terms-banner.open) .main,body.bld-sticky-open.build-results-open:has(#orca-terms-banner.open) .main{padding-bottom:24px!important;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;display:block!important;}
+  .ai-panel{width:calc(100vw - 28px);right:14px;bottom:calc(var(--nav-h, 108px) + var(--terms-h, 0px) + 12px);height:min(70vh, calc(100dvh - var(--nav-h, 108px) - var(--terms-h, 0px) - 96px));min-height:240px;}
   .ai-resize-handle{display:none;}
   .choice-grid{grid-template-columns:1fr 1fr;}
   .issue-grid{grid-template-columns:1fr 1fr;}
-  #orca-terms-banner.open{bottom:var(--nav-h, 64px);}
-  .mobile-nav-item{font-size:10px;padding:8px 1px;}
-  body:has(#orca-terms-banner.open) .main{padding-bottom:calc(var(--nav-h, 64px) + var(--terms-h, 64px) + var(--fab-clear, 74px));}
-  body:has(#orca-terms-banner.open) .ai-fab{bottom:calc(var(--nav-h, 64px) + var(--terms-h, 64px) + 12px);}
-  body.bld-sticky-open:has(#orca-terms-banner.open) .ai-fab{bottom:calc(var(--nav-h, 64px) + var(--terms-h, 64px) + var(--sticky-h, 96px) + 12px);}
-  body.bld-sticky-open.build-results-open:has(#orca-terms-banner.open) .main{padding-bottom:calc(var(--nav-h, 64px) + var(--terms-h, 64px) + var(--sticky-h, 96px) + var(--fab-clear, 74px)) !important;}
+  #orca-terms-banner.open{bottom:var(--nav-h, 108px);}
+  .mobile-nav-item{font-size:10px;padding:6px 1px;flex:1 1 auto;min-height:56px;height:auto;justify-content:center;}
 }
 @media(max-width:480px){
   .choice-grid{grid-template-columns:1fr;}
@@ -2590,6 +2591,11 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
   </div>
 </div>
 
+<div class="bottom-chrome" id="bottom-chrome">
+<button class="ai-fab" id="ai-fab" type="button" onclick="toggleAiPanel()">
+  <span style="font-size:22px;">🐬</span>
+  <span class="ai-fab-text" id="ai-fab-text">Ask OrcaAppBuilder AI</span>
+</button>
 <nav class="mobile-nav">
   <div class="mobile-nav-items">
     <button class="mobile-nav-item active" onclick="showSection('home')" id="mnav-home">
@@ -2618,13 +2624,9 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
     </button>
   </div>
 </nav>
+</div>
 
-<!-- ═══ AI CHAT FAB + PANEL ═══ -->
-<button class="ai-fab" id="ai-fab" onclick="toggleAiPanel()">
-  <span style="font-size:22px;">🐬</span>
-  <span class="ai-fab-text" id="ai-fab-text">Ask OrcaAppBuilder AI</span>
-</button>
-
+<!-- ═══ AI CHAT PANEL ═══ -->
 <div class="ai-panel" id="ai-panel">
   <!-- Resize handle — drag upper-left corner to resize -->
   <div class="ai-resize-handle" id="ai-resize-handle" title="Drag to resize">⤡</div>
@@ -2831,7 +2833,7 @@ function showSection(name) {
     document.body.classList.remove('build-results-open');
     setBuildStickyBar(false);
   }
-  window.scrollTo(0, 0);
+  scrollAppTop();
 }
 
 // ── OS PICKER ──
@@ -2869,7 +2871,7 @@ function showLearnStep(n) {
     }
   }
   currentLearnStep = n;
-  window.scrollTo(0, 0);
+  scrollAppTop();
 }
 
 // ── COPY BUTTONS ──
@@ -3820,7 +3822,7 @@ function setBuildResultsMode(on) {
   if (form) form.style.display = on ? 'none' : '';
   if (!on) {
     setBuildStickyBar(false);
-    window.scrollTo(0, 0);
+    scrollAppTop();
     if (section) section.scrollTop = 0;
   }
   updateBldEscapeBar();
@@ -3828,7 +3830,7 @@ function setBuildResultsMode(on) {
 
 function scrollBuildPlanToTop() {
   setTimeout(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    scrollAppTop();
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
   }, 50);
@@ -3993,7 +3995,7 @@ function goBuildSituationStep(opts) {
   });
   try {
     bld1?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollAppTop();
   } catch (e) {}
 }
 
@@ -4979,47 +4981,37 @@ function checkTermsOnLoad() {
   } catch(e) { if (b) b.classList.add('open'); }
   placeChrome();
 }
+function scrollAppTop() {
+  window.scrollTo(0, 0);
+  var mainEl = document.querySelector('.main');
+  if (mainEl) mainEl.scrollTop = 0;
+}
 function placeChrome() {
-  var nav = document.querySelector('.mobile-nav');
-  var navShown = !!(nav && window.getComputedStyle(nav).display !== 'none');
-  var navH = navShown ? nav.offsetHeight : 0;
+  var narrow = window.matchMedia('(max-width: 820px)').matches;
+  var chrome = document.getElementById('bottom-chrome');
+  var fab = document.querySelector('.ai-fab');
   var banner = document.getElementById('orca-terms-banner');
   var termsOpen = !!(banner && banner.classList.contains('open'));
   var termsH = termsOpen ? banner.offsetHeight : 0;
-  var fab = document.querySelector('.ai-fab');
   var sticky = document.querySelector('.bld-sticky-bar');
   var stickyOn = !!(sticky && document.body.classList.contains('bld-sticky-open') && window.getComputedStyle(sticky).display !== 'none');
+  var stickyH = stickyOn ? sticky.offsetHeight : 0;
   if (fab) {
-    fab.hidden = !!stickyOn;
-    if (!stickyOn) fab.style.bottom = '';
+    fab.hidden = false;
+    fab.style.bottom = '';
   }
-  if (fab && !fab.hidden) {
-    var importBtn = document.getElementById('proj-import-open-btn');
-    var guard = 0;
-    while (importBtn && importBtn.getClientRects().length && guard < 6) {
-      var box = fab.getBoundingClientRect();
-      var target = importBtn.getBoundingClientRect();
-      var hits = box.width > 1 && target.width > 1 && box.left < target.right && box.right > target.left && box.top < target.bottom && box.bottom > target.top;
-      if (!hits) break;
-      if (box.top < 48) { fab.hidden = true; break; }
-      var cur = parseFloat(window.getComputedStyle(fab).bottom) || 0;
-      fab.style.bottom = (cur + Math.ceil(box.bottom - target.top) + 12) + 'px';
-      guard += 1;
-    }
-  }
-  var fabShown = !!(fab && !fab.hidden && window.getComputedStyle(fab).display !== 'none');
+  var navH = (narrow && chrome) ? chrome.offsetHeight : 0;
+  var fabShown = !narrow && !!(fab && window.getComputedStyle(fab).display !== 'none');
   var fabH = fabShown ? fab.offsetHeight : 0;
   var fabTop = fabShown ? fab.getBoundingClientRect().top : window.innerHeight;
-  var stickyH = stickyOn ? sticky.offsetHeight : 0;
   var root = document.documentElement;
   root.style.setProperty('--nav-h', navH + 'px');
   root.style.setProperty('--terms-h', termsH + 'px');
   root.style.setProperty('--sticky-h', stickyH + 'px');
   root.style.setProperty('--fab-clear', (fabH + (fabShown ? 16 : 0)) + 'px');
-  root.style.setProperty('--end-clear', Math.max(0, Math.ceil(window.innerHeight - fabTop) + 8) + 'px');
+  root.style.setProperty('--end-clear', narrow ? '0px' : (Math.max(0, Math.ceil(window.innerHeight - fabTop) + 8) + 'px'));
 }
 window.addEventListener('resize', placeChrome);
-window.addEventListener('scroll', placeChrome, true);
 
 // ── HEALTH CHECK ──
 function checkHealth() {
@@ -5047,6 +5039,7 @@ checkTermsOnLoad();
 applyI18n();
 paintDemoNote();
 initLanguagePickers();
+placeChrome();
 bindBuildDraftAutosave();
 initBldExistFileInput();
 initBldExistHelpButtons();
