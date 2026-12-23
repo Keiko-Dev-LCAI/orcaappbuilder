@@ -136,6 +136,9 @@ const AppMaker = (function () {
       if (u.includes('usgs')) return say({ features: [{ properties: { place: '9 km W of Mapleton', mag: 3.1, time: 1798000000000 } }] });
       throw new TypeError('Failed to fetch');
     };
+    // A form without a script behind it would load another page in this frame, and nothing more could be seen.
+    // Sending to an address of its own counts as doing something. Loading the same page again does not.
+    addEventListener('submit', function (e) { if (e.defaultPrevented) return; e.preventDefault(); if (e.target.getAttribute('action')) acted = true; });
     const rest = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
     const seen = function (n) { return n.checkVisibility() && n.getClientRects().length > 0; };
     const name = function (b) { return (b.textContent || b.getAttribute('aria-label') || b.value || 'a button without words').trim().replace(/\s+/g, ' ').slice(0, 40); };
