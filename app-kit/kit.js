@@ -152,11 +152,17 @@ const kit = (function () {
     const us = at.country_code === 'US';
     const w = await get('https://api.open-meteo.com/v1/forecast?latitude=' + at.latitude + '&longitude=' + at.longitude
       + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m'
-      + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=7&timezone=auto'
+      + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&hourly=temperature_2m&forecast_days=7&timezone=auto'
       + (us ? '&temperature_unit=fahrenheit&wind_speed_unit=mph' : ''));
     if (!w || !w.current || !w.daily) throw new Plain('There is no weather for that town right now. Try again later.');
     const now = sky(w.current.weather_code);
     const clock = function (stamp) { return new Date(stamp).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); };
+    // The night after a day: its coldest hour from 6 in the evening to 9 the next morning.
+    const night = function (i) {
+      const hours = ((w.hourly || {}).temperature_2m || []).slice(i * 24 + 18, i * 24 + 34).filter(function (t) { return typeof t === 'number'; });
+      const low = hours.length ? Math.min.apply(null, hours) : w.daily.temperature_2m_min[i];
+      return { low: Math.round(low), freezes: low <= (us ? 32 : 0) };
+    };
     return {
       place: [at.name, at.admin1, at.country].filter(Boolean).join(', '),
       degrees: us ? '°F' : '°C',
@@ -164,7 +170,7 @@ const kit = (function () {
       now: { temp: Math.round(w.current.temperature_2m), feels: Math.round(w.current.apparent_temperature), humidity: w.current.relative_humidity_2m, wind: Math.round(w.current.wind_speed_10m), sky: now[1], icon: now[2] },
       days: w.daily.time.map(function (day, i) {
         const s = sky(w.daily.weather_code[i]);
-        return { day: day, high: Math.round(w.daily.temperature_2m_max[i]), low: Math.round(w.daily.temperature_2m_min[i]), rainChance: w.daily.precipitation_probability_max[i] || 0, sunrise: clock(w.daily.sunrise[i]), sunset: clock(w.daily.sunset[i]), sky: s[1], icon: s[2] };
+        return { day: day, high: Math.round(w.daily.temperature_2m_max[i]), low: Math.round(w.daily.temperature_2m_min[i]), night: night(i), rainChance: w.daily.precipitation_probability_max[i] || 0, sunrise: clock(w.daily.sunrise[i]), sunset: clock(w.daily.sunset[i]), sky: s[1], icon: s[2] };
       }),
     };
   }

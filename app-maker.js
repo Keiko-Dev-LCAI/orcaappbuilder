@@ -122,7 +122,7 @@ const AppMaker = (function () {
       if (offline) throw new TypeError('Failed to fetch');
       const say = function (body) { return new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } }); };
       if (u.includes('geocoding-api')) return say({ results: [{ name: 'Mapleton', latitude: 44, longitude: -93, country_code: 'US', country: 'United States', admin1: 'Minnesota' }] });
-      if (u.includes('open-meteo')) return say({ current: { temperature_2m: 41.3, apparent_temperature: 35.8, relative_humidity_2m: 62, weather_code: 63, wind_speed_10m: 9.4 }, daily: { time: days, weather_code: seven(63), temperature_2m_max: seven(47.2), temperature_2m_min: seven(33.1), precipitation_probability_max: seven(70), sunrise: days.map(function (d) { return d + 'T06:44'; }), sunset: days.map(function (d) { return d + 'T18:03'; }) } });
+      if (u.includes('open-meteo')) return say({ current: { temperature_2m: 41.3, apparent_temperature: 35.8, relative_humidity_2m: 62, weather_code: 63, wind_speed_10m: 9.4 }, hourly: { temperature_2m: Array(168).fill(29.4) }, daily: { time: days, weather_code: seven(63), temperature_2m_max: seven(47.2), temperature_2m_min: seven(33.1), precipitation_probability_max: seven(70), sunrise: days.map(function (d) { return d + 'T06:44'; }), sunset: days.map(function (d) { return d + 'T18:03'; }) } });
       if (u.includes('frankfurter')) return say({ amount: 1, base: 'USD', date: '2027-03-01', rates: { EUR: 0.93, GBP: 0.79, JPY: 161.7, CAD: 1.41, MXN: 18.2, AUD: 1.53, CHF: 0.88, INR: 85.1 } });
       if (u.includes('openlibrary')) return say({ docs: [{ title: 'The Maple Road', author_name: ['A. Writer'], first_publish_year: 1951 }] });
       if (u.includes('wikipedia')) return say({ title: 'Maple', extract: 'Maple is a kind of tree.', content_urls: { desktop: { page: 'https://en.wikipedia.org/wiki/Maple' } } });
@@ -339,11 +339,19 @@ const AppMaker = (function () {
     let list = null;
     try { list = JSON.parse(reply.slice(reply.indexOf('['), reply.lastIndexOf(']') + 1)); } catch (e) { list = null; }
     if (!Array.isArray(list)) return null;
-    const flat = function (s) { return String(s || '').replace(/\s+/g, ''); };
+    // Readers copy code with other quote marks, or write a new line as \n. That is still the same code.
+    const flat = function (s) { return String(s || '').replace(/\\n/g, '\n').replace(/[\s"'`\\]+/g, ''); };
     const all = flat(parts.main + parts.code);
-    return list.filter(function (x) { return x && x.asked; }).slice(0, 12).map(function (x) {
-      const proof = flat(x.code);
-      const done = x.done === true && proof.length > 7 && all.includes(proof);
+    // The same thing listed more than once counts once, and only if every line about it is done.
+    const lines = new Map();
+    list.forEach(function (x) {
+      if (!x || !x.asked) return;
+      const key = String(x.asked).trim().toLowerCase();
+      if (!lines.has(key) || x.done !== true) lines.set(key, x);
+    });
+    return Array.from(lines.values()).slice(0, 12).map(function (x) {
+      const proof = String(x.code || '').replace(/\\n/g, '\n').split('\n').map(flat).filter(Boolean);
+      const done = x.done === true && proof.join('').length > 7 && proof.every(function (line) { return all.includes(line); });
       return { asked: String(x.asked).slice(0, 160), done: done, why: done ? '' : String(x.why || 'It was not found in the app.').slice(0, 240) };
     });
   }
