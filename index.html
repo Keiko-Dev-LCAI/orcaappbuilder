@@ -73,7 +73,7 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;ba
 .sidebar-logo{padding:24px 22px 12px;border-bottom:1px solid var(--border);}
 .sidebar-tagline{font-size:12px;color:var(--muted);line-height:1.4;padding:8px 14px 6px;}
 .nav-section{padding:10px 14px 4px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);}
-.nav-item{display:flex;align-items:center;gap:10px;padding:8px 14px;cursor:pointer;transition:all .2s;border-radius:8px;margin:0 8px;font-size:14px;color:var(--muted);}
+.nav-item{text-decoration:none;display:flex;align-items:center;gap:10px;padding:8px 14px;cursor:pointer;transition:all .2s;border-radius:8px;margin:0 8px;font-size:14px;color:var(--muted);}
 .nav-item:hover{background:var(--bg3);color:var(--text);}
 .nav-item.active{background:var(--fill);color:#fff;}
 .nav-item .nav-icon{font-size:18px;width:22px;text-align:center;flex-shrink:0;}
@@ -747,7 +747,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   .f-links{margin:0;flex-wrap:wrap;gap:8px 18px}
   .mobile-nav-item{font-size:12px;min-height:58px}
   #more-sheet.open{display:block;position:fixed;left:10px;right:10px;bottom:118px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;z-index:170;padding:6px}
-  #more-sheet button{display:flex;flex-direction:row;justify-content:flex-start;gap:14px;width:100%;font-size:16px;padding:14px;min-height:0;background:none;border:none;color:var(--text);font-family:inherit;font-weight:700;cursor:pointer}
+  #more-sheet button,#more-sheet a{display:flex;align-items:center;text-decoration:none;box-sizing:border-box;flex-direction:row;justify-content:flex-start;gap:14px;width:100%;font-size:16px;padding:14px;min-height:0;background:none;border:none;color:var(--text);font-family:inherit;font-weight:700;cursor:pointer}
 }
 @media(max-width:480px){
   #bld-1 .choice-grid,.choice-grid{grid-template-columns:1fr!important;}
@@ -892,6 +892,10 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
       <span class="nav-icon"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg></span>
       <div><span class="nav-label" id="nav-learn-label">Learn</span><span class="nav-sub" id="nav-learn-sub">How it works, in plain words</span></div>
     </div>
+    <a class="nav-item" href="glossary.html" target="_blank" rel="noopener" role="link" id="nav-glossary">
+      <span class="nav-icon"><svg class="ico" aria-hidden="true"><use href="#i-scroll-text"></use></svg></span>
+      <div><span class="nav-label" id="nav-glossary-label">Glossary</span><span class="nav-sub" id="nav-glossary-sub">Tech words in plain English</span></div>
+    </a>
     <div class="nav-item" onclick="showSection('brainstorm')" id="nav-brainstorm">
       <span class="nav-icon"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></span>
       <div><span class="nav-label" id="nav-brainstorm-label">Brainstorm</span><span class="nav-sub" id="nav-brainstorm-sub">AI helps you find your idea</span></div>
@@ -977,7 +981,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
         </div>
 
 </div>
-<footer class="foot2" id="site-footer"><span class="built"><span id="footer-built">Built on</span> <img src="brand/lightchain-logo-on-dark.svg" alt="Lightchain"></span><span class="f-note" id="footer-note">A community app. Not run by Lightchain.</span><span class="f-links"><a id="footer-x" href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener">𝕏 @KeikoDevLCAI</a><a id="footer-words" href="glossary.html">Word list</a><a id="footer-apps" href="https://keiko-dev-lcai.github.io/orcapod/" target="_blank" rel="noopener">Other Orca dApps</a><a id="footer-terms" href="#" onclick="openTerms();return false;">Terms &amp; Disclaimer</a></span></footer>
+<footer class="foot2" id="site-footer"><span class="built"><span id="footer-built">Built on</span> <img src="brand/lightchain-logo-on-dark.svg" alt="Lightchain"></span><span class="f-note" id="footer-note">A community app. Not run by Lightchain.</span><span class="f-links"><a id="footer-x" href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener">𝕏 @KeikoDevLCAI</a><a id="footer-words" href="glossary.html" target="_blank" rel="noopener">Glossary</a><a id="footer-apps" href="https://keiko-dev-lcai.github.io/orcapod/" target="_blank" rel="noopener">Other Orca dApps</a><a id="footer-terms" href="#" onclick="openTerms();return false;">Terms &amp; Disclaimer</a></span></footer>
 
     </section>
 
@@ -2779,6 +2783,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
 </nav>
 <div id="more-sheet">
   <button class="mobile-nav-item" type="button" onclick="showSection('learn')" id="mnav-learn"><span class="mn-icon"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg></span><span id="mnav-learn-label">Learn</span></button>
+  <a class="mobile-nav-item" href="glossary.html" target="_blank" rel="noopener" onclick="closeMore()" id="mnav-glossary"><span class="mn-icon"><svg class="ico" aria-hidden="true"><use href="#i-scroll-text"></use></svg></span><span id="mnav-glossary-label">Glossary</span></a>
   <button class="mobile-nav-item" type="button" onclick="showSection('troubleshoot')" id="mnav-troubleshoot"><span class="mn-icon"><svg class="ico" aria-hidden="true"><use href="#i-wrench"></use></svg></span><span id="mnav-troubleshoot-label">Fix a problem</span></button>
   <button class="mobile-nav-item" type="button" onclick="showSection('projects')" id="mnav-projects"><span class="mn-icon"><svg class="ico" aria-hidden="true"><use href="#i-folder-open"></use></svg></span><span id="mnav-projects-label">My projects</span></button>
   <button class="mobile-nav-item" type="button" onclick="showSection('links')" id="mnav-links"><span class="mn-icon"><svg class="ico" aria-hidden="true"><use href="#i-link"></use></svg></span><span id="mnav-links-label">Links and accounts</span></button>
@@ -2862,7 +2867,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
 
 <script src="words.js?v=24543fed7a"></script>
 <script src="app-maker.js?v=5b3c89007c"></script>
-<script src="i18n-ui.js?v=de6ed1274c"></script>
+<script src="i18n-ui.js?v=78d2fcabfc"></script>
 
 <!-- ═══ JAVASCRIPT ═══ -->
 <script>

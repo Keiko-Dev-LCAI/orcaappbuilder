@@ -33,7 +33,7 @@ const page = `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Tech words in plain English, A to Z | OrcaAppBuilder</title>
+<title>Glossary: tech words in plain English, A to Z | OrcaAppBuilder</title>
 <meta name="description" content="${esc(about)}">
 <link rel="canonical" href="${site}glossary.html">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
@@ -75,7 +75,7 @@ footer{padding-top:34px;padding-bottom:40px}
 <body>
 <header>
   <a class="home" href="./"><img src="icon-192.png" alt="">OrcaAppBuilder</a>
-  <h1>Tech words in plain English</h1>
+  <h1>Glossary: tech words in plain English</h1>
   <p>${words.length} words you may meet when you make an app, use AI, or hear about crypto and Lightchain. You do not have to learn them. Look one up when you need it.</p>
   <label for="find">Find a word</label>
   <input id="find" type="search" autocomplete="off" placeholder="Type a word, like API">

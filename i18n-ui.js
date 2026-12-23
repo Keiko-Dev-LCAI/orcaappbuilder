@@ -75,6 +75,8 @@ window.ORCAAPP_I18N = {
     nav_home_sub: "Pick your starting point",
     nav_learn_label: "Learn",
     nav_learn_sub: "How it works, in plain words",
+    nav_glossary_label: "Glossary",
+    nav_glossary_sub: "Tech words in plain English",
     nav_brainstorm_label: "Brainstorm",
     nav_brainstorm_sub: "AI helps you find your idea",
     nav_build_label: "Build",
@@ -2894,6 +2896,7 @@ window.applyI18n = function() {
   set('nav-section-build', 'nav_section_build');
   set('nav-home-label', 'nav_home_label'); set('nav-home-sub', 'nav_home_sub');
   set('nav-learn-label', 'nav_learn_label'); set('nav-learn-sub', 'nav_learn_sub');
+  set('nav-glossary-label', 'nav_glossary_label'); set('nav-glossary-sub', 'nav_glossary_sub'); set('mnav-glossary-label', 'nav_glossary_label');
   set('nav-brainstorm-label', 'nav_brainstorm_label'); set('nav-brainstorm-sub', 'nav_brainstorm_sub');
   set('nav-build-label', 'nav_build_label'); set('nav-build-sub', 'nav_build_sub');
   set('nav-launchcheck-label', 'nav_launchcheck_label'); set('nav-launchcheck-sub', 'nav_launchcheck_sub');
