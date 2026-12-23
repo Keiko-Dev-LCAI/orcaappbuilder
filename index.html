@@ -2774,7 +2774,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
 
 <script src="words.js?v=24543fed7a"></script>
 <script src="app-maker.js?v=5b3c89007c"></script>
-<script src="starter.js?v=cd328d4978"></script>
+<script src="starter.js?v=3bb9614a49"></script>
 <script src="i18n-ui.js?v=28448a9f7b"></script>
 
 <!-- ═══ JAVASCRIPT ═══ -->
@@ -3323,7 +3323,7 @@ name: the name, 4 words at most
 sentence: what a person can do here, one short sentence
 people add: what one line in the person's own list is, with "a" or "an" (a bill). Write none if visitors only read and ask
 sample: one realistic line for that list, with dates close to today. It holds everything the AI needs for the three questions below. Or none
-questions: three short questions a person would press, with | between them. Answer each one yourself from the sample line, the owner's facts and today's date. If something is missing, put it in the sample line or pick another question
+questions: exactly three short questions a person would press, with | between them, and nothing else. Each one can be answered from the sample line, the owner's facts and today's date. None of them asks if something is safe for a person
 everyone sees: only if the owner has facts to share with all visitors: two or three made-up examples, each starting with "Example:", with | between them. Otherwise none
 ai job: two or three sentences that tell the AI how to help in this app
 

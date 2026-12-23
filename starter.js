@@ -54,7 +54,7 @@ function readStarter(reply, idea) {
   if (!words.name) words.name = 'My App';
   if (!words.job) words.job = 'Help people with this app: ' + String(idea || '').replace(/\s+/g, ' ').slice(0, 400);
   if (!words.asks.length) words.asks = ['What can you help me with?'];
-  words.asks = words.asks.slice(0, 4).map(s => s.slice(0, 120));
+  words.asks = words.asks.slice(0, 3).map(s => s.slice(0, 120));
   words.shown = words.shown.slice(0, 40).map(s => s.slice(0, 200));
   return { plan: plan, words: words };
 }
