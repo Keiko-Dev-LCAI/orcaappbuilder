@@ -35,6 +35,7 @@ const kit = (function () {
   function today() { return text(new Date()); }
   function addDays(day, n) { const d = noon(day); d.setDate(d.getDate() + Number(n)); return text(d); }
   function daysBetween(from, to) { return Math.round((noon(to) - noon(from)) / 864e5); }
+  function weekday(day) { return noon(day).toLocaleDateString('en-US', { weekday: 'long' }); }
   function niceDay(day) { return noon(day).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }); }
   // Birthdays and other days that come back each year. The day itself counts, so on a birthday the answer is today.
   function yearsBetween(from, to) {
@@ -170,7 +171,7 @@ const kit = (function () {
       now: { temp: Math.round(w.current.temperature_2m), feels: Math.round(w.current.apparent_temperature), humidity: w.current.relative_humidity_2m, wind: Math.round(w.current.wind_speed_10m), sky: now[1], icon: now[2] },
       days: w.daily.time.map(function (day, i) {
         const s = sky(w.daily.weather_code[i]);
-        return { day: day, high: Math.round(w.daily.temperature_2m_max[i]), low: Math.round(w.daily.temperature_2m_min[i]), night: night(i), rainChance: w.daily.precipitation_probability_max[i] || 0, sunrise: clock(w.daily.sunrise[i]), sunset: clock(w.daily.sunset[i]), sky: s[1], icon: s[2] };
+        return { day: day, weekday: weekday(day), high: Math.round(w.daily.temperature_2m_max[i]), low: Math.round(w.daily.temperature_2m_min[i]), night: night(i), rainChance: w.daily.precipitation_probability_max[i] || 0, sunrise: clock(w.daily.sunrise[i]), sunset: clock(w.daily.sunset[i]), sky: s[1], icon: s[2] };
       }),
     };
   }
@@ -230,5 +231,5 @@ const kit = (function () {
       make('p', { class: 'row' }, make('button', { type: 'button', class: 'quiet', 'data-kit': '1', onclick: saveCopy }, 'Save a copy'), make('button', { type: 'button', class: 'quiet', 'data-kit': '1', onclick: function () { pick.click(); } }, 'Open a saved copy'), pick));
   });
 
-  return { load, save, today, addDays, daysBetween, niceDay, thisWeek, nextYearly, yearsBetween, newDay, make, show, say, ask, money, weather, rates, books, lookUp, quakes };
+  return { load, save, today, addDays, daysBetween, niceDay, weekday, thisWeek, nextYearly, yearsBetween, newDay, make, show, say, ask, money, weather, rates, books, lookUp, quakes };
 })();

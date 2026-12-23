@@ -1,6 +1,6 @@
 /* Orca PWA service worker. One build number names the cache. */
 /* Keep ORCA_SW_VERSION equal to orca-sw-register.js and the script query on index.html. */
-const ORCA_SW_VERSION = '21';
+const ORCA_SW_VERSION = '23';
 const CACHE = 'orca-shell-v' + ORCA_SW_VERSION;
 
 function isHtmlRequest(url) {

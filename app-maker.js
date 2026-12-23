@@ -92,7 +92,7 @@ const AppMaker = (function () {
       key: function (i) { return Object.keys(store)[i] || null; }, get length() { return Object.keys(store).length; },
     };
     ['localStorage', 'sessionStorage'].forEach(function (n) { Object.defineProperty(window, n, { value: bag }); });
-    const out = { errors: [], blocked: [], popups: [], wide: [], dead: [], pressed: 0, typed: false, markup: false, empty: false, unnamed: 0, lives: 0, guessed: [], refused: [], once: [], daily: [], garbled: [] };
+    const out = { errors: [], blocked: [], popups: [], wide: [], dead: [], pressed: 0, typed: false, markup: false, empty: false, unnamed: 0, lives: 0, guessed: [], refused: [], once: [], daily: [], garbled: [], swept: [] };
     const note = function (list, text) { if (list.length < 6 && !list.includes(text)) list.push(text); };
     let doing = 'opening the page';
     addEventListener('error', function (e) { note(out.errors, (e.message || 'error') + ' while ' + doing); });
@@ -114,7 +114,10 @@ const AppMaker = (function () {
     HTMLInputElement.prototype.click = function () { if (this.type === 'file') acted = true; else press0.call(this); };
     ['clipboard', 'share', 'vibrate'].forEach(function (n) { Object.defineProperty(navigator, n, { value: n === 'clipboard' ? { writeText: act(Promise.resolve()), write: act(Promise.resolve()) } : act(Promise.resolve()) }); });
     // The information services are played here, so the try-out does not depend on them.
-    const days = Array.from({ length: 7 }, function (_, i) { return '2027-03-0' + (i + 1); });
+    const days = Array.from({ length: 7 }, function (_, i) {      // real days from today on, so "this weekend" finds one
+      const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    });
     const seven = function (v) { return days.map(function () { return v; }); };
     window.fetch = async function (url) {
       out.lives++;
@@ -236,6 +239,7 @@ const AppMaker = (function () {
         if (!find()) continue;
         fields().forEach(fill);
         const typed = fields().map(function (n) { return [n, n.value]; });
+        const none = JSON.stringify(store).length;
         await press(find());
         typed.forEach(function (t) { t[0].value = t[1]; t[0].dispatchEvent(new Event('input', { bubbles: true })); });
         document.querySelectorAll('.kit-say').forEach(function (n) { n.textContent = ''; });
@@ -243,6 +247,20 @@ const AppMaker = (function () {
         if (!find()) continue;
         await press(find());
         const said = Array.from(document.querySelectorAll('.kit-say')).map(function (n) { return n.textContent.trim(); }).join(' ');
+        // Two entries that look the same: taking one away must leave the other.
+        const one = kept.length;
+        const two = JSON.stringify(store).length;
+        if (one > none && two > one) {
+          const rows = buttons().map(name);
+          for (const x of Array.from(new Set(rows)).filter(function (x) { return x !== label && rows.indexOf(x) !== rows.lastIndexOf(x); }).slice(0, 3)) {
+            const all = buttons().filter(function (b) { return name(b) === x; });
+            const had = JSON.stringify(store).length;
+            await press(all[all.length - 1]);
+            const left = JSON.stringify(store).length;
+            if (left < had - (two - one) * 1.5) note(out.swept, x);
+            if (left < had) break;
+          }
+        }
         if (said && kept === JSON.stringify(store)) note(typed.length ? out.once : out.daily, 'Pressing "' + label + '" a second time with the same entry adds nothing. The app says: "' + said.replace(/<\/?i[^>]*>/g, '').slice(0, 160) + '"');
       }
       out.dead = Array.from(works).filter(function (w) { return !w[1]; }).map(function (w) { return w[0]; }).slice(0, 6);
@@ -329,6 +347,8 @@ const AppMaker = (function () {
     await loadAcorn();
     findScriptProblems('<script type="module">' + parts.code + '<\/script>').forEach(function (p) { faults.push('The script has a typing mistake. ' + p.where + ': ' + p.detail); });
     if (/\bkit\s*\.\s*load\s*\(/.test(parts.code) && !/\bkit\s*\.\s*save\s*\(/.test(parts.code)) faults.push('Entries are loaded but never saved. Call kit.save after every change.');
+    // Both of these give the wrong day in the evening or the wrong weekday, depending on where a person lives.
+    if (/\.toISOString\s*\(|new\s+Date\s*\(\s*[^)\s][^)]*\)\s*\.\s*get(Day|Date|Month|FullYear)\b/.test(parts.code)) faults.push('Days are worked out with Date, which gives the wrong day in some places on earth. Use kit.today, kit.addDays, kit.weekday and kit.niceDay.');
     if (faults.length) return faults;
     const files = await kit();
     const one = await runOnce(parts, files, {}, false);
@@ -345,6 +365,7 @@ const AppMaker = (function () {
       faults.push('It looks up "' + x + '" before the person typed anything. Only the person knows what to look up. Let them type it, keep it with kit.save, and look up nothing until then.');
     });
     if (one.unnamed) faults.push(one.unnamed + ' input(s) have no label.');
+    if (one.swept.length) faults.push('Pressing "' + one.swept.join('" or "') + '" on one line also takes away other lines that look the same. Take away only that one entry, by its place in the list.');
     if (one.garbled.length) faults.push('The page shows "' + one.garbled.join('" and "') + '" where a person should read words or numbers. Give kit.make its parts one after the other with commas. Never join parts with +.');
     parts.once = one.once.concat(one.daily);
     parts.daily = one.daily;
@@ -405,7 +426,8 @@ const AppMaker = (function () {
   async function make(idea, ask, step) {
     const request = 'THE IDEA:\n---\n' + idea + '\n---';
     const missing = function (r) { return (r.asked || []).filter(function (x) { return !x.done; }).length; };
-    const better = function (a, b) { return a.faults.length < b.faults.length || (a.faults.length === b.faults.length && (missing(a) < missing(b) || (missing(a) === missing(b) && !(a.parts.daily || []).length && (b.parts.daily || []).length > 0))); };
+    const open = function (r) { return missing(r) + ((r.parts.daily || []).length ? 1 : 0); };
+    const better = function (a, b) { return a.faults.length < b.faults.length || (a.faults.length === b.faults.length && open(a) <= open(b)); };   // on a tie the newer one, which was repaired
     // A press that counts only once a day is asked about once. The writer keeps it when the idea says so.
     let asked = false;
     const pressedTwice = function (r) { return r.faults.length ? [] : (r.parts.daily || []).map(function (x) { return x + ' People do things more than once a day. Make every press count, unless the idea itself says once a day.'; }); };
