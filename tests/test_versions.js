@@ -1,0 +1,20 @@
+// The address of each script carries a mark made from its bytes. Without a new mark, people keep getting the old copy from the cache.
+// node tests/test_versions.js        checks the marks in index.html
+// node tests/test_versions.js write  writes them
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const root = path.join(__dirname, '..');
+const read = f => fs.readFileSync(path.join(root, f));
+const mark = files => crypto.createHash('sha256').update(Buffer.concat(files.map(read))).digest('hex').slice(0, 10);
+const want = { 'app-maker.js': mark(['app-maker.js', 'app-kit/kit.css', 'app-kit/kit.js']), 'i18n-ui.js': mark(['i18n-ui.js']) };
+let html = read('index.html').toString();
+let bad = 0;
+for (const name in want) {
+  const tag = new RegExp('(src="' + name.replace('.', '\\.') + '\\?v=)([^"]*)"');
+  const now = (html.match(tag) || [])[2];
+  if (now === want[name]) continue;
+  if (process.argv[2] === 'write') html = html.replace(tag, '$1' + want[name] + '"');
+  else { bad++; console.log('FAIL ' + name + ' has the mark ' + now + ' and needs ' + want[name]); }
+}
+if (process.argv[2] === 'write') fs.writeFileSync(path.join(root, 'index.html'), html);
+console.log(bad ? 'VERSIONS FAILED' : 'VERSIONS OK');
+process.exit(bad ? 1 : 0);

@@ -10,11 +10,13 @@ const AppMaker = (function () {
     lookUp: { hosts: ['https://en.wikipedia.org'], credit: ['Text from Wikipedia, CC BY-SA', 'https://en.wikipedia.org/'] },
     quakes: { hosts: ['https://earthquake.usgs.gov'], credit: ['Earthquakes by USGS', 'https://earthquake.usgs.gov/'] },
   };
+  // The kit is fetched with the same mark as this file, so an old copy in a cache is never mixed with a new one.
+  const mark = (typeof document !== 'undefined' && document.currentScript && new URL(document.currentScript.src).search) || '';
   let kitFiles = null;
   async function kit() {
     if (!kitFiles) {
       const got = await Promise.all(['app-kit/kit.css', 'app-kit/kit.js'].map(async function (name) {
-        const res = await fetch(name);
+        const res = await fetch(name + mark);
         if (!res.ok) throw new Error('A part of the app maker did not load. Check your internet connection and try again.');
         return res.text();
       }));
