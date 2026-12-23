@@ -34,6 +34,7 @@
 @font-face{font-family:Inter;src:url(brand/Inter.ttf) format('truetype');font-weight:100 900;font-display:swap;}
 
 *{box-sizing:border-box;margin:0;padding:0;}
+::placeholder{color:var(--muted);opacity:1;}
 html,body{height:100dvh;overflow:hidden;}
 body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:unset;}
 
@@ -44,10 +45,9 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;ba
 .orca-mark{display:block;flex:none;border-radius:50%}
 .logo-text{font-size:24px;font-weight:800;color:var(--text);}
 .logo-text span{color:var(--cyan);}
-.header-tag{display:none;background:rgba(var(--brand-rgb),0.1);border:1px solid rgba(var(--brand-rgb),0.25);color:var(--cyan);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700;letter-spacing:.5px;}
 .header-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
 .health-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block;transition:background .3s;}
-.health-dot.online{background:var(--fill);}
+.health-dot.online{background:var(--cyan);}
 .health-label{font-size:15px;color:var(--muted);}
 /* ── WALLET CONNECT ── */
 
@@ -103,22 +103,22 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;ba
 .nav-icon svg,.mn-icon svg,.mode-card-icon svg,.choice-icon svg,.issue-icon svg,.callout-icon svg,.tpl-i svg{width:22px;height:22px;display:block}
 .mode-card-icon,.choice-icon{width:42px;height:42px;border-radius:11px;background:rgba(var(--brand-rgb),.34);display:flex;align-items:center;justify-content:center;color:var(--cyan)}
 .issue-icon,.callout-icon{color:var(--cyan)}
-.hd2{display:flex;flex-direction:column;gap:16px;flex:1 0 auto;min-height:0}
-.hero2{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;background:radial-gradient(900px 420px at 0% 0%,color-mix(in srgb,var(--accent-2) 30%,transparent),transparent 70%),radial-gradient(1000px 520px at 100% 100%,rgba(var(--brand-rgb),.42),transparent 70%),var(--bg2);border:1px solid var(--border);border-radius:18px;padding:24px 44px}
+.hd2{display:flex;flex-direction:column;gap:16px;flex:1 0 auto}
+.hero2{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;background:radial-gradient(900px 420px at 0% 0%,color-mix(in srgb,var(--accent-2) 30%,transparent),transparent 70%),radial-gradient(1000px 520px at 100% 100%,rgba(var(--brand-rgb),.42),transparent 70%),var(--bg2);border:1px solid var(--border);border-radius:18px;padding:24px 44px;flex:1 0 auto}
 .h2-tag{font-size:16px;font-weight:600;color:var(--cyan);margin-bottom:12px}
-.h2-title{font-size:54px;line-height:1.1;font-weight:700;letter-spacing:-.025em;color:var(--text);margin-bottom:16px}
+.h2-title{font-size:54px;line-height:1.1;font-weight:700;letter-spacing:-.025em;color:var(--text);margin-bottom:16px;text-wrap:balance}
 .h2-sub{font-size:19px;line-height:1.5;color:var(--muted);max-width:none}
 .h2-lab{display:block;font-size:20px;font-weight:700;margin-bottom:10px}
 .h2-box{width:100%;height:132px;resize:none;border-radius:12px;border:2px solid var(--fill);background:var(--bg2);color:var(--text);font-size:18px;line-height:1.45;padding:14px 16px;outline:none;font-family:inherit}
-.h2-box::placeholder{color:var(--muted);opacity:1}
 .h2-act{display:flex;gap:12px;margin-top:14px}
 .h2-act .btn{font-size:18px;padding:16px 26px}
 .h2-act .cta{flex:1}
 .h2-cost{font-size:15px;line-height:1.45;color:var(--muted);margin-top:14px}
-.h2-note{font-size:15px;color:var(--yellow);margin-top:10px}
+.h2-note{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px;line-height:1.4;color:var(--yellow);margin-top:10px}
 .h2-note:empty{display:none}
+.h2-note .btn{font-size:16px;padding:12px 18px}
 .tpl-h{font-size:18px;font-weight:700;margin-bottom:10px}
-.tpl-h span{font-weight:400;font-size:15px;color:var(--muted);margin-left:10px}
+#tpl-sub{font-weight:400;font-size:15px;color:var(--muted);margin-left:10px}
 .tpls{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .tpl{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;color:var(--text);cursor:pointer;font-family:inherit}
 .tpl:hover{border-color:var(--fill)}
@@ -127,32 +127,17 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;ba
 .foot2{display:flex;align-items:center;gap:22px;padding:12px 2px 0;margin-top:14px;border-top:1px solid var(--border);font-size:14px;color:var(--muted);flex-shrink:0}
 .foot2 .built img{height:20px}
 .f-links{display:flex;gap:22px;margin-left:auto}
-.foot2 a{color:var(--cyan);text-decoration:none;font-weight:600}
+.foot2 a{white-space:nowrap;color:var(--cyan);text-decoration:none;font-weight:600}
 #more-sheet{display:none}
 #bld-fork-btn,#bld-agent-fork-btn,[data-act="fork-zip"]{background:var(--fill);color:#fff}
 
 #section-home.section.active{height:100%;}
-.home-dashboard{display:flex;flex-direction:column;gap:10px;}
-.hero{text-align:center;padding:8px 0 4px;flex-shrink:0;}
-.hero-orca{font-size:40px;margin-bottom:4px;line-height:1;}
-.hero-title{font-size:28px;font-weight:900;color:var(--cyan);margin-bottom:6px;line-height:1.15;}
-.hero-sub{font-size:15px;color:var(--muted);max-width:720px;margin:0 auto 8px;line-height:1.45;}
 .mode-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0;flex-shrink:0;}
 .mode-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 10px;cursor:pointer;transition:all .2s;text-align:center;}
-.mode-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.35);border-color:rgba(var(--brand-rgb),.35);}
-.mode-card-icon{font-size:26px;margin-bottom:6px;}
-.mode-card-title{font-size:14px;font-weight:800;margin-bottom:4px;}
-.mode-card-desc{font-size:14px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
-.mode-card.learn{border-color:rgba(var(--brand-rgb),.2);}
-.mode-card.brainstorm{border-color:rgba(var(--brand-rgb),.2);}
-.mode-card.build{border-color:rgba(var(--brand-rgb),.2);}
-.mode-card.troubleshoot{border-color:rgba(255,152,0,.2);}
-.mode-card.launch{border-color:rgba(251,191,36,.35);}
-.mode-card.learn:hover{border-color:var(--cyan);}
-.mode-card.brainstorm:hover{border-color:var(--purple);}
-.mode-card.build:hover{border-color:var(--green);}
-.mode-card.troubleshoot:hover{border-color:var(--orange);}
-.mode-card.launch:hover{border-color:var(--yellow);}
+.mode-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.35);border-color:var(--fill);}
+.mode-card-icon{margin:0 auto 8px;}
+.mode-card-title{font-size:17px;font-weight:800;margin-bottom:4px;}
+.mode-card-desc{font-size:14px;color:var(--muted);line-height:1.4;}
 .launch-scan-summary{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;}
 .launch-pill{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800;border:1px solid var(--border);}
 .launch-pill.critical{background:rgba(255,82,82,.12);border-color:rgba(255,82,82,.45);color:var(--red);}
@@ -182,13 +167,12 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;ba
 #section-launchcheck.section.active{height:100%;}
 .page-header.compact-head,.page-header.lc-compact-head{margin-bottom:8px;flex-shrink:0;}
 .page-header.compact-head .page-title,.page-header.lc-compact-head .page-title{font-size:22px;margin-bottom:4px;}
-.page-header.compact-head .page-sub,.page-header.lc-compact-head .page-sub{font-size:13px;margin-bottom:0;line-height:1.4;}
+.page-header.compact-head .page-sub,.page-header.lc-compact-head .page-sub{font-size:15px;margin-bottom:0;line-height:1.4;}
 .page-header.compact-head .page-badge,.page-header.lc-compact-head .page-badge{font-size:12px;margin-bottom:6px;}
-.wizard-body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;}
-.wizard-body .wizard-step.active{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;}
-.wizard-body .wizard-step.active .card{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-bottom:8px;padding:14px 16px;}
+.wizard-body{flex:1 0 auto;display:flex;flex-direction:column;}
+.wizard-body .wizard-step.active{flex:1 0 auto;display:flex;flex-direction:column;}
+.wizard-body .wizard-step.active .card{flex:0 0 auto;margin-bottom:8px;padding:14px 16px;}
 .wizard-body .wizard-step.active .step-nav{flex-shrink:0;margin-top:0;}
-.wizard-body .wizard-step.active#bld-2,.wizard-body .wizard-step.active#bwiz-3{overflow-y:auto;overscroll-behavior:contain;}
 /* Step 1 (scratch | already started + audience): never clip into one visible card */
 .wizard-body .wizard-step.active#bld-1{
   overflow-y:auto;overscroll-behavior:contain;display:block;flex:1;min-height:0;
@@ -197,13 +181,8 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;ba
   flex:none!important;overflow:visible!important;min-height:0;height:auto;
 }
 #bld-situation-grid{
-  grid-template-columns:1fr 1fr!important;
-  max-width:560px;
+  grid-template-columns:1fr 1fr;
   gap:12px;
-}
-@media(max-width:420px){
-  #bld-situation-grid{grid-template-columns:1fr 1fr!important;gap:8px;}
-  #bld-situation-grid .choice-sub{font-size:12px;line-height:1.3;}
 }
 /* Already-started help tiles + clear bottom chrome (mobile nav was eating taps) */
 #bld-2 .bld-form-block .card{flex:none!important;overflow:visible!important;height:auto;}
@@ -272,8 +251,8 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;ba
 .section-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:4px;}
 .callout-compact{padding:10px 14px;margin-bottom:10px;flex-shrink:0;}
 .callout-compact .callout-icon{font-size:18px;}
-.callout-compact .callout-body{font-size:13px;line-height:1.45;}
-.callout-compact .callout-body strong{font-size:13px;margin-bottom:2px;}
+.callout-compact .callout-body{font-size:14px;line-height:1.45;}
+.callout-compact .callout-body>strong:first-child{margin-bottom:2px;}
 .beginner-banner{border-radius:12px;padding:14px 16px;margin-bottom:12px;flex-shrink:0;background:rgba(var(--brand-rgb),.08);border:1px solid rgba(var(--brand-rgb),.25);}
 .beginner-banner-title{font-size:14px;font-weight:800;color:var(--green);margin-bottom:6px;}
 .beginner-banner-body{font-size:13px;color:var(--muted);line-height:1.5;}
@@ -299,13 +278,14 @@ body.build-results-open .layout{height:auto!important;min-height:100dvh;overflow
 body.build-results-open .main{height:auto!important;overflow:visible!important;display:block!important;padding-bottom:88px;}
 body.build-results-open #section-build.section.active,body.build-results-open #section-build.build-results-mode.section.active{height:auto!important;overflow:visible!important;flex:none!important;display:block!important;}
 body.build-results-open #section-build .wizard-body,body.build-results-open #section-build #bld-2.has-results,body.build-results-open #section-build .bld-results-scroll{overflow:visible!important;flex:none!important;min-height:auto!important;display:block!important;}
+body.build-results-open #section-build>.callout-compact,body.build-results-open #section-build>.page-header>:not(#bld-escape-bar),body.build-results-open #bld-escape-hint{display:none;}
 body.build-results-open .wizard-body .wizard-step.active#bld-2{overflow:visible!important;height:auto!important;}
 /* Must sit ABOVE .mobile-nav (z-index:150) and stay tappable; below terms overlay */
-.bld-sticky-bar{display:none;position:fixed;left:260px;right:0;bottom:0;z-index:160;padding:10px 20px 14px;background:linear-gradient(180deg,rgba(10,14,26,0) 0%,rgba(10,14,26,.95) 22%,var(--bg) 100%);border-top:1px solid rgba(var(--brand-rgb),.45);box-shadow:0 -6px 28px rgba(0,0,0,.55);backdrop-filter:blur(10px);pointer-events:auto;}
+.bld-sticky-bar{display:none;position:fixed;left:260px;right:0;bottom:0;z-index:160;padding:10px 20px 14px;background:var(--bg2);border-top:1px solid rgba(var(--brand-rgb),.45);box-shadow:0 -6px 28px rgba(0,0,0,.55);pointer-events:auto;}
 .bld-sticky-bar.visible{display:block;}
 .bld-sticky-inner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:920px;margin:0 auto;}
 .bld-sticky-hint{flex:1 1 100%;text-align:center;font-size:12px;color:var(--muted);line-height:1.35;}
-.bld-sticky-inner .btn{flex:1 1 auto;min-width:140px;max-width:280px;min-height:48px;touch-action:manipulation;pointer-events:auto;}
+.bld-sticky-inner .btn{flex:0 1 auto;white-space:nowrap;min-height:48px;touch-action:manipulation;pointer-events:auto;}
 /* When plan sticky is up, tuck AI FAB so it doesn't cover Walk Me Through */
 body.bld-sticky-open .ai-fab{bottom:calc(var(--sticky-h, 96px) + var(--terms-h, 0px) + 12px);}
 body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h, 96px) + var(--terms-h, 0px) + var(--fab-clear, 70px)) !important;}
@@ -360,13 +340,6 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .fix-step-help button{background:none;border:none;color:var(--cyan);cursor:pointer;font-size:12px;font-weight:700;padding:0;font-family:inherit;text-decoration:underline;}
 
 .pod-strip{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;flex:1;min-width:0;display:flex;flex-direction:column;}
-.free-banner{background:linear-gradient(135deg,rgba(var(--brand-rgb),.12),rgba(var(--brand-rgb),.10));border:1px solid rgba(var(--brand-rgb),.45);border-radius:10px;padding:8px 14px;margin:0;text-align:center;width:100%;flex-shrink:0;}
-.free-banner-headline{font-size:14px;font-weight:900;color:var(--green);margin-bottom:4px;letter-spacing:-.2px;}
-.free-banner-body{font-size:13px;color:var(--muted);line-height:1.4;margin-bottom:6px;}
-.free-stack{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
-.free-stack-item{background:rgba(var(--brand-rgb),.12);border:1px solid rgba(var(--brand-rgb),.35);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--green);}
-.free-stack-item span{color:var(--muted);font-weight:400;}
-.home-bottom{display:flex;gap:12px;margin-top:4px;align-items:flex-start;justify-content:center;}
 .tip-jar-compact{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;width:max-content;max-width:100%;flex-shrink:0;text-align:center;display:flex;flex-direction:column;}
 .tip-jar-compact-title{font-size:13px;font-weight:800;margin-bottom:2px;}
 .tip-jar-compact-sub{font-size:12px;color:var(--muted);margin-bottom:0;line-height:1.3;}
@@ -394,7 +367,7 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .page-badge.green{color:var(--green);}
 .page-badge.orange{color:var(--orange);}
 .page-title{font-size:34px;font-weight:800;line-height:1.2;margin-bottom:12px;}
-.page-sub{font-size:18px;color:var(--muted);line-height:1.7;max-width:780px;}
+.page-sub{font-size:18px;color:var(--muted);line-height:1.7;}
 
 /* ── LEARN STEPS ── */
 .steps-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
@@ -413,7 +386,7 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 
 /* ── CARDS / CALLOUTS ── */
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px;}
-.card-title{font-size:16px;font-weight:700;letter-spacing:.02em;color:var(--muted);margin-bottom:14px;}
+.card-title{font-size:16px;font-weight:700;letter-spacing:.02em;color:var(--text);margin-bottom:14px;}
 .card p{font-size:18px;line-height:1.8;margin-bottom:12px;}
 .card p:last-child{margin-bottom:0;}
 .card ul,.card ol{padding-left:22px;font-size:18px;line-height:2;}
@@ -422,7 +395,8 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .callout{border-radius:12px;padding:16px 20px;margin-bottom:18px;display:flex;gap:14px;align-items:flex-start;}
 .callout-icon{font-size:22px;flex-shrink:0;margin-top:1px;}
 .callout-body{font-size:18px;line-height:1.65;}
-.callout-body strong{display:block;margin-bottom:5px;font-size:18px;font-weight:700;}
+.callout-body strong{font-weight:700;}
+.callout-body>strong:first-child{display:block;margin-bottom:5px;}
 .callout.tip{background:rgba(var(--brand-rgb),.07);border:1px solid rgba(var(--brand-rgb),.2);}
 .callout.tip .callout-body strong{color:var(--cyan);}
 .callout.warn{background:rgba(255,152,0,.08);border:1px solid rgba(255,152,0,.25);}
@@ -483,11 +457,13 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .wiz-dot.active{background:var(--fill);}
 .wiz-dot.done{background:var(--fill);}
 
-.choice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:24px;}
-.choice-card{background:var(--bg3);border:2px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all .2s;text-align:center;}
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(180px,(100% - 50px)/var(--cols,99)),1fr));gap:12px;margin-bottom:24px;}
+.choice-card{background:var(--bg3);border:2px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all .2s;text-align:left;}
+.choice-card:has(>.choice-icon){display:grid;grid-template-columns:42px 1fr;column-gap:14px;align-content:center;align-items:center;}
+.choice-card>.choice-icon{grid-row:1/3;}
+.choice-card>.choice-icon:has(+.choice-label:last-child){grid-row:1;}
 .choice-card:hover{border-color:var(--cyan);background:rgba(var(--brand-rgb),.05);}
 .choice-card.selected,.choice-card.selected-purple,.choice-card.selected-green{border-color:var(--fill);background:rgba(var(--brand-rgb),.30);box-shadow:inset 0 0 0 1px var(--fill);}
-.choice-icon{font-size:34px;margin-bottom:10px;}
 .choice-label{font-size:18px;font-weight:700;}
 .choice-sub{font-size:18px;color:var(--muted);margin-top:6px;line-height:1.4;}
 
@@ -555,7 +531,7 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .resource-icon{font-size:28px;flex-shrink:0;line-height:1;}
 .resource-name{font-size:18px;font-weight:700;color:var(--text);margin-bottom:5px;}
 .resource-desc{font-size:18px;color:var(--muted);line-height:1.4;}
-.account-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:8px;}
+.account-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(280px,(100% - 50px)/var(--cols,99)),1fr));gap:12px;margin-bottom:8px;}
 .account-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;}
 .account-card-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
 .account-icon{font-size:22px;}
@@ -563,7 +539,6 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .account-input-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
 .account-url-input{flex:1 1 140px;min-width:140px;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:16px;font-family:inherit;}
 .account-url-input:focus{outline:none;border-color:var(--cyan);}
-.account-url-input::placeholder{color:var(--muted);}
 .account-save-btn{background:var(--fill);color:var(--on-fill);border:none;padding:10px 18px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .2s;}
 .account-save-btn:hover{background:var(--fill-hover);}
 .account-open-btn{background:var(--bg3);border:1px solid var(--border);color:var(--cyan);padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none;display:inline-block;}
@@ -580,7 +555,7 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .mylink-url:hover{text-decoration:underline;}
 
 /* ── TROUBLESHOOT ── */
-.issue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:28px;}
+.issue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(220px,(100% - 50px)/var(--cols,99)),1fr));gap:12px;margin-bottom:28px;}
 .issue-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;transition:all .2s;}
 .issue-card:hover{border-color:var(--orange);background:rgba(255,152,0,.05);}
 .issue-icon{font-size:22px;margin-bottom:8px;}
@@ -596,7 +571,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 .ai-fab:hover{transform:scale(1.05);box-shadow:0 6px 22px rgba(0,0,0,.35);}
 .ai-fab[hidden],body.bld-sticky-open .ai-fab{display:none;}
 .ai-fab-text{font-size:15px;font-weight:800;color:#fff;}
-.ai-panel{position:fixed;bottom:90px;right:24px;width:500px;height:580px;min-width:320px;min-height:360px;max-width:820px;max-height:90vh;background:var(--bg2);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.5);z-index:200;display:none;flex-direction:column;overflow:hidden;}
+.ai-panel{position:fixed;bottom:90px;right:24px;width:500px;height:580px;min-width:320px;min-height:360px;max-width:820px;max-height:calc(100dvh - 110px);background:var(--bg2);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.5);z-index:200;display:none;flex-direction:column;overflow:hidden;}
 .ai-panel.open{display:flex;}
 .ai-panel.expanded{width:min(780px,calc(100vw - 48px));height:min(720px,calc(100vh - 120px));}
 .ai-panel-header{background:var(--bg3);padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);flex-shrink:0;cursor:move;user-select:none;position:relative;}
@@ -657,26 +632,23 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   .android-install-hint{display:none;}
   .main{padding:10px 24px 12px;height:calc(100dvh - 68px - var(--terms-h,0px));overflow:hidden;box-sizing:border-box;}
   .main > .section.active{height:100%;}
-  .free-banner-body{display:none;}
   #section-build .page-header,#section-brainstorm .page-header{margin-bottom:8px;}
   #section-build .page-title,#section-brainstorm .page-title{font-size:22px;margin-bottom:4px;}
-  #section-build .page-sub,#section-brainstorm .page-sub{font-size:13px;line-height:1.4;margin-bottom:0;}
+  #section-build .page-sub,#section-brainstorm .page-sub{font-size:15px;line-height:1.4;margin-bottom:0;}
   #section-build .page-badge,#section-brainstorm .page-badge{font-size:12px;margin-bottom:6px;}
   #section-build .callout.warn,#section-brainstorm .callout.warn{padding:10px 14px;margin-bottom:10px;}
-  #section-build .callout-body,#section-brainstorm .callout-body{font-size:13px;line-height:1.45;}
-  #section-build .callout-body strong,#section-brainstorm .callout-body strong{font-size:13px;margin-bottom:2px;}
+  #section-build .callout-body,#section-brainstorm .callout-body{font-size:14px;line-height:1.45;}
   #section-build .wizard-progress,#section-brainstorm .wizard-progress{margin-bottom:10px;}
   #section-build .card,#section-brainstorm .card{padding:14px 16px;margin-bottom:8px;}
-  #section-build .card-title,#section-brainstorm .card-title{font-size:13px;margin-bottom:10px;}
+  #section-build .card-title,#section-brainstorm .card-title{font-size:16px;margin-bottom:6px;}
   #section-build .field-group,#section-brainstorm .field-group{margin-bottom:12px;}
   #section-build .field-label,#section-brainstorm .field-label{font-size:14px;margin-bottom:6px;}
-  #section-build .field-sub,#section-brainstorm .field-sub{font-size:12px;margin-bottom:6px;}
+  #section-build .field-sub,#section-brainstorm .field-sub{font-size:14px;margin-bottom:6px;}
   #section-build .field-input,#section-brainstorm .field-input{font-size:14px;padding:10px 12px;}
   #section-build .field-textarea,#section-brainstorm .field-textarea{min-height:72px;}
-  #section-build .choice-label,#section-brainstorm .choice-label{font-size:14px;}
-  #section-build .choice-sub,#section-brainstorm .choice-sub{font-size:12px;}
-  #section-build .choice-icon,#section-brainstorm .choice-icon{font-size:26px;margin-bottom:6px;}
-  #section-build .choice-card,#section-brainstorm .choice-card{padding:12px;}
+  #section-build .choice-label,#section-brainstorm .choice-label{font-size:16px;}
+  #section-build .choice-sub,#section-brainstorm .choice-sub{font-size:14px;margin-top:2px;}
+  #section-build .choice-card,#section-brainstorm .choice-card{padding:11px 14px;}
   #section-build .btn,#section-brainstorm .btn{padding:10px 18px;font-size:14px;}
   #section-build .step-nav,#section-brainstorm .step-nav{margin-top:0;}
   #section-learn .page-header,#section-troubleshoot .page-header,#section-links .page-header,#section-projects .page-header{margin-bottom:12px;}
@@ -684,21 +656,19 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   #section-learn .page-sub,#section-troubleshoot .page-sub,#section-links .page-sub,#section-projects .page-sub{font-size:14px;line-height:1.45;}
   #section-learn .page-header,#section-troubleshoot .page-header,#section-links .page-header,#section-projects .page-header{flex-shrink:0;}
   #section-learn.section.active,#section-troubleshoot.section.active,#section-links.section.active,#section-projects.section.active{overflow-y:auto;overscroll-behavior:contain;}
-  #section-build.section.active,#section-brainstorm.section.active{overflow-y:auto;overscroll-behavior:contain;}
+  #section-home.section.active,#section-build.section.active,#section-brainstorm.section.active{overflow-y:auto;overscroll-behavior:contain;}
   #section-learn.section.active::after,#section-troubleshoot.section.active::after,#section-links.section.active::after,#section-projects.section.active::after,#section-build.section.active::after,#section-brainstorm.section.active::after{content:'';display:block;height:var(--end-clear, 96px);flex:0 0 auto;}
   #section-build .page-header,#section-brainstorm .page-header,#section-build .callout-compact{flex-shrink:0;}
-  .home-dashboard{flex:1;min-height:0;overflow:hidden;}
 
   #section-home .foot2{padding-right:270px}
+  body:has(#section-home.active) .ai-fab{height:42px;bottom:7px}
+  body:has(#section-home.active):has(#orca-terms-banner.open) .ai-fab{bottom:calc(var(--terms-h,56px) + 7px)}
   body:not(.build-results-open) #section-build.section.active:has(#bld-1.active)::after{height:0}
   .wizard-body .wizard-step.active#bld-1{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;grid-auto-rows:max-content;overflow:visible}
-  #bld-1>*{grid-column:1/-1;margin:0}
-  #bld-kind-card{grid-column:1;grid-row:1}
-  #bld-1>.card:has(#bld-situation-grid){grid-column:2;grid-row:1;display:flex;flex-direction:column}
+  .wizard-body .wizard-step.active#bld-1>*{grid-column:1/-1;margin:0}
+  .wizard-body .wizard-step.active#bld-1>#bld-kind-card{grid-column:1;grid-row:1}
+  .wizard-body .wizard-step.active#bld-1>.card:has(#bld-situation-grid){grid-column:2;grid-row:1;display:flex;flex-direction:column}
   #bld-situation-grid{flex:1;margin-bottom:0;max-width:none}
-  #section-build #bld-1 .choice-card{display:grid;grid-template-columns:42px 1fr;column-gap:14px;align-items:center;text-align:left;padding:11px 14px}
-  #section-build #bld-1 .choice-icon{grid-row:1/3;margin:0}
-  #section-build #bld-1 #bld-template-grid .choice-card{display:block}
   #bld-lane-grid{grid-template-columns:repeat(5,1fr)}
   #section-build .page-title{font-size:26px}
   #section-build .card{padding:12px 16px}
@@ -717,18 +687,12 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   .wizard-body .wizard-step.active{display:block;overflow:visible;flex:none;}
   .wizard-body .wizard-step.active .card{overflow:visible;flex:none;}
   .sidebar{display:none;}
-  .mode-grid{grid-template-columns:repeat(2,1fr);}
-  .hero-title{font-size:22px;}
-  .hero-orca{font-size:36px;}
-  .hero-sub{font-size:14px;}
-  .home-bottom{flex-direction:column;}
   .pod-apps{grid-template-columns:repeat(2,1fr);}
   .tip-jar-compact{width:max-content;max-width:100%;}
   .upload-callout{flex-direction:column;align-items:flex-start;}
   .bottom-chrome{display:flex;flex-direction:column;align-items:stretch;position:fixed;left:0;right:0;top:auto;bottom:0;height:auto;min-height:100px;overflow:visible;z-index:150;background:var(--bg2);border-top:1px solid var(--border);}
   .mobile-nav{display:block;position:static;top:auto;bottom:auto;left:auto;right:auto;border-top:none;flex:none;min-height:56px;height:auto;}
   .mobile-nav-items{min-height:56px;align-items:stretch;}
-  .header-tag{display:none;}
   .logo-text{font-size:16px;}
   .header{padding:0 10px;gap:6px;}
   .header-right{gap:6px;}
@@ -736,6 +700,10 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   .ai-fab{position:static;left:auto;right:auto;bottom:auto;width:100%;height:44px;border-radius:0;justify-content:center;box-shadow:none;flex-shrink:0;padding:0 12px;}
   .ai-fab:hover{transform:none;}
   body.bld-sticky-open .ai-fab,body.bld-sticky-open:has(#orca-terms-banner.open) .ai-fab{display:flex;bottom:auto;}
+  .bld-sticky-hint{display:none;}
+  .bld-sticky-inner{flex-wrap:nowrap;}
+  .bld-sticky-inner .btn{padding:12px 14px;font-size:16px;}
+  #bld-sticky-walk{flex:1 1 auto;}
   .bld-sticky-bar{left:0;right:0;bottom:calc(var(--nav-h, 108px) + var(--terms-h, 0px));padding:10px 12px 12px;z-index:160;}
   html.build-results-open,body.build-results-open{height:100dvh!important;overflow:hidden!important;}
   body.build-results-open .layout{height:100dvh!important;overflow:hidden!important;}
@@ -743,6 +711,10 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   .ai-panel{width:calc(100vw - 28px);right:14px;bottom:calc(var(--nav-h, 108px) + var(--terms-h, 0px) + 12px);height:min(70vh, calc(100dvh - var(--nav-h, 108px) - var(--terms-h, 0px) - 96px));min-height:240px;}
   .ai-resize-handle{display:none;}
   .choice-grid{grid-template-columns:1fr 1fr;}
+  .field-sub,.choice-sub,.callout-body{font-size:15px;}
+  .btn{padding:13px 14px;font-size:16px;}
+  .choice-label{font-size:16px;}
+  .page-sub{font-size:16px;line-height:1.5;}
   .issue-grid{grid-template-columns:1fr 1fr;}
   #orca-terms-banner.open{bottom:var(--nav-h, 108px);}
   .mobile-nav-item{font-size:12px;padding:6px 1px;flex:1 1 auto;min-height:58px;height:auto;justify-content:center;}
@@ -761,7 +733,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   .mode-card-icon{grid-row:1/3;margin:0}
   .tpls{grid-template-columns:1fr 1fr}
   .tpl{padding:12px;gap:10px}
-  .tpl-h span{display:block;margin:4px 0 0}
+  #tpl-sub{display:block;margin:4px 0 0}
   .foot2{flex-direction:column;align-items:flex-start;gap:10px}
   .f-links{margin:0;flex-wrap:wrap;gap:8px 18px}
   .mobile-nav-item{font-size:12px;min-height:58px}
@@ -769,9 +741,8 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   #more-sheet button{display:flex;flex-direction:row;justify-content:flex-start;gap:14px;width:100%;font-size:16px;padding:14px;min-height:0;background:none;border:none;color:var(--text);font-family:inherit;font-weight:700;cursor:pointer}
 }
 @media(max-width:480px){
-  .choice-grid{grid-template-columns:1fr;}
+  #bld-1 .choice-grid,.choice-grid{grid-template-columns:1fr!important;}
   .issue-grid{grid-template-columns:1fr;}
-  .mode-grid{grid-template-columns:repeat(2,1fr);}
 }
 
 /* ── LANGUAGE PICKER ── */
@@ -801,7 +772,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 </style>
 <script src="orca-integrations.js"></script>
 <script src="orca-sentry.js" defer></script>
-<script src="orca-sw-register.js?v=13" defer></script>
+<script src="orca-sw-register.js?v=14" defer></script>
 <script src="getlcai/jszip-3.10.1.min.js"></script>
 </head>
 <body>
@@ -952,7 +923,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 
     <!-- ══ HOME ══ -->
     <section id="section-home" class="section active">
-      <div class="home-dashboard hd2">
+      <div class="hd2">
  <div class="hero2">
   <div class="h2-l">
    <div class="h2-tag" id="hero-kicker">Free plan. No account, no wallet.</div>
@@ -986,7 +957,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
           <div class="mode-card launch" onclick="showSection('launchcheck')">
             <div class="mode-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-rocket"></use></svg></div>
             <div class="mode-card-title" id="mode-launch-title">Launch Check</div>
-            <div class="mode-card-desc" id="mode-launch-desc">Paste ANY live app link — yours or a friend's. Free scan + fix steps. No OrcaAppBuilder required.</div>
+            <div class="mode-card-desc" id="mode-launch-desc">Paste any live app link, yours or a friend's. Free scan and fix steps.</div>
           </div>
           <div class="mode-card troubleshoot" onclick="showSection('troubleshoot')">
             <div class="mode-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-wrench"></use></svg></div>
@@ -1021,7 +992,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
         <div class="callout-body">
           <strong>Fastest path: fork a ready-made app</strong>
           Don't want to build from scratch? Several complete apps are ready to copy. In the <strong>Build</strong> tab, pick any template showing the <strong>✓ ready to fork</strong> badge, then tap <strong>📦 Download your copy</strong>. You'll be asked for your own details (your wallet, your app's web address) and the app is zipped up in your browser with those filled in — no code to touch. Unzip it, follow the included <span class="inline-code">README</span>, and host it. The steps below still explain how everything works whenever you're ready to understand or customize it.
-          <div style="margin-top:14px;"><button class="btn btn-primary" onclick="showSection('build')">Go to Build &amp; fork a template →</button></div>
+          <div style="margin-top:14px;"><button class="btn btn-primary" onclick="showSection('build')">Pick a ready-made app →</button></div>
         </div>
       </div>
 
@@ -2031,7 +2002,7 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
         <div class="card">
           <div class="card-title" id="bwiz-s1-title">Step 1 of 3 — What world are you most interested in?</div>
           <p id="bwiz-s1-sub" style="font-size:14px;color:var(--muted);margin-bottom:20px;">Pick the one that excites you most. Don't overthink it — there are no wrong answers.</p>
-          <div class="choice-grid" id="bwiz-category-grid">
+          <div class="choice-grid" id="bwiz-category-grid" style="--cols:4">
             <div class="choice-card" onclick="selectChoice(this,'bwiz-category','DeFi','selected')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-circle-dollar-sign"></use></svg></div>
               <div class="choice-label">Money &amp; Finance</div>
@@ -2152,12 +2123,12 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
           <div class="card-title" id="bld-kind-title">What are you making?</div>
           <div class="field-sub" id="bld-kind-sub" style="margin-bottom:12px;">An <strong>app</strong> is a page people open and use. An <strong>agent</strong> is a page with a question box plus a small server that answers using AI and pays per answer. Not sure? Start with an app.</div>
           <div class="choice-grid" style="grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:0;">
-            <div class="choice-card selected-green" onclick="selectKind(this,'app')" style="text-align:center;">
+            <div class="choice-card selected-green" onclick="selectKind(this,'app')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-smartphone"></use></svg></div>
               <div class="choice-label" id="bld-kind-app-label">An app</div>
               <div class="choice-sub" id="bld-kind-app-sub">A page people open and use</div>
             </div>
-            <div class="choice-card" onclick="selectKind(this,'agent')" style="text-align:center;">
+            <div class="choice-card" onclick="selectKind(this,'agent')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-bot"></use></svg></div>
               <div class="choice-label" id="bld-kind-agent-label">An AI agent</div>
               <div class="choice-sub" id="bld-kind-agent-sub">Answers people using AI, pays per answer</div>
@@ -2167,21 +2138,21 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
         </div>
 
         <!-- AGENT SHAPE (only shown when agent) -->
-        <div class="card" id="bld-agent-card" style="display:none;margin-top:12px;">
+        <div class="card" id="bld-agent-card" style="display:none;">
           <div class="card-title" id="bld-agent-title">What should your agent do?</div>
           <div class="field-sub" id="bld-agent-sub" style="margin-bottom:12px;">Pick the shape that fits — you can change it later. The first one is the cheapest to run: it only costs when someone actually asks.</div>
           <div class="choice-grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:0;">
-            <div class="choice-card selected-green" onclick="selectAgentShape(this,'answer')" style="text-align:left;">
+            <div class="choice-card selected-green" onclick="selectAgentShape(this,'answer')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"></use></svg></div>
               <div class="choice-label">Answer agent</div>
               <div class="choice-sub">A question box. Someone asks, it answers. You pay only per answer (~0.02 LCAI each) — no idle cost. Best place to start.</div>
             </div>
-            <div class="choice-card" onclick="selectAgentShape(this,'idea')" style="text-align:left;">
+            <div class="choice-card" onclick="selectAgentShape(this,'idea')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-repeat"></use></svg></div>
               <div class="choice-label">Idea agent</div>
               <div class="choice-sub">Runs on its own — generating ideas or chatting with itself. Costs ~0.02 LCAI every turn, even when nobody is watching.</div>
             </div>
-            <div class="choice-card" onclick="selectAgentShape(this,'watcher')" style="text-align:left;">
+            <div class="choice-card" onclick="selectAgentShape(this,'watcher')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-eye"></use></svg></div>
               <div class="choice-label">Watcher agent</div>
               <div class="choice-sub">Checks something on a schedule — a page, a price, a feed. Free while it just watches; pays AIVM only when it asks the AI to judge or summarize.</div>
@@ -2198,24 +2169,24 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
         <div class="card" id="bld-lane-card">
           <div class="card-title" id="bld-lane-title">What are you here to build?</div>
           <div class="field-sub" id="bld-lane-sub" style="margin-bottom:12px;">Pick a lane and start from a working app you can fork and make your own in minutes — the fastest way to ship something real. Optional: skip it if you already know your idea.</div>
-          <div class="choice-grid" id="bld-lane-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-bottom:0;">
-            <div class="choice-card" onclick="selectLane(this,'money')" style="text-align:center;">
+          <div class="choice-grid" id="bld-lane-grid" style="margin-bottom:0;">
+            <div class="choice-card" onclick="selectLane(this,'money')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-rocket"></use></svg></div>
               <div class="choice-label" id="bld-lane-money-label">Make money / go viral</div>
             </div>
-            <div class="choice-card" onclick="selectLane(this,'business')" style="text-align:center;">
+            <div class="choice-card" onclick="selectLane(this,'business')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"></use></svg></div>
               <div class="choice-label" id="bld-lane-business-label">For my business</div>
             </div>
-            <div class="choice-card" onclick="selectLane(this,'personal')" style="text-align:center;">
+            <div class="choice-card" onclick="selectLane(this,'personal')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-house"></use></svg></div>
               <div class="choice-label" id="bld-lane-personal-label">Just for me</div>
             </div>
-            <div class="choice-card" onclick="selectLane(this,'fun')" style="text-align:center;">
+            <div class="choice-card" onclick="selectLane(this,'fun')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-party-popper"></use></svg></div>
               <div class="choice-label" id="bld-lane-fun-label">Just for fun</div>
             </div>
-            <div class="choice-card" onclick="selectLane(this,'community')" style="text-align:center;">
+            <div class="choice-card" onclick="selectLane(this,'community')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-handshake"></use></svg></div>
               <div class="choice-label" id="bld-lane-community-label">For my community</div>
             </div>
@@ -2231,36 +2202,36 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
           <input type="hidden" id="bld-lane" value="">
           <input type="hidden" id="bld-template" value="">
         </div>
-        <div class="card" style="margin-top:12px;">
+        <div class="card">
           <div class="card-title" id="bld-s1-title">What's your situation?</div>
           <div class="choice-grid" id="bld-situation-grid">
-            <div class="choice-card" onclick="selectChoice(this,'bld-mode','scratch','selected-green')" style="text-align:center;">
+            <div class="choice-card" onclick="selectChoice(this,'bld-mode','scratch','selected-green')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-sprout"></use></svg></div>
               <div class="choice-label" id="bld-scratch-label">Starting from scratch</div>
               <div class="choice-sub" id="bld-scratch-sub">I have an idea and want a full plan</div>
             </div>
-            <div class="choice-card" onclick="selectChoice(this,'bld-mode','existing','selected-green')" style="text-align:center;">
+            <div class="choice-card" onclick="selectChoice(this,'bld-mode','existing','selected-green')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-wrench"></use></svg></div>
               <div class="choice-label" id="bld-existing-label">Already started</div>
               <div class="choice-sub" id="bld-existing-sub">I have code or a partial app — upload/paste it next</div>
             </div>
           </div>
         </div>
-        <div class="card" style="margin-top:12px;">
+        <div class="card">
           <div class="card-title" id="bld-audience-title">Who is this app for?</div>
           <div class="field-sub" id="bld-audience-sub" style="margin-bottom:12px;">This helps the AI tailor your plan. Hub listing is never required.</div>
           <div class="choice-grid" style="grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:0;">
-            <div class="choice-card" onclick="selectChoice(this,'bld-audience','personal','selected-green')" style="text-align:center;">
+            <div class="choice-card" onclick="selectChoice(this,'bld-audience','personal','selected-green')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-house"></use></svg></div>
               <div class="choice-label" id="bld-aud-personal-label">Just for me</div>
               <div class="choice-sub" id="bld-aud-personal-sub">Personal use or learning</div>
             </div>
-            <div class="choice-card" onclick="selectChoice(this,'bld-audience','friends','selected-green')" style="text-align:center;">
+            <div class="choice-card" onclick="selectChoice(this,'bld-audience','friends','selected-green')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg></div>
               <div class="choice-label" id="bld-aud-friends-label">Friends &amp; family</div>
               <div class="choice-sub" id="bld-aud-friends-sub">Share a link with people I know</div>
             </div>
-            <div class="choice-card" onclick="selectChoice(this,'bld-audience','hub','selected-green')" style="text-align:center;">
+            <div class="choice-card" onclick="selectChoice(this,'bld-audience','hub','selected-green')">
               <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg></div>
               <div class="choice-label" id="bld-aud-hub-label">Public / hub</div>
               <div class="choice-sub" id="bld-aud-hub-sub">List on the dApp Hub eventually</div>
@@ -2385,7 +2356,7 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
     <!-- ══ LAUNCH CHECK ══ -->
     <section id="section-launchcheck" class="section">
       <div class="page-header lc-compact-head">
-        <div class="page-badge" id="launch-badge" style="background:rgba(251,191,36,.15);color:var(--yellow);border:1px solid rgba(251,191,36,.35);">🚀 Launch check</div>
+        <div class="page-badge cyan" id="launch-badge">🚀 Launch check</div>
         <h1 class="page-title" id="launch-title">Is this app ready to go live?</h1>
         <p class="page-sub" id="launch-sub">Paste any public app URL — yours, a friend's, or a hub listing. We scan it and show what to fix before real users open the link.</p>
       </div>
@@ -2439,7 +2410,7 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
         <p class="page-sub" id="troubleshoot-sub">Paste the live link or the file, then describe what went wrong. The checker runs the page. The AI only explains what it found.</p>
       </div>
 
-      <div class="issue-grid">
+      <div class="issue-grid" style="--cols:5">
         <div class="issue-card" onclick="quickIssue('My AIVM calls are failing with an error about signatures or authentication')">
           <div class="issue-icon"><svg class="ico" aria-hidden="true"><use href="#i-key-round"></use></svg></div>
           <div class="issue-title" id="issue-1-title">AIVM Not Working</div>
@@ -2466,27 +2437,27 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
           <div class="issue-desc" id="issue-5-desc">Site not refreshing after push, or showing 404</div>
         </div>
         <div class="issue-card" onclick="quickIssue('My dApp Hub pull request was rejected or I am having trouble with the submission format')">
-          <div class="issue-icon">🗂️</div>
+          <div class="issue-icon"><svg class="ico" aria-hidden="true"><use href="#i-folder"></use></svg></div>
           <div class="issue-title" id="issue-6-title">Hub Submission Rejected</div>
           <div class="issue-desc" id="issue-6-desc">PR rejected or submission format issues</div>
         </div>
         <div class="issue-card" onclick="quickIssue('LCAI payments in my app are not working — transactions fail or users cannot pay')">
-          <div class="issue-icon">💸</div>
+          <div class="issue-icon"><svg class="ico" aria-hidden="true"><use href="#i-circle-dollar-sign"></use></svg></div>
           <div class="issue-title" id="issue-7-title">Payment Not Working</div>
           <div class="issue-desc" id="issue-7-desc">LCAI transactions failing or users unable to pay</div>
         </div>
         <div class="issue-card" onclick="showSection('launchcheck')">
-          <div class="issue-icon"><svg class="ico" aria-hidden="true"><use href="#i-rocket"></use></svg></div>
+          <div class="issue-icon"><svg class="ico" aria-hidden="true"><use href="#i-monitor"></use></svg></div>
           <div class="issue-title" id="issue-8-title">Works on My PC Only</div>
           <div class="issue-desc" id="issue-8-desc">App works for me but friends get errors — likely localhost backend</div>
         </div>
         <div class="issue-card" onclick="quickIssue('My Python server works locally but fails on Railway — packages not installing or wrong versions')">
-          <div class="issue-icon">🐍</div>
+          <div class="issue-icon"><svg class="ico" aria-hidden="true"><use href="#i-scroll-text"></use></svg></div>
           <div class="issue-title" id="issue-9-title">Python Package Errors</div>
           <div class="issue-desc" id="issue-9-desc">Works locally but fails on Railway — version conflicts</div>
         </div>
         <div class="issue-card" onclick="quickIssue('My AIVM server is failing with: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm')">
-          <div class="issue-icon">🔐</div>
+          <div class="issue-icon"><svg class="ico" aria-hidden="true"><use href="#i-key-round"></use></svg></div>
           <div class="issue-title" id="issue-10-title">"Could not deserialize key data"</div>
           <div class="issue-desc" id="issue-10-desc">AIVM crashes with a key format error even though your private key looks correct</div>
         </div>
@@ -2542,13 +2513,13 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
       <!-- MY ACCOUNTS -->
       <div class="links-section-title" id="links-accounts-title">👤 My Accounts</div>
       <p id="links-accounts-sub" style="font-size:13px;color:var(--muted);margin-bottom:16px;">Paste your personal URLs for each service so you can get back to them in one click. Leave blank for services you don't use yet.</p>
-      <div class="account-grid" id="accounts-grid">
+      <div class="account-grid" id="accounts-grid" style="--cols:4">
         <!-- rendered by JS -->
       </div>
-      <button class="btn btn-ghost" id="links-add-account-btn" onclick="showAddAccountForm()" style="margin-top:8px;font-size:13px;">➕ Add Another Account</button>
+      <button class="btn btn-ghost" id="links-add-account-btn" onclick="showAddAccountForm()" style="margin-top:8px;font-size:13px;">+ Add Another Account</button>
       <div id="add-account-form" style="display:none;margin-top:16px;">
         <div class="card" style="border-color:rgba(var(--brand-rgb),.2);max-width:480px;">
-          <div class="card-title" id="links-add-account-title">➕ Add Custom Account</div>
+          <div class="card-title" id="links-add-account-title">+ Add Custom Account</div>
           <div class="field-group">
             <label class="field-label" id="links-svc-label">Service Name</label>
             <input class="field-input" id="new-account-name" type="text" placeholder="e.g. My Discord, Uniswap, Coinbase..." maxlength="40">
@@ -2576,7 +2547,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
       </div>
       <div id="mylinks-empty" style="display:none;color:var(--muted);font-size:14px;font-style:italic;margin-bottom:16px;">No project links saved yet. Add your first one below.</div>
       <div class="card" style="max-width:520px;margin-top:8px;" id="add-mylink-card">
-        <div class="card-title" id="links-add-link-title">➕ Add Project Link</div>
+        <div class="card-title" id="links-add-link-title">+ Add Project Link</div>
         <div class="field-group">
           <label class="field-label" id="links-proj-name-label">Project Name</label>
           <input class="field-input" id="new-mylink-name" type="text" placeholder="e.g. OrcaVote, My NFT App..." maxlength="60">
@@ -2636,7 +2607,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
       <!-- New project form (hidden by default) -->
       <div id="proj-new-form" style="display:none;margin-bottom:24px;">
         <div class="card" style="border-color:rgba(var(--brand-rgb),.3);">
-          <div class="card-title" id="proj-new-title">➕ New Project</div>
+          <div class="card-title" id="proj-new-title">+ New Project</div>
           <p id="proj-new-save-hint" style="display:none;font-size:14px;color:var(--muted);line-height:1.5;margin-bottom:14px;"></p>
           <div class="field-group">
             <label class="field-label" id="proj-name-label">Project Name *</label>
@@ -2675,7 +2646,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
         <div id="proj-count" style="font-size:14px;color:var(--muted);"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn btn-primary" id="proj-new-btn" onclick="showNewProjectForm()">➕ New Project</button>
+          <button class="btn btn-primary" id="proj-new-btn" onclick="showNewProjectForm()">+ New Project</button>
           <button class="btn btn-primary" id="proj-import-open-btn" style="background:var(--fill);color:var(--on-fill);" onclick="showImportForm()">📥 Import Project</button>
         </div>
       </div>
@@ -2723,7 +2694,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
         <div style="font-size:56px;margin-bottom:16px;"><svg class="ico" aria-hidden="true"><use href="#i-folder-open"></use></svg></div>
         <div id="proj-empty-title" style="font-size:18px;font-weight:800;margin-bottom:10px;">No projects yet</div>
         <div id="proj-empty-sub" style="font-size:14px;color:var(--muted);margin-bottom:24px;">Start a new project to save your ideas and build plans. You can create as many as you like.</div>
-        <button class="btn btn-primary" id="proj-empty-btn" onclick="showNewProjectForm()">➕ Start My First Project</button>
+        <button class="btn btn-primary" id="proj-empty-btn" onclick="showNewProjectForm()">+ Start My First Project</button>
       </div>
 
       <!-- Project cards grid -->
@@ -2774,7 +2745,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
   <div class="ai-resize-handle" id="ai-resize-handle" title="Drag to resize">⤡</div>
   <div class="ai-panel-header" id="ai-panel-header">
     <img class="orca-mark" src="brand/orca-mark.png" alt="" width="30" height="30">
-    <div>
+    <div style="flex:1;min-width:0">
       <div class="ai-panel-title" id="ai-panel-title">OrcaAppBuilder AI</div>
       <div id="ai-panel-powered" style="font-size:12px;color:var(--muted);">Asking here is free.</div>
     </div>
@@ -2785,7 +2756,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
     <div class="ai-msg bot" id="ai-welcome">👋 Hey! I'm the OrcaAppBuilder AI — describe what you need and I'll help you plan it. Not sure where to start? Try asking:<br><br>• "What kind of app should I build?"<br>• "I need to track production with Excel and barcodes"<br>• "How do I share my app with friends?"</div>
   </div>
   <div class="ai-input-row">
-    <textarea class="ai-input" id="ai-input" placeholder="Describe your app idea or ask for help..." rows="1" onkeydown="aiKeydown(event)"></textarea>
+    <textarea class="ai-input" id="ai-input" placeholder="Ask anything" rows="1" onkeydown="aiKeydown(event)"></textarea>
     <button class="ai-send" id="ai-send" onclick="sendAiMessage()">Send</button>
   </div>
 </div>
