@@ -11,10 +11,6 @@ if (remote.length) {
   console.error('a page script still loads from another site');
   process.exit(1);
 }
-if (!scripts.includes('getlcai/jszip-3.10.1.min.js')) {
-  console.error('jszip is not the local 3.10.1 file');
-  process.exit(1);
-}
 if (!page.includes('http-equiv="Content-Security-Policy"') || !page.includes("script-src 'self'")) {
   console.error('the page policy does not limit scripts to this site');
   process.exit(1);
@@ -23,15 +19,14 @@ if (page.includes('frame-ancestors')) {
   console.error('the meta policy claims a frame rule it cannot set');
   process.exit(1);
 }
-const zip = path.join(root, 'getlcai/jszip-3.10.1.min.js');
-const zipLic = path.join(root, 'getlcai/LICENSE-jszip-3.10.1.txt');
-if (!fs.existsSync(zip) || !fs.existsSync(zipLic)) {
-  console.error('the local zip file or its license is missing');
+const checker = path.join(root, 'getlcai/acorn-8.19.2.js');
+const checkerLic = path.join(root, 'getlcai/LICENSE-acorn-8.19.2.txt');
+if (!page.includes('getlcai/acorn-8.19.2.js') || !fs.existsSync(checker) || !fs.existsSync(checkerLic)) {
+  console.error('the local script checker or its license is missing');
   process.exit(1);
 }
-const note = fs.readFileSync(zipLic, 'utf8');
-if (!note.includes('JSZip') || !note.includes('MIT')) {
-  console.error('jszip license note is missing');
+if (!fs.readFileSync(checkerLic, 'utf8').includes('MIT')) {
+  console.error('the script checker license note is missing');
   process.exit(1);
 }
 console.log('SCRIPTS OK');

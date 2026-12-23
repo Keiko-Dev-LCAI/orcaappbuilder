@@ -1,5 +1,0 @@
-cryptography
-requests
-web3
-eth-account
-websocket-client

@@ -1,8 +1,0 @@
-__pycache__/
-*.pyc
-.env
-.venv/
-*.egg-info/
-GROK-*.md
-.railway/
-.wrangler/

@@ -39,7 +39,7 @@ if (ctx.safeHttpUrl('https://example.com/a?b=1') !== 'https://example.com/a?b=1'
   console.error('an https link was changed');
   process.exit(1);
 }
-if (!page.includes('data-act="open-project"') || !page.includes("setAttribute('data-act', 'select-template')")) {
+if (!page.includes('data-act="open-project"')) {
   console.error('outside actions are not data attributes');
   process.exit(1);
 }
