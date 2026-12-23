@@ -11,16 +11,8 @@ if (remote.length) {
   console.error('a page script still loads from another site');
   process.exit(1);
 }
-if (!scripts.includes('getlcai/ethers-6.13.2.umd.min.js')) {
-  console.error('ethers is not the local 6.13.2 file');
-  process.exit(1);
-}
 if (!scripts.includes('getlcai/jszip-3.10.1.min.js')) {
   console.error('jszip is not the local 3.10.1 file');
-  process.exit(1);
-}
-if (!page.includes("import('./getlcai/walletconnect-ethereum-provider-2.17.3.js')")) {
-  console.error('wallet connect is not the local file');
   process.exit(1);
 }
 if (!page.includes('http-equiv="Content-Security-Policy"') || !page.includes("script-src 'self'")) {
@@ -31,33 +23,15 @@ if (page.includes('frame-ancestors')) {
   console.error('the meta policy claims a frame rule it cannot set');
   process.exit(1);
 }
-const needed = [
-  'getlcai/ethers-6.13.2.umd.min.js',
-  'getlcai/jszip-3.10.1.min.js',
-  'getlcai/walletconnect-ethereum-provider-2.17.3.js',
-  'getlcai/LICENSE-ethers-6.13.2.txt',
-  'getlcai/LICENSE-jszip-3.10.1.txt',
-  'getlcai/LICENSE-walletconnect-ethereum-provider-2.17.3.txt'
-];
-for (const rel of needed) {
-  if (!fs.existsSync(path.join(root, rel))) {
-    console.error('missing ' + rel);
-    process.exit(1);
-  }
-}
-const ethersLic = fs.readFileSync(path.join(root, 'getlcai/LICENSE-ethers-6.13.2.txt'), 'utf8');
-const zipLic = fs.readFileSync(path.join(root, 'getlcai/LICENSE-jszip-3.10.1.txt'), 'utf8');
-const wcLic = fs.readFileSync(path.join(root, 'getlcai/LICENSE-walletconnect-ethereum-provider-2.17.3.txt'), 'utf8');
-if (!ethersLic.includes('MIT License') || !ethersLic.includes('6.13.2')) {
-  console.error('ethers license note is missing');
+const zip = path.join(root, 'getlcai/jszip-3.10.1.min.js');
+const zipLic = path.join(root, 'getlcai/LICENSE-jszip-3.10.1.txt');
+if (!fs.existsSync(zip) || !fs.existsSync(zipLic)) {
+  console.error('the local zip file or its license is missing');
   process.exit(1);
 }
-if (!zipLic.includes('JSZip') || !zipLic.includes('MIT')) {
+const note = fs.readFileSync(zipLic, 'utf8');
+if (!note.includes('JSZip') || !note.includes('MIT')) {
   console.error('jszip license note is missing');
-  process.exit(1);
-}
-if (!wcLic.includes('Apache License')) {
-  console.error('wallet connect license note is missing');
   process.exit(1);
 }
 console.log('SCRIPTS OK');

@@ -3,55 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.walletconnect.com https://*.walletconnect.org https://*.reown.com; connect-src 'self' https://web-production-aaaba.up.railway.app https://rpc.mainnet.lightchain.ai https://*.walletconnect.com https://*.walletconnect.org wss://*.walletconnect.com wss://*.walletconnect.org https://api.web3modal.org https://*.reown.com wss://*.reown.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
-<title>OrcaAppBuilder — Build Apps & AI Agents Without Coding</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.walletconnect.com https://*.walletconnect.org https://*.reown.com; font-src 'self'; connect-src 'self' https://web-production-aaaba.up.railway.app https://rpc.mainnet.lightchain.ai https://*.walletconnect.com https://*.walletconnect.org wss://*.walletconnect.com wss://*.walletconnect.org https://api.web3modal.org https://*.reown.com wss://*.reown.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>OrcaAppBuilder: turn your idea into an app</title>
+<meta name="description" content="Type your idea in everyday words. Get a free step-by-step plan, or start from a ready-made app and make it yours. Built on Lightchain.">
+<meta name="theme-color" content="#14152C">
+<link rel="canonical" href="https://orcaappbuilder.win/">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OrcaAppBuilder">
+<meta property="og:title" content="Turn your idea into an app">
+<meta property="og:description" content="Type your idea in everyday words. Get a free step-by-step plan, or start from a ready-made app and make it yours. Built on Lightchain.">
+<meta property="og:url" content="https://orcaappbuilder.win/">
+<meta property="og:image" content="https://orcaappbuilder.win/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OrcaAppBuilder. Turn your idea into an app. Built on Lightchain.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@KeikoDevLCAI">
 <style>
 :root {
-  --bg:     #080c18;
-  --bg2:    #0f1526;
-  --bg3:    #1a2238;
-  --card:   #131929;
-  --border: #1e2d4a;
-  --cyan:   #00d4ff;
-  --cyan2:  #0099cc;
-  --green:  #00e676;
-  --purple: #c4b5fd;
-  --orange: #ff9800;
-  --red:    #ff5252;
-  --yellow: #fbbf24;
-  --text:   #e8eaf0;
-  --muted:  #9aa3b5;
-  --code-bg:#0a0f1e;
-  --on-accent: #0a0f1e;
+  --bg:#14152C; --bg2:#0E0F22; --bg3:#24264A; --card:#1C1E3B; --border:#3D4070;
+  --cyan:#CCCEEF; --cyan2:#5B4BFF; --green:#CCCEEF; --purple:#CCCEEF;
+  --orange:#FFC04D; --yellow:#FFC04D; --red:#FF8A8A;
+  --text:#FFFFFF; --muted:#B9BBE0; --code-bg:#0E0F22; --code-text:#CCCEEF;
+  --fill:#5B4BFF; --fill-hover:#4A3AF0; --on-fill:#FFFFFF; --on-accent:#FFFFFF;
+  --accent-1:#5B4BFF; --accent-2:#DD00AC; --brand-rgb:91,75,255;
 }
+@font-face{font-family:Inter;src:url(brand/Inter.ttf) format('truetype');font-weight:100 900;font-display:swap;}
+
 *{box-sizing:border-box;margin:0;padding:0;}
 html,body{height:100dvh;overflow:hidden;}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:unset;}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:unset;}
 
 /* ── HEADER ── */
 .header{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;gap:12px;height:68px;position:fixed;top:0;left:0;right:0;z-index:100;}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;}
 .logo-icon{font-size:30px;line-height:1;}
-.logo-text{font-size:24px;font-weight:800;color:var(--cyan);}
-.logo-text span{color:var(--text);}
-.header-tag{background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);color:var(--cyan);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700;letter-spacing:.5px;}
+.logo-text{font-size:24px;font-weight:800;color:var(--text);}
+.logo-text span{color:var(--cyan);}
+.header-tag{display:none;background:rgba(var(--brand-rgb),0.1);border:1px solid rgba(var(--brand-rgb),0.25);color:var(--cyan);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700;letter-spacing:.5px;}
 .header-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
 .health-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block;transition:background .3s;}
-.health-dot.online{background:var(--green);}
+.health-dot.online{background:var(--fill);}
 .health-label{font-size:15px;color:var(--muted);}
 /* ── WALLET CONNECT ── */
 
 /* ── TIP JAR ── */
-.tip-jar{background:var(--card);border:1px solid rgba(0,212,255,.2);border-radius:16px;padding:24px;margin:24px auto 0;max-width:560px;text-align:center;}
+.tip-jar{background:var(--card);border:1px solid rgba(var(--brand-rgb),.2);border-radius:16px;padding:24px;margin:24px auto 0;max-width:560px;text-align:center;}
 .tip-jar-title{font-size:17px;font-weight:800;margin-bottom:6px;}
 .tip-jar-sub{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:18px;}
 .tip-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;}
 .tip-btn{padding:9px 20px;border-radius:20px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;}
-.tip-btn:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.06);}
+.tip-btn:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(var(--brand-rgb),.06);}
 .tip-custom{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;}
 .tip-custom input{width:130px;padding:8px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;font-family:inherit;text-align:center;}
 .tip-custom input:focus{outline:none;border-color:var(--cyan);}
-.tip-custom button{padding:8px 18px;border-radius:8px;background:var(--cyan);color:#000;border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+.tip-custom button{padding:8px 18px;border-radius:8px;background:var(--fill);color:var(--on-fill);border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
 .tip-custom button:hover{background:var(--cyan2);}
 #tip-status{font-size:12px;color:var(--muted);margin-top:12px;min-height:18px;}
 
@@ -65,13 +74,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .nav-section{padding:10px 14px 4px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);}
 .nav-item{display:flex;align-items:center;gap:10px;padding:8px 14px;cursor:pointer;transition:all .2s;border-radius:8px;margin:0 8px;font-size:14px;color:var(--muted);}
 .nav-item:hover{background:var(--bg3);color:var(--text);}
-.nav-item.active{background:rgba(0,212,255,.1);color:var(--cyan);}
+.nav-item.active{background:var(--fill);color:#fff;}
 .nav-item .nav-icon{font-size:18px;width:22px;text-align:center;flex-shrink:0;}
 .nav-item .nav-label{font-weight:700;}
 .nav-item .nav-sub{font-size:12px;color:var(--muted);display:block;margin-top:2px;line-height:1.3;}
-.nav-item.active .nav-sub{color:rgba(0,212,255,.6);}
+.nav-item.active .nav-label,.nav-item.active .nav-sub{color:#fff;}
 .sidebar-footer{margin-top:auto;padding:10px 14px 12px;border-top:1px solid var(--border);flex-shrink:0;}
-.android-install-btn{display:block;text-align:center;background:var(--cyan);color:#000;font-weight:800;font-size:13px;padding:9px 10px;border-radius:8px;text-decoration:none;margin-bottom:6px;}
+.android-install-btn{display:block;text-align:center;background:var(--fill);color:var(--on-fill);font-weight:800;font-size:13px;padding:9px 10px;border-radius:8px;text-decoration:none;margin-bottom:6px;}
 .android-install-btn:hover{opacity:.9;}
 .android-install-hint{font-size:12px;color:var(--muted);line-height:1.35;}
 .sidebar-terms{font-size:12px;color:var(--muted);text-decoration:none;display:block;margin-top:8px;text-align:center;}
@@ -86,6 +95,41 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
 /* ── HOME ── */
+.built{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);white-space:nowrap}
+.built img{height:24px;width:auto;display:block}
+.header-right .built{margin-right:22px}
+.nav-icon,.mn-icon{display:flex;align-items:center;justify-content:center}
+.nav-icon svg,.mn-icon svg,.mode-card-icon svg,.choice-icon svg,.issue-icon svg,.callout-icon svg,.tpl-i svg{width:22px;height:22px;display:block}
+.mode-card-icon,.choice-icon{width:42px;height:42px;border-radius:11px;background:rgba(var(--brand-rgb),.34);display:flex;align-items:center;justify-content:center;color:var(--cyan)}
+.issue-icon,.callout-icon{color:var(--cyan)}
+.hd2{display:flex;flex-direction:column;gap:16px;flex:1 0 auto;min-height:0}
+.hero2{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;background:radial-gradient(900px 420px at 0% 0%,color-mix(in srgb,var(--accent-2) 30%,transparent),transparent 70%),radial-gradient(1000px 520px at 100% 100%,rgba(var(--brand-rgb),.42),transparent 70%),var(--bg2);border:1px solid var(--border);border-radius:18px;padding:24px 44px}
+.h2-tag{font-size:16px;font-weight:600;color:var(--cyan);margin-bottom:12px}
+.h2-title{font-size:54px;line-height:1.1;font-weight:700;letter-spacing:-.025em;color:var(--text);margin-bottom:16px}
+.h2-sub{font-size:19px;line-height:1.5;color:var(--muted);max-width:none}
+.h2-lab{display:block;font-size:20px;font-weight:700;margin-bottom:10px}
+.h2-box{width:100%;height:132px;resize:none;border-radius:12px;border:2px solid var(--fill);background:var(--bg2);color:var(--text);font-size:18px;line-height:1.45;padding:14px 16px;outline:none;font-family:inherit}
+.h2-box::placeholder{color:var(--muted);opacity:1}
+.h2-act{display:flex;gap:12px;margin-top:14px}
+.h2-act .btn{font-size:18px;padding:16px 26px}
+.h2-act .cta{flex:1}
+.h2-cost{font-size:15px;line-height:1.45;color:var(--muted);margin-top:14px}
+.h2-note{font-size:15px;color:var(--yellow);margin-top:10px}
+.h2-note:empty{display:none}
+.tpl-h{font-size:18px;font-weight:700;margin-bottom:10px}
+.tpl-h span{font-weight:400;font-size:15px;color:var(--muted);margin-left:10px}
+.tpls{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.tpl{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;color:var(--text);cursor:pointer;font-family:inherit}
+.tpl:hover{border-color:var(--fill)}
+.tpl b{display:block;font-size:15px;line-height:1.25}
+.tpl small{display:block;font-size:13px;color:var(--muted)}
+.foot2{display:flex;align-items:center;gap:22px;padding:12px 2px 0;margin-top:14px;border-top:1px solid var(--border);font-size:14px;color:var(--muted);flex-shrink:0}
+.foot2 .built img{height:20px}
+.f-links{display:flex;gap:22px;margin-left:auto}
+.foot2 a{color:var(--cyan);text-decoration:none;font-weight:600}
+#more-sheet{display:none}
+#bld-fork-btn,#bld-agent-fork-btn,[data-act="fork-zip"]{background:var(--fill);color:#fff}
+
 #section-home.section.active{height:100%;}
 .home-dashboard{display:flex;flex-direction:column;gap:10px;}
 .hero{text-align:center;padding:8px 0 4px;flex-shrink:0;}
@@ -94,13 +138,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .hero-sub{font-size:15px;color:var(--muted);max-width:720px;margin:0 auto 8px;line-height:1.45;}
 .mode-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0;flex-shrink:0;}
 .mode-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 10px;cursor:pointer;transition:all .2s;text-align:center;}
-.mode-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.35);border-color:rgba(0,212,255,.35);}
+.mode-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.35);border-color:rgba(var(--brand-rgb),.35);}
 .mode-card-icon{font-size:26px;margin-bottom:6px;}
 .mode-card-title{font-size:14px;font-weight:800;margin-bottom:4px;}
-.mode-card-desc{font-size:12px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.mode-card.learn{border-color:rgba(0,212,255,.2);}
-.mode-card.brainstorm{border-color:rgba(168,85,247,.2);}
-.mode-card.build{border-color:rgba(0,230,118,.2);}
+.mode-card-desc{font-size:14px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.mode-card.learn{border-color:rgba(var(--brand-rgb),.2);}
+.mode-card.brainstorm{border-color:rgba(var(--brand-rgb),.2);}
+.mode-card.build{border-color:rgba(var(--brand-rgb),.2);}
 .mode-card.troubleshoot{border-color:rgba(255,152,0,.2);}
 .mode-card.launch{border-color:rgba(251,191,36,.35);}
 .mode-card.learn:hover{border-color:var(--cyan);}
@@ -110,19 +154,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .mode-card.launch:hover{border-color:var(--yellow);}
 .launch-scan-summary{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;}
 .launch-pill{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800;border:1px solid var(--border);}
-.launch-pill.critical{background:rgba(255,82,82,.12);border-color:rgba(255,82,82,.45);color:#ff8a80;}
+.launch-pill.critical{background:rgba(255,82,82,.12);border-color:rgba(255,82,82,.45);color:var(--red);}
 .launch-pill.warning{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.4);color:var(--yellow);}
-.launch-pill.ok{background:rgba(0,230,118,.1);border-color:rgba(0,230,118,.35);color:var(--green);}
+.launch-pill.ok{background:rgba(var(--brand-rgb),.1);border-color:rgba(var(--brand-rgb),.35);color:var(--green);}
 .launch-finding{display:flex;gap:12px;padding:14px 16px;border-radius:10px;border:1px solid var(--border);background:var(--card);margin-bottom:10px;align-items:flex-start;}
 .launch-finding.critical{border-color:rgba(255,82,82,.45);background:rgba(255,82,82,.07);}
 .launch-finding.warning{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.06);}
-.launch-finding.ok{border-color:rgba(0,230,118,.3);background:rgba(0,230,118,.06);}
-.launch-finding.info{border-color:rgba(0,212,255,.25);background:rgba(0,212,255,.05);}
+.launch-finding.ok{border-color:rgba(var(--brand-rgb),.3);background:rgba(var(--brand-rgb),.06);}
+.launch-finding.info{border-color:rgba(var(--brand-rgb),.25);background:rgba(var(--brand-rgb),.05);}
 .launch-sev{font-size:12px;font-weight:800;letter-spacing:.03em;padding:4px 8px;border-radius:4px;flex-shrink:0;margin-top:2px;}
-.launch-sev.critical{background:rgba(255,82,82,.2);color:#ff8a80;}
+.launch-sev.critical{background:rgba(255,82,82,.2);color:var(--red);}
 .launch-sev.warning{background:rgba(251,191,36,.2);color:var(--yellow);}
-.launch-sev.ok{background:rgba(0,230,118,.2);color:var(--green);}
-.launch-sev.info{background:rgba(0,212,255,.15);color:var(--cyan);}
+.launch-sev.ok{background:rgba(var(--brand-rgb),.2);color:var(--green);}
+.launch-sev.info{background:rgba(var(--brand-rgb),.15);color:var(--cyan);}
 .launch-finding-body{flex:1;min-width:0;}
 .launch-finding-title{font-weight:800;font-size:14px;margin-bottom:4px;}
 .launch-finding-detail{font-size:13px;color:var(--muted);line-height:1.55;}
@@ -131,7 +175,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .launch-verdict-banner{border-radius:14px;padding:20px 22px;margin-bottom:16px;border:2px solid var(--border);}
 .launch-verdict-banner.not-ready{background:rgba(255,82,82,.1);border-color:rgba(255,82,82,.45);}
 .launch-verdict-banner.warnings{background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.4);}
-.launch-verdict-banner.ready{background:rgba(0,230,118,.1);border-color:rgba(0,230,118,.4);}
+.launch-verdict-banner.ready{background:rgba(var(--brand-rgb),.1);border-color:rgba(var(--brand-rgb),.4);}
 .launch-verdict-title{font-size:20px;font-weight:900;margin-bottom:8px;}
 .launch-verdict-body{font-size:14px;color:var(--text);line-height:1.5;}
 #section-launchcheck.section.active{height:100%;}
@@ -181,10 +225,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   pointer-events:auto;
   touch-action:manipulation;
 }
-#bld-exist-help-grid .choice-card.selected-green{
-  border-color:var(--green);
-  background:rgba(0,230,118,.08);
-}
+#bld-exist-help-grid .choice-card.selected-green{border-color:var(--fill);background:rgba(var(--brand-rgb),.30);box-shadow:inset 0 0 0 1px var(--fill);}
 #bld-2 .bld-step-nav{
   position:relative;
   z-index:6;
@@ -202,8 +243,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   margin-top:10px;
   padding:10px 12px;
   border-radius:12px;
-  border:1px solid rgba(0,230,118,.35);
-  background:rgba(0,230,118,.06);
+  border:1px solid rgba(var(--brand-rgb),.35);
+  background:rgba(var(--brand-rgb),.06);
   position:relative;
   z-index:8;
 }
@@ -232,19 +273,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .callout-compact .callout-icon{font-size:18px;}
 .callout-compact .callout-body{font-size:13px;line-height:1.45;}
 .callout-compact .callout-body strong{font-size:13px;margin-bottom:2px;}
-.beginner-banner{border-radius:12px;padding:14px 16px;margin-bottom:12px;flex-shrink:0;background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.25);}
+.beginner-banner{border-radius:12px;padding:14px 16px;margin-bottom:12px;flex-shrink:0;background:rgba(var(--brand-rgb),.08);border:1px solid rgba(var(--brand-rgb),.25);}
 .beginner-banner-title{font-size:14px;font-weight:800;color:var(--green);margin-bottom:6px;}
 .beginner-banner-body{font-size:13px;color:var(--muted);line-height:1.5;}
 .learn-code-toggle{margin-bottom:12px;flex-shrink:0;}
 .learn-code-toggle .btn{font-size:12px;padding:8px 14px;}
 #section-learn.learn-simple .code-block{display:none;}
 #section-learn.learn-simple .advanced-only{display:none;}
-.start-here-card{border:2px solid rgba(0,230,118,.35);border-radius:14px;padding:16px 18px;margin-top:12px;background:linear-gradient(135deg,rgba(0,230,118,.08),rgba(0,212,255,.06));flex-shrink:0;}
+.start-here-card{border:2px solid rgba(var(--brand-rgb),.35);border-radius:14px;padding:16px 18px;margin-top:12px;background:linear-gradient(135deg,rgba(var(--brand-rgb),.08),rgba(var(--brand-rgb),.06));flex-shrink:0;}
 .start-here-title{font-size:16px;font-weight:900;color:var(--green);margin-bottom:10px;line-height:1.35;}
 .start-here-steps{list-style:none;padding:0;margin:0 0 4px;}
 .start-here-steps li{font-size:14px;line-height:1.55;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;gap:10px;align-items:flex-start;}
 .start-here-steps li:last-child{border-bottom:none;}
-.start-here-num{width:24px;height:24px;border-radius:50%;background:rgba(0,230,118,.2);color:var(--green);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.start-here-num{width:24px;height:24px;border-radius:50%;background:rgba(var(--brand-rgb),.2);color:var(--green);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
 .bld-actions-primary{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
 .bld-actions-secondary{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
 .bld-form-block{flex-shrink:0;}
@@ -259,7 +300,7 @@ body.build-results-open #section-build.section.active,body.build-results-open #s
 body.build-results-open #section-build .wizard-body,body.build-results-open #section-build #bld-2.has-results,body.build-results-open #section-build .bld-results-scroll{overflow:visible!important;flex:none!important;min-height:auto!important;display:block!important;}
 body.build-results-open .wizard-body .wizard-step.active#bld-2{overflow:visible!important;height:auto!important;}
 /* Must sit ABOVE .mobile-nav (z-index:150) and stay tappable; below terms overlay */
-.bld-sticky-bar{display:none;position:fixed;left:260px;right:0;bottom:0;z-index:160;padding:10px 20px 14px;background:linear-gradient(180deg,rgba(10,14,26,0) 0%,rgba(10,14,26,.95) 22%,var(--bg) 100%);border-top:1px solid rgba(0,230,118,.45);box-shadow:0 -6px 28px rgba(0,0,0,.55);backdrop-filter:blur(10px);pointer-events:auto;}
+.bld-sticky-bar{display:none;position:fixed;left:260px;right:0;bottom:0;z-index:160;padding:10px 20px 14px;background:linear-gradient(180deg,rgba(10,14,26,0) 0%,rgba(10,14,26,.95) 22%,var(--bg) 100%);border-top:1px solid rgba(var(--brand-rgb),.45);box-shadow:0 -6px 28px rgba(0,0,0,.55);backdrop-filter:blur(10px);pointer-events:auto;}
 .bld-sticky-bar.visible{display:block;}
 .bld-sticky-inner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:920px;margin:0 auto;}
 .bld-sticky-hint{flex:1 1 100%;text-align:center;font-size:12px;color:var(--muted);line-height:1.35;}
@@ -277,7 +318,7 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .lc-results-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:4px;}
 .lc-results-scroll::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);}
 .fix-step-compact.done{opacity:.55;}
-.lc-next-step{border:2px solid rgba(0,212,255,.45);border-radius:12px;background:linear-gradient(135deg,rgba(0,212,255,.1),rgba(0,230,118,.06));padding:14px 16px;margin-bottom:10px;flex-shrink:0;}
+.lc-next-step{border:2px solid rgba(var(--brand-rgb),.45);border-radius:12px;background:linear-gradient(135deg,rgba(var(--brand-rgb),.1),rgba(var(--brand-rgb),.06));padding:14px 16px;margin-bottom:10px;flex-shrink:0;}
 .lc-next-step-head{font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:.03em;margin-bottom:6px;}
 .lc-next-step-title{font-size:15px;font-weight:900;margin-bottom:8px;line-height:1.35;}
 .lc-next-step-do{font-size:13px;line-height:1.55;color:var(--text);margin-bottom:8px;}
@@ -285,7 +326,7 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .lc-next-step-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
 .lc-next-step .btn{padding:8px 14px;font-size:12px;}
 .lc-next-step-done{font-size:14px;font-weight:800;color:var(--green);}
-.fix-step-compact.current{background:rgba(0,212,255,.1);box-shadow:inset 3px 0 0 var(--cyan);}
+.fix-step-compact.current{background:rgba(var(--brand-rgb),.1);box-shadow:inset 3px 0 0 var(--cyan);}
 .launch-verdict-banner{padding:12px 16px;margin-bottom:0;}
 .launch-verdict-title{font-size:16px;margin-bottom:4px;}
 .fix-playbook-details{border:1px solid var(--border);border-radius:10px;background:var(--card);margin-bottom:6px;}
@@ -307,9 +348,9 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .fix-playbook-why{font-size:14px;color:var(--muted);line-height:1.6;}
 .fix-step{display:flex;gap:14px;padding:16px 18px;border-bottom:1px solid var(--border);align-items:flex-start;}
 .fix-step:last-child{border-bottom:none;}
-.fix-step.done{opacity:.65;background:rgba(0,230,118,.04);}
+.fix-step.done{opacity:.65;background:rgba(var(--brand-rgb),.04);}
 .fix-step-check{width:22px;height:22px;margin-top:2px;flex-shrink:0;cursor:pointer;accent-color:var(--green);}
-.fix-step-num{width:28px;height:28px;border-radius:50%;background:rgba(0,212,255,.15);color:var(--cyan);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fix-step-num{width:28px;height:28px;border-radius:50%;background:rgba(var(--brand-rgb),.15);color:var(--cyan);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .fix-step-body{flex:1;min-width:0;}
 .fix-step-title{font-weight:800;font-size:15px;margin-bottom:6px;}
 .fix-step-do{font-size:14px;color:var(--text);line-height:1.65;margin-bottom:8px;}
@@ -318,11 +359,11 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .fix-step-help button{background:none;border:none;color:var(--cyan);cursor:pointer;font-size:12px;font-weight:700;padding:0;font-family:inherit;text-decoration:underline;}
 
 .pod-strip{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;flex:1;min-width:0;display:flex;flex-direction:column;}
-.free-banner{background:linear-gradient(135deg,rgba(0,200,100,.12),rgba(0,212,255,.10));border:1px solid rgba(0,200,100,.45);border-radius:10px;padding:8px 14px;margin:0;text-align:center;width:100%;flex-shrink:0;}
-.free-banner-headline{font-size:14px;font-weight:900;color:#00c864;margin-bottom:4px;letter-spacing:-.2px;}
+.free-banner{background:linear-gradient(135deg,rgba(var(--brand-rgb),.12),rgba(var(--brand-rgb),.10));border:1px solid rgba(var(--brand-rgb),.45);border-radius:10px;padding:8px 14px;margin:0;text-align:center;width:100%;flex-shrink:0;}
+.free-banner-headline{font-size:14px;font-weight:900;color:var(--green);margin-bottom:4px;letter-spacing:-.2px;}
 .free-banner-body{font-size:13px;color:var(--muted);line-height:1.4;margin-bottom:6px;}
 .free-stack{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
-.free-stack-item{background:rgba(0,200,100,.12);border:1px solid rgba(0,200,100,.35);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;color:#00c864;}
+.free-stack-item{background:rgba(var(--brand-rgb),.12);border:1px solid rgba(var(--brand-rgb),.35);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--green);}
 .free-stack-item span{color:var(--muted);font-weight:400;}
 .home-bottom{display:flex;gap:12px;margin-top:4px;align-items:flex-start;justify-content:center;}
 .tip-jar-compact{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;width:max-content;max-width:100%;flex-shrink:0;text-align:center;display:flex;flex-direction:column;}
@@ -336,13 +377,13 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .pod-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
 .pod-hub-link{display:block;margin-top:10px;font-size:12px;font-weight:700;color:var(--cyan);text-decoration:none;text-align:center;}
 .pod-hub-link:hover{text-decoration:underline;}
-.upload-callout{margin-top:8px;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.2);border-radius:10px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.upload-callout{margin-top:8px;background:rgba(var(--brand-rgb),.06);border:1px solid rgba(var(--brand-rgb),.2);border-radius:10px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
 .upload-callout-text{font-size:16px;color:var(--text);line-height:1.5;}
 .upload-callout-text strong{color:var(--cyan);display:block;margin-bottom:2px;font-size:16px;}
-.upload-callout-btn{padding:10px 20px;border-radius:8px;border:1px solid rgba(0,212,255,.4);background:rgba(0,212,255,.1);color:var(--cyan);font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;transition:all .2s;text-decoration:none;}
-.upload-callout-btn:hover{background:rgba(0,212,255,.2);}
+.upload-callout-btn{padding:10px 20px;border-radius:8px;border:1px solid rgba(var(--brand-rgb),.4);background:rgba(var(--brand-rgb),.1);color:var(--cyan);font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;transition:all .2s;text-decoration:none;}
+.upload-callout-btn:hover{background:rgba(var(--brand-rgb),.2);}
 .pod-app{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px 10px;font-size:14px;font-weight:700;color:var(--text);text-decoration:none;transition:all .2s;text-align:center;line-height:1.35;min-height:56px;display:flex;align-items:center;justify-content:center;}
-.pod-app:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.06);}
+.pod-app:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(var(--brand-rgb),.06);}
 
 /* ── PAGE HEADERS ── */
 .page-header{margin-bottom:36px;flex-shrink:0;}
@@ -358,14 +399,14 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .steps-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
 .step-pill{padding:10px 18px;border-radius:20px;font-size:18px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--bg3);color:var(--muted);transition:all .2s;}
 .step-pill:hover{border-color:var(--cyan);color:var(--text);}
-.step-pill.active{background:rgba(0,212,255,.12);border-color:var(--cyan);color:var(--cyan);}
-.step-pill.done{background:rgba(0,230,118,.08);border-color:rgba(0,230,118,.3);color:var(--green);}
+.step-pill.active{background:rgba(var(--brand-rgb),.12);border-color:var(--cyan);color:var(--cyan);}
+.step-pill.done{background:rgba(var(--brand-rgb),.08);border-color:rgba(var(--brand-rgb),.3);color:var(--green);}
 .step-pill.done::before{content:'✓ ';}
 
 .learn-step{display:none;}
 .learn-step.active{display:block;}
 .step-header-row{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px;}
-.step-num-big{width:56px;height:56px;border-radius:12px;background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.25);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--cyan);flex-shrink:0;}
+.step-num-big{width:56px;height:56px;border-radius:12px;background:rgba(var(--brand-rgb),.12);border:1px solid rgba(var(--brand-rgb),.25);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--cyan);flex-shrink:0;}
 .step-title{font-size:28px;font-weight:800;margin-bottom:10px;}
 .step-desc{font-size:18px;color:var(--muted);line-height:1.7;}
 
@@ -381,49 +422,46 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .callout-icon{font-size:22px;flex-shrink:0;margin-top:1px;}
 .callout-body{font-size:18px;line-height:1.65;}
 .callout-body strong{display:block;margin-bottom:5px;font-size:18px;font-weight:700;}
-.callout.tip{background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.2);}
+.callout.tip{background:rgba(var(--brand-rgb),.07);border:1px solid rgba(var(--brand-rgb),.2);}
 .callout.tip .callout-body strong{color:var(--cyan);}
 .callout.warn{background:rgba(255,152,0,.08);border:1px solid rgba(255,152,0,.25);}
 .callout.warn .callout-body strong{color:var(--orange);}
 .callout.danger{background:rgba(255,82,82,.08);border:1px solid rgba(255,82,82,.25);}
 .callout.danger .callout-body strong{color:var(--red);}
-.callout.success{background:rgba(0,230,118,.07);border:1px solid rgba(0,230,118,.2);}
+.callout.success{background:rgba(var(--brand-rgb),.07);border:1px solid rgba(var(--brand-rgb),.2);}
 .callout.success .callout-body strong{color:var(--green);}
-.callout.purple{background:rgba(168,85,247,.07);border:1px solid rgba(168,85,247,.2);}
+.callout.purple{background:rgba(var(--brand-rgb),.07);border:1px solid rgba(var(--brand-rgb),.2);}
 .callout.purple .callout-body strong{color:var(--purple);}
 
 /* ── CODE BLOCKS ── */
 .code-block{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px;}
 .code-header{background:var(--bg3);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);}
 .code-label{font-size:14px;color:var(--muted);font-weight:600;}
-.copy-btn{background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.3);color:var(--cyan);padding:6px 14px;border-radius:6px;font-size:14px;cursor:pointer;transition:all .2s;font-family:inherit;}
-.copy-btn:hover{background:rgba(0,212,255,.2);}
-.copy-btn.copied{background:rgba(0,230,118,.12);border-color:rgba(0,230,118,.35);color:var(--green);}
+.copy-btn{background:rgba(var(--brand-rgb),.1);border:1px solid rgba(var(--brand-rgb),.3);color:var(--cyan);padding:6px 14px;border-radius:6px;font-size:14px;cursor:pointer;transition:all .2s;font-family:inherit;}
+.copy-btn:hover{background:rgba(var(--brand-rgb),.2);}
+.copy-btn.copied{background:rgba(var(--brand-rgb),.12);border-color:rgba(var(--brand-rgb),.35);color:var(--green);}
 .code-content{padding:18px;overflow-x:auto;}
-.code-content pre{font-family:'Fira Code','Courier New',monospace;font-size:15px;line-height:1.8;color:#c8d4f0;white-space:pre;}
+.code-content pre{font-family:'Fira Code','Courier New',monospace;font-size:15px;line-height:1.8;color:var(--code-text);white-space:pre;}
 .inline-code{font-family:'Fira Code','Courier New',monospace;font-size:14px;background:var(--bg3);border:1px solid var(--border);padding:3px 8px;border-radius:5px;color:var(--cyan);}
 
 /* ── STEP NAV ── */
 .step-nav{display:flex;gap:12px;margin-top:32px;align-items:center;flex-wrap:wrap;}
 .btn{padding:13px 26px;border-radius:8px;font-size:18px;font-weight:700;cursor:pointer;border:none;transition:all .2s;font-family:inherit;line-height:1;}
-.btn-primary{background:var(--cyan);color:#000;}
-.btn-primary:hover{background:#00b8e0;}
-.btn-primary.purple{background:var(--purple);color:var(--on-accent);}
-.btn-primary.purple:hover{background:#a78bfa;}
-.btn-primary.green{background:var(--green);color:#000;}
-.btn-primary.green:hover{background:#00c853;}
-.btn-primary.orange{background:var(--orange);color:#000;}
+.btn-primary,.btn-primary.green,.btn-primary.purple,.btn-primary.orange{background:var(--fill);color:var(--on-fill);}
+.btn-primary:hover,.btn-primary.green:hover,.btn-primary.purple:hover,.btn-primary.orange:hover{background:var(--fill-hover);}
+#idea-go,#bld-generate-btn{background:linear-gradient(90deg,var(--accent-2),var(--accent-1));color:var(--on-fill);}
+.btn-primary:disabled{opacity:.5;}
 .btn-ghost{background:var(--bg3);border:1px solid var(--border);color:var(--text);}
 .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
 .step-counter{margin-left:auto;color:var(--muted);font-size:13px;}
 
 /* ── OS PICKER ── */
-.os-picker-bar{background:var(--card);border:2px solid rgba(0,212,255,.2);border-radius:14px;padding:18px 22px;margin-bottom:22px;}
+.os-picker-bar{background:var(--card);border:2px solid rgba(var(--brand-rgb),.2);border-radius:14px;padding:18px 22px;margin-bottom:22px;}
 .os-picker-label{font-size:18px;color:var(--text);font-weight:700;margin-bottom:12px;}
 .os-picker{display:flex;gap:10px;flex-wrap:wrap;}
 .os-btn{background:var(--bg3);border:1px solid var(--border);color:var(--muted);padding:10px 20px;border-radius:10px;cursor:pointer;font-size:18px;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;gap:8px;font-family:inherit;}
 .os-btn:hover{border-color:var(--cyan);color:var(--text);background:var(--bg2);}
-.os-btn.active{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.12);}
+.os-btn.active{border-color:var(--cyan);color:var(--cyan);background:rgba(var(--brand-rgb),.12);}
 .os-please{margin-top:12px;font-size:13px;color:var(--orange);font-style:italic;}
 .os-block{display:none!important;}
 #section-learn.os-win .os-block.win{display:block!important;}
@@ -432,24 +470,22 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 #section-learn.os-win .os-block.win-mac,#section-learn.os-mac .os-block.win-mac{display:block!important;}
 #section-learn.os-win .os-please,#section-learn.os-mac .os-please,#section-learn.os-linux .os-please{display:none!important;}
 .os-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;margin-right:6px;vertical-align:middle;}
-.os-tag.win{background:rgba(0,120,215,.2);color:#4db3ff;border:1px solid rgba(0,120,215,.3);}
-.os-tag.mac{background:rgba(168,85,247,.15);color:#c084fc;border:1px solid rgba(168,85,247,.3);}
-.os-tag.linux{background:rgba(255,152,0,.15);color:#ffb74d;border:1px solid rgba(255,152,0,.3);}
+.os-tag.win{background:rgba(var(--brand-rgb),.2);color:var(--cyan);border:1px solid rgba(var(--brand-rgb),.3);}
+.os-tag.mac{background:rgba(var(--brand-rgb),.15);color:var(--cyan);border:1px solid rgba(var(--brand-rgb),.3);}
+.os-tag.linux{background:rgba(255,152,0,.15);color:var(--orange);border:1px solid rgba(255,152,0,.3);}
 
 /* ── WIZARD (BRAINSTORM / BUILD) ── */
 .wizard-step{display:none;}
 .wizard-step.active{display:block;}
 .wizard-progress{display:flex;gap:8px;margin-bottom:28px;}
 .wiz-dot{width:10px;height:10px;border-radius:50%;background:var(--border);transition:all .3s;}
-.wiz-dot.active{background:var(--cyan);}
-.wiz-dot.done{background:var(--green);}
+.wiz-dot.active{background:var(--fill);}
+.wiz-dot.done{background:var(--fill);}
 
 .choice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:24px;}
 .choice-card{background:var(--bg3);border:2px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all .2s;text-align:center;}
-.choice-card:hover{border-color:var(--cyan);background:rgba(0,212,255,.05);}
-.choice-card.selected{border-color:var(--cyan);background:rgba(0,212,255,.1);}
-.choice-card.selected-purple{border-color:var(--purple);background:rgba(168,85,247,.1);}
-.choice-card.selected-green{border-color:var(--green);background:rgba(0,230,118,.08);}
+.choice-card:hover{border-color:var(--cyan);background:rgba(var(--brand-rgb),.05);}
+.choice-card.selected,.choice-card.selected-purple,.choice-card.selected-green{border-color:var(--fill);background:rgba(var(--brand-rgb),.30);box-shadow:inset 0 0 0 1px var(--fill);}
 .choice-icon{font-size:34px;margin-bottom:10px;}
 .choice-label{font-size:18px;font-weight:700;}
 .choice-sub{font-size:18px;color:var(--muted);margin-top:6px;line-height:1.4;}
@@ -462,10 +498,10 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .field-textarea{resize:vertical;min-height:100px;}
 
 /* ── AI RESPONSE ── */
-.ai-response-box{background:var(--bg2);border:1px solid rgba(0,212,255,.25);border-radius:12px;padding:20px;margin-top:20px;}
+.ai-response-box{background:var(--bg2);border:1px solid rgba(var(--brand-rgb),.25);border-radius:12px;padding:20px;margin-top:20px;}
 .pick-option-row{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;}
-.pick-option-btn{flex:1;min-width:140px;padding:14px 12px;border-radius:10px;border:2px solid var(--cyan);background:rgba(0,212,255,.08);color:var(--cyan);font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,transform .1s;text-align:center;}
-.pick-option-btn:hover{background:rgba(0,212,255,.18);transform:translateY(-2px);}
+.pick-option-btn{flex:1;min-width:140px;padding:14px 12px;border-radius:10px;border:2px solid var(--cyan);background:rgba(var(--brand-rgb),.08);color:var(--cyan);font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,transform .1s;text-align:center;}
+.pick-option-btn:hover{background:rgba(var(--brand-rgb),.18);transform:translateY(-2px);}
 .pick-option-btn:active{transform:translateY(0);}
 .ai-response-header{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:13px;font-weight:700;color:var(--cyan);}
 .ai-response-body{font-size:17px;line-height:1.8;white-space:pre-wrap;color:var(--text);}
@@ -485,20 +521,20 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .ai-wait-label{font-size:15px;}
 .ai-wait-time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);font-weight:600;}
 .ai-wait-track{height:6px;background:var(--bg3);border-radius:4px;overflow:hidden;}
-.ai-wait-fill{height:100%;width:0;background:var(--cyan);border-radius:4px;transition:width 1s linear;}
+.ai-wait-fill{height:100%;width:0;background:var(--fill);border-radius:4px;transition:width 1s linear;}
 .ai-wait-note{font-size:13px;color:var(--muted);line-height:1.45;}
 
 /* ── PROJECTS ── */
 .proj-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;cursor:pointer;transition:all .25s;position:relative;}
 .proj-card:hover{border-color:var(--cyan);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3);}
-.proj-status-badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;margin-bottom:12px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);color:var(--cyan);}
+.proj-status-badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;margin-bottom:12px;background:rgba(var(--brand-rgb),.1);border:1px solid rgba(var(--brand-rgb),.2);color:var(--cyan);}
 .proj-card-name{font-size:18px;font-weight:800;margin-bottom:8px;line-height:1.3;}
 .proj-card-desc{font-size:18px;color:var(--muted);line-height:1.6;margin-bottom:16px;}
 .proj-card-meta{font-size:18px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;}
 .proj-card-actions{display:flex;gap:10px;margin-top:16px;border-top:1px solid var(--border);padding-top:16px;}
 .proj-btn{padding:10px 18px;border-radius:7px;font-size:18px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all .2s;}
-.proj-btn-open{background:var(--cyan);color:#000;}
-.proj-btn-open:hover{background:#00b8e0;}
+.proj-btn-open{background:var(--fill);color:var(--on-fill);}
+.proj-btn-open:hover{background:var(--fill-hover);}
 .proj-btn-edit{background:var(--bg3);border:1px solid var(--border);color:var(--text);}
 .proj-btn-edit:hover{border-color:var(--cyan);color:var(--cyan);}
 .proj-btn-del{background:rgba(255,82,82,.08);border:1px solid rgba(255,82,82,.2);color:var(--red);}
@@ -527,17 +563,17 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .account-url-input{flex:1 1 140px;min-width:140px;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:16px;font-family:inherit;}
 .account-url-input:focus{outline:none;border-color:var(--cyan);}
 .account-url-input::placeholder{color:var(--muted);}
-.account-save-btn{background:var(--cyan);color:#000;border:none;padding:10px 18px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .2s;}
-.account-save-btn:hover{background:#00b8e0;}
+.account-save-btn{background:var(--fill);color:var(--on-fill);border:none;padding:10px 18px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .2s;}
+.account-save-btn:hover{background:var(--fill-hover);}
 .account-open-btn{background:var(--bg3);border:1px solid var(--border);color:var(--cyan);padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none;display:inline-block;}
-.account-open-btn:hover{border-color:var(--cyan);background:rgba(0,212,255,.08);}
+.account-open-btn:hover{border-color:var(--cyan);background:rgba(var(--brand-rgb),.08);}
 .mylink-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
 .mylink-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;position:relative;}
-.mylink-type{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:8px;}
-.mylink-type-live{background:rgba(0,230,118,.12);color:var(--green);border:1px solid rgba(0,230,118,.2);}
-.mylink-type-repo{background:rgba(0,212,255,.1);color:var(--cyan);border:1px solid rgba(0,212,255,.2);}
+.mylink-type{font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:8px;}
+.mylink-type-live{background:rgba(var(--brand-rgb),.12);color:var(--green);border:1px solid rgba(var(--brand-rgb),.2);}
+.mylink-type-repo{background:rgba(var(--brand-rgb),.1);color:var(--cyan);border:1px solid rgba(var(--brand-rgb),.2);}
 .mylink-type-server{background:rgba(255,152,0,.1);color:var(--orange);border:1px solid rgba(255,152,0,.2);}
-.mylink-type-other{background:rgba(168,85,247,.1);color:var(--purple);border:1px solid rgba(168,85,247,.2);}
+.mylink-type-other{background:rgba(var(--brand-rgb),.1);color:var(--purple);border:1px solid rgba(var(--brand-rgb),.2);}
 .mylink-name{font-size:14px;font-weight:700;margin-bottom:6px;}
 .mylink-url{font-size:12px;color:var(--cyan);text-decoration:none;word-break:break-all;display:block;margin-bottom:10px;}
 .mylink-url:hover{text-decoration:underline;}
@@ -551,21 +587,21 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .issue-desc{font-size:18px;color:var(--muted);line-height:1.5;}
 
 /* ── AI CHAT PANEL ── */
-.ai-fab{position:fixed;bottom:24px;right:24px;height:54px;padding:0 22px 0 14px;border-radius:30px;background:linear-gradient(135deg,var(--cyan2),var(--cyan));border:none;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.28);transition:all .2s;z-index:200;font-family:inherit;}
+.ai-fab{position:fixed;bottom:24px;right:24px;height:54px;padding:0 22px 0 14px;border-radius:30px;background:var(--fill);border:none;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.28);transition:all .2s;z-index:200;font-family:inherit;}
 body:has(#orca-terms-banner.open) .ai-fab{bottom:calc(var(--terms-h, 56px) + 16px);}
 body.bld-sticky-open:has(#orca-terms-banner.open) .ai-fab{bottom:calc(var(--sticky-h, 96px) + var(--terms-h, 56px) + 12px);}
 body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 .field-note{font-size:13px;color:var(--yellow);margin:6px 0 0;line-height:1.4;}
 .ai-fab:hover{transform:scale(1.05);box-shadow:0 6px 22px rgba(0,0,0,.35);}
 .ai-fab[hidden],body.bld-sticky-open .ai-fab{display:none;}
-.ai-fab-text{font-size:15px;font-weight:800;color:#000;}
+.ai-fab-text{font-size:15px;font-weight:800;color:#fff;}
 .ai-panel{position:fixed;bottom:90px;right:24px;width:500px;height:580px;min-width:320px;min-height:360px;max-width:820px;max-height:90vh;background:var(--bg2);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.5);z-index:200;display:none;flex-direction:column;overflow:hidden;}
 .ai-panel.open{display:flex;}
 .ai-panel.expanded{width:min(780px,calc(100vw - 48px));height:min(720px,calc(100vh - 120px));}
 .ai-panel-header{background:var(--bg3);padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);flex-shrink:0;cursor:move;user-select:none;position:relative;}
 .ai-panel-title{font-weight:700;font-size:16px;flex:1;}
 .ai-panel-expand{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:var(--muted);cursor:pointer;font-size:14px;padding:0;width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;}
-.ai-panel-expand:hover{background:rgba(0,212,255,.18);color:var(--cyan);}
+.ai-panel-expand:hover{background:rgba(var(--brand-rgb),.18);color:var(--cyan);}
 .ai-panel-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:20px;padding:2px 4px;line-height:1;flex-shrink:0;}
 .ai-resize-handle{position:absolute;top:0;left:0;width:28px;height:28px;cursor:nw-resize;display:flex;align-items:center;justify-content:center;color:var(--muted);opacity:.4;border-radius:16px 0 0 0;transition:opacity .15s,color .15s;z-index:10;user-select:none;font-size:12px;}
 .ai-resize-handle:hover{opacity:1;color:var(--cyan);}
@@ -573,11 +609,11 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 .ai-messages{padding:14px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:150px;}
 .ai-msg{padding:12px 15px;border-radius:12px;font-size:18px;line-height:1.7;max-width:88%;}
 .ai-msg.bot{background:var(--bg3);border:1px solid var(--border);align-self:flex-start;white-space:pre-wrap;}
-.ai-msg.user{background:rgba(0,212,255,.13);border:1px solid rgba(0,212,255,.2);align-self:flex-end;color:var(--cyan);}
+.ai-msg.user{background:rgba(var(--brand-rgb),.13);border:1px solid rgba(var(--brand-rgb),.2);align-self:flex-end;color:var(--cyan);}
 .ai-input-row{padding:14px;border-top:1px solid var(--border);display:flex;gap:10px;}
 .ai-input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:18px;font-family:inherit;outline:none;resize:none;line-height:1.5;}
 .ai-input:focus{border-color:var(--cyan);}
-.ai-send{background:var(--cyan);border:none;color:#000;padding:11px 18px;border-radius:10px;cursor:pointer;font-weight:800;font-size:18px;font-family:inherit;}
+.ai-send{background:var(--fill);border:none;color:var(--on-fill);padding:11px 18px;border-radius:10px;cursor:pointer;font-weight:800;font-size:18px;font-family:inherit;}
 .ai-send:disabled{opacity:.4;cursor:not-allowed;}
 
 /* ── MOBILE BOTTOM NAV ── */
@@ -618,7 +654,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   .nav-item{padding:7px 12px;}
   .nav-section{padding:8px 12px 2px;}
   .android-install-hint{display:none;}
-  .main{padding:10px 24px 12px;height:calc(100dvh - 68px);overflow:hidden;box-sizing:border-box;}
+  .main{padding:10px 24px 12px;height:calc(100dvh - 68px - var(--terms-h,0px));overflow:hidden;box-sizing:border-box;}
   .main > .section.active{height:100%;}
   .free-banner-body{display:none;}
   #section-build .page-header,#section-brainstorm .page-header{margin-bottom:8px;}
@@ -651,6 +687,20 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   #section-learn.section.active::after,#section-troubleshoot.section.active::after,#section-links.section.active::after,#section-projects.section.active::after,#section-build.section.active::after,#section-brainstorm.section.active::after{content:'';display:block;height:var(--end-clear, 96px);flex:0 0 auto;}
   #section-build .page-header,#section-brainstorm .page-header,#section-build .callout-compact{flex-shrink:0;}
   .home-dashboard{flex:1;min-height:0;overflow:hidden;}
+
+  #section-home .foot2{padding-right:270px}
+  body:not(.build-results-open) #section-build.section.active:has(#bld-1.active)::after{height:0}
+  .wizard-body .wizard-step.active#bld-1{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;grid-auto-rows:max-content;overflow:visible}
+  #bld-1>*{grid-column:1/-1;margin:0}
+  #bld-kind-card{grid-column:1;grid-row:1}
+  #bld-1>.card:has(#bld-situation-grid){grid-column:2;grid-row:1;display:flex;flex-direction:column}
+  #bld-situation-grid{flex:1;margin-bottom:0;max-width:none}
+  #section-build #bld-1 .choice-card{display:grid;grid-template-columns:42px 1fr;column-gap:14px;align-items:center;text-align:left;padding:11px 14px}
+  #section-build #bld-1 .choice-icon{grid-row:1/3;margin:0}
+  #section-build #bld-1 #bld-template-grid .choice-card{display:block}
+  #bld-lane-grid{grid-template-columns:repeat(5,1fr)}
+  #section-build .page-title{font-size:26px}
+  #section-build .card{padding:12px 16px}
 }
 @media(min-width:821px) and (max-height:820px){
   .sidebar{overflow-y:auto;}
@@ -681,7 +731,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   .logo-text{font-size:16px;}
   .header{padding:0 10px;gap:6px;}
   .header-right{gap:6px;}
-  .health-label{font-size:11px;line-height:1.15;max-width:38vw;white-space:normal;}
+  .health-label{font-size:12px;line-height:1.15;max-width:38vw;white-space:normal;}
   .ai-fab{position:static;left:auto;right:auto;bottom:auto;width:100%;height:44px;border-radius:0;justify-content:center;box-shadow:none;flex-shrink:0;padding:0 12px;}
   .ai-fab:hover{transform:none;}
   body.bld-sticky-open .ai-fab,body.bld-sticky-open:has(#orca-terms-banner.open) .ai-fab{display:flex;bottom:auto;}
@@ -694,7 +744,28 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   .choice-grid{grid-template-columns:1fr 1fr;}
   .issue-grid{grid-template-columns:1fr 1fr;}
   #orca-terms-banner.open{bottom:var(--nav-h, 108px);}
-  .mobile-nav-item{font-size:10px;padding:6px 1px;flex:1 1 auto;min-height:56px;height:auto;justify-content:center;}
+  .mobile-nav-item{font-size:12px;padding:6px 1px;flex:1 1 auto;min-height:58px;height:auto;justify-content:center;}
+
+  .header-right .built{display:none}
+  .hero2{grid-template-columns:1fr;gap:18px;padding:20px 18px}
+  .h2-tag{font-size:14px;margin-bottom:8px}
+  .h2-title{font-size:29px;margin-bottom:10px}
+  .h2-sub{font-size:16px}
+  .h2-lab{font-size:18px}
+  .h2-box{height:112px;font-size:16px}
+  .h2-act{flex-direction:column;gap:10px}
+  .h2-act .btn{width:100%;font-size:17px}
+  .mode-grid{grid-template-columns:1fr}
+  .mode-card{display:grid;grid-template-columns:42px 1fr;column-gap:14px;text-align:left;padding:14px}
+  .mode-card-icon{grid-row:1/3;margin:0}
+  .tpls{grid-template-columns:1fr 1fr}
+  .tpl{padding:12px;gap:10px}
+  .tpl-h span{display:block;margin:4px 0 0}
+  .foot2{flex-direction:column;align-items:flex-start;gap:10px}
+  .f-links{margin:0;flex-wrap:wrap;gap:8px 18px}
+  .mobile-nav-item{font-size:12px;min-height:58px}
+  #more-sheet.open{display:block;position:fixed;left:10px;right:10px;bottom:118px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;z-index:170;padding:6px}
+  #more-sheet button{display:flex;flex-direction:row;justify-content:flex-start;gap:14px;width:100%;font-size:16px;padding:14px;min-height:0;background:none;border:none;color:var(--text);font-family:inherit;font-weight:700;cursor:pointer}
 }
 @media(max-width:480px){
   .choice-grid{grid-template-columns:1fr;}
@@ -705,19 +776,109 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 /* ── LANGUAGE PICKER ── */
 .lang-section { padding: 10px 14px 12px; border-top: 1px solid var(--border); flex-shrink: 0; }
 .lang-section-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-.lang-section-sub { font-size: 11px; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
+.lang-section-sub { font-size:12px; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
 .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .lang-btn { padding: 8px 6px; border-radius: 8px; border: 2px solid var(--border);
-  background: var(--bg3); color: var(--text); font-size: 11px; cursor: pointer; font-family: inherit; }
-.lang-btn.active { border-color: var(--cyan); background: rgba(0,212,255,.12); color: var(--cyan); }
+  background: var(--bg3); color: var(--text); font-size:12px; cursor: pointer; font-family: inherit; }
+.lang-btn.active { border-color: var(--cyan); background: rgba(var(--brand-rgb),.12); color: var(--cyan); }
 
+
+@media(max-width:820px) and (max-height:700px){
+  .header{height:52px}
+  .layout{padding-top:52px}
+  .main{padding:8px 12px 10px}
+  .hero2{padding:12px 12px;gap:8px}
+  .h2-tag{font-size:13px;margin-bottom:4px}
+  .h2-title{font-size:22px;line-height:1.15;margin-bottom:6px}
+  .h2-sub{font-size:14px;line-height:1.35}
+  .h2-lab{font-size:16px;margin-bottom:6px}
+  .h2-box{height:84px;font-size:15px;padding:10px 12px}
+  .h2-act{margin-top:8px;gap:8px}
+  .h2-act .btn{font-size:16px;padding:12px 16px}
+  .h2-cost{font-size:13px;margin-top:8px}
+}
 </style>
 <script src="orca-integrations.js"></script>
 <script src="orca-sentry.js" defer></script>
-<script src="orca-sw-register.js?v=11" defer></script>
+<script src="orca-sw-register.js?v=12" defer></script>
 <script src="getlcai/jszip-3.10.1.min.js"></script>
 </head>
 <body>
+<svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8" />
+  <rect width="16" height="12" x="4" y="8" rx="2" />
+  <path d="M2 14h2" />
+  <path d="M20 14h2" />
+  <path d="M15 13v2" />
+  <path d="M9 13v2" /></symbol><symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+  <rect width="20" height="14" x="2" y="6" rx="2" /></symbol><symbol id="i-circle-dollar-sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+  <path d="M12 18V6" /></symbol><symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+  <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol><symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-gamepad-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-hammer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" />
+  <path d="m18 15 4-4" />
+  <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" /></symbol><symbol id="i-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3" />
+  <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+  <path d="m21 3 1 11h-2" />
+  <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+  <path d="M3 4h8" /></symbol><symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-key-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" /></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
+  <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
+  <path d="m9 15 6-6" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" />
+  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-party-popper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.015a3 3 0 0 1 .836 3.216" />
+  <path d="M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2" />
+  <path d="M15 2h.01" />
+  <path d="M21 16h.01" />
+  <path d="M22 11.764a3 3 0 0 0-4.246.247" />
+  <path d="M22 7h.01" />
+  <path d="M3.828 15.828 8.13 20.13" />
+  <path d="m5.46 11.462 7.001 7" />
+  <path d="M6 3h.01" />
+  <path d="M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol><symbol id="i-scroll-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5" />
+  <path d="M15 8h-5" />
+  <path d="M19 17V5a2 2 0 0 0-2-2H4" />
+  <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+  <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-settings-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17H5" />
+  <path d="M19 7h-9" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" /></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+  <path d="M12 18h.01" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" />
+  <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" />
+  <path d="M5 21h14" /></symbol><symbol id="i-train-front" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1" />
+  <path d="m9 15-1-1" />
+  <path d="m15 15 1-1" />
+  <path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z" />
+  <path d="m8 19-2 3" />
+  <path d="m16 19 2 3" /></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol></svg>
 
 <!-- ═══ HEADER ═══ -->
 <header class="header">
@@ -725,8 +886,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
     <span class="logo-icon">🐬</span>
     <span class="logo-text">OrcaApp<span>Builder</span></span>
   </a>
-  <span class="header-tag" id="header-tag">NO CODING NEEDED</span>
-  <div class="header-right">
+  <div class="header-right"><span class="built"><span id="header-built">Built on</span> <img src="brand/lightchain-logo-on-dark.svg" alt="Lightchain"></span>
     <span class="health-dot" id="health-dot"></span>
     <span class="health-label" id="health-label">Checking the helper…</span>
   </div>
@@ -737,41 +897,41 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 
   <!-- SIDEBAR -->
   <nav class="sidebar">
-    <div class="sidebar-tagline" id="sidebar-tagline">Describe your app or agent — get a plan — build it here.</div>
+    <div class="sidebar-tagline" id="sidebar-tagline">Describe your idea. Get a plan. Build it step by step.</div>
 
     <div class="nav-section" id="nav-section-start">Start Here</div>
     <div class="nav-item active" onclick="showSection('home')" id="nav-home">
-      <span class="nav-icon">🏠</span>
+      <span class="nav-icon"><svg class="ico" aria-hidden="true"><use href="#i-house"></use></svg></span>
       <div><span class="nav-label" id="nav-home-label">Home</span><span class="nav-sub" id="nav-home-sub">Pick your starting point</span></div>
     </div>
 
     <div class="nav-section" id="nav-section-build">Build Your App or Agent</div>
     <div class="nav-item" onclick="showSection('learn')" id="nav-learn">
-      <span class="nav-icon">📚</span>
+      <span class="nav-icon"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg></span>
       <div><span class="nav-label" id="nav-learn-label">Learn</span><span class="nav-sub" id="nav-learn-sub">Step-by-step guide, copy &amp; paste</span></div>
     </div>
     <div class="nav-item" onclick="showSection('brainstorm')" id="nav-brainstorm">
-      <span class="nav-icon">💡</span>
+      <span class="nav-icon"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></span>
       <div><span class="nav-label" id="nav-brainstorm-label">Brainstorm</span><span class="nav-sub" id="nav-brainstorm-sub">AI helps you find your idea</span></div>
     </div>
     <div class="nav-item" onclick="showSection('build')" id="nav-build">
-      <span class="nav-icon">🔨</span>
+      <span class="nav-icon"><svg class="ico" aria-hidden="true"><use href="#i-hammer"></use></svg></span>
       <div><span class="nav-label" id="nav-build-label">Build</span><span class="nav-sub" id="nav-build-sub">Turn your idea into a plan</span></div>
     </div>
     <div class="nav-item" onclick="showSection('launchcheck')" id="nav-launchcheck">
-      <span class="nav-icon">🚀</span>
+      <span class="nav-icon"><svg class="ico" aria-hidden="true"><use href="#i-rocket"></use></svg></span>
       <div><span class="nav-label" id="nav-launchcheck-label">Launch Check</span><span class="nav-sub" id="nav-launchcheck-sub">Any app URL — free scan + fix steps</span></div>
     </div>
     <div class="nav-item" onclick="showSection('troubleshoot')" id="nav-troubleshoot">
-      <span class="nav-icon">🔧</span>
+      <span class="nav-icon"><svg class="ico" aria-hidden="true"><use href="#i-wrench"></use></svg></span>
       <div><span class="nav-label" id="nav-troubleshoot-label">Troubleshoot</span><span class="nav-sub" id="nav-troubleshoot-sub">Stuck? AI will help diagnose it</span></div>
     </div>
     <div class="nav-item" onclick="showSection('projects')" id="nav-projects">
-      <span class="nav-icon">📂</span>
+      <span class="nav-icon"><svg class="ico" aria-hidden="true"><use href="#i-folder-open"></use></svg></span>
       <div><span class="nav-label" id="nav-projects-label">My Projects</span><span class="nav-sub" id="nav-projects-sub">Save &amp; resume your work</span></div>
     </div>
     <div class="nav-item" onclick="showSection('links')" id="nav-links">
-      <span class="nav-icon">🔗</span>
+      <span class="nav-icon"><svg class="ico" aria-hidden="true"><use href="#i-link"></use></svg></span>
       <div><span class="nav-label" id="nav-links-label">Links &amp; Accounts</span><span class="nav-sub" id="nav-links-sub">All your tools in one place</span></div>
     </div>
 
@@ -791,61 +951,55 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 
     <!-- ══ HOME ══ -->
     <section id="section-home" class="section active">
-      <div class="home-dashboard">
-      <div class="hero">
-        <div class="hero-orca">🐬</div>
-        <h1 class="hero-title" id="hero-title">Build Your App or Agent — No Coding Needed</h1>
-        <p class="hero-sub" id="hero-sub">Describe what you need, get a step-by-step plan, and walk through it right here. An app or an AI agent — no extra websites to visit first.</p>
-
-        <div class="free-banner">
-          <div class="free-banner-headline" id="free-banner-headline">💚 Free to build &amp; launch — you keep 100% of what you charge</div>
-          <div class="free-banner-body" id="free-banner-body">GitHub Pages hosting, no platform fees. Optional Railway ~$5/mo if your app or agent uses AI.</div>
-          <div class="free-stack">
-            <div class="free-stack-item" id="free-stack-gh">🌐 GitHub Pages</div>
-            <div class="free-stack-item" id="free-stack-code">📝 Free code storage</div>
-            <div class="free-stack-item" id="free-stack-ai">🤖 AI optional</div>
-            <div class="free-stack-item" id="free-stack-domain">🌍 Custom domain optional</div>
-          </div>
-        </div>
-      </div>
-
-        <div class="mode-grid">
+      <div class="home-dashboard hd2">
+ <div class="hero2">
+  <div class="h2-l">
+   <div class="h2-tag" id="hero-kicker">Free plan. No account, no wallet.</div>
+   <h1 class="h2-title" id="hero-title">Turn your idea into an app, one step at a time</h1>
+   <p class="h2-sub" id="hero-sub">Type your idea in everyday words. The AI writes your plan, then guides you through it. Want a working app sooner? Start from a ready-made one and make it yours.</p>
+  </div>
+  <div class="h2-r">
+   <label class="h2-lab" id="idea-label" for="idea-box">What do you want to build?</label>
+   <textarea id="idea-box" class="h2-box" placeholder="Example: A page where my customers can book a dog grooming time and I see the list for the day."></textarea>
+   <div class="h2-act"><button class="btn cta" id="idea-go" type="button" onclick="ideaGo()">Get my free plan</button><button class="btn btn-ghost" id="idea-need" type="button" onclick="showSection('brainstorm')">I need an idea</button></div>
+   <p class="h2-note" id="idea-note" role="status"></p>
+   <p class="h2-cost" id="idea-cost">Planning is free. A simple page is free to host on GitHub Pages. An app that needs its own server costs about $5 a month.</p>
+  </div>
+ </div>
+ <div class="mode-grid">
           <div class="mode-card learn" onclick="showSection('learn')">
-            <div class="mode-card-icon">📚</div>
+            <div class="mode-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg></div>
             <div class="mode-card-title" id="mode-learn-title">Learn the Basics</div>
-            <div class="mode-card-desc" id="mode-learn-desc">9 plain-English lessons, copy-paste commands, no coding needed.</div>
+            <div class="mode-card-desc" id="mode-learn-desc">Short lessons in plain English. Optional: you can start with Build.</div>
           </div>
           <div class="mode-card brainstorm" onclick="showSection('brainstorm')">
-            <div class="mode-card-icon">💡</div>
+            <div class="mode-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></div>
             <div class="mode-card-title" id="mode-brainstorm-title">Brainstorm an Idea</div>
             <div class="mode-card-desc" id="mode-brainstorm-desc">Tell the AI what interests you — get 3 realistic app or agent ideas.</div>
           </div>
           <div class="mode-card build" onclick="showSection('build')">
-            <div class="mode-card-icon">🔨</div>
+            <div class="mode-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-hammer"></use></svg></div>
             <div class="mode-card-title" id="mode-build-title">Build App or Agent</div>
             <div class="mode-card-desc" id="mode-build-desc">Describe your idea and get a complete step-by-step build plan — for an app or an AI agent.</div>
           </div>
           <div class="mode-card launch" onclick="showSection('launchcheck')">
-            <div class="mode-card-icon">🚀</div>
+            <div class="mode-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-rocket"></use></svg></div>
             <div class="mode-card-title" id="mode-launch-title">Launch Check</div>
             <div class="mode-card-desc" id="mode-launch-desc">Paste ANY live app link — yours or a friend's. Free scan + fix steps. No OrcaAppBuilder required.</div>
           </div>
           <div class="mode-card troubleshoot" onclick="showSection('troubleshoot')">
-            <div class="mode-card-icon">🔧</div>
+            <div class="mode-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-wrench"></use></svg></div>
             <div class="mode-card-title" id="mode-troubleshoot-title">Fix a Problem</div>
             <div class="mode-card-desc" id="mode-troubleshoot-desc">Something broken? The AI diagnoses and walks you through the fix.</div>
           </div>
         </div>
 
-      <div class="home-bottom">
-        <div class="tip-jar-compact">
-          <div class="tip-jar-compact-title" id="tip-jar-title">Building is free</div>
-          <div class="tip-jar-compact-sub" id="tip-jar-sub">You never pay to use this page.</div>
-          <div id="tip-status"></div>
-        </div>
-      </div>
+      
+ <div class="tplrow"><div class="tpl-h"><span id="tpl-heading">Or start from a ready-made app</span> <span id="tpl-sub">Download a copy, put your name on it, and host it yourself.</span></div>
+ <div class="tpls" id="home-tpls"></div></div>
+</div>
+<footer class="foot2" id="site-footer"><span class="built"><span id="footer-built">Built on</span> <img src="brand/lightchain-logo-on-dark.svg" alt="Lightchain"></span><span class="f-note" id="footer-note">A community app. Not run by Lightchain.</span><span class="f-links"><a id="footer-x" href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener">𝕏 @KeikoDevLCAI</a><a id="footer-apps" href="https://keiko-dev-lcai.github.io/orcapod/" target="_blank" rel="noopener">Other Orca dApps</a><a id="footer-terms" href="#" onclick="openTerms();return false;">Terms &amp; Disclaimer</a></span></footer>
 
-      </div><!-- end .home-dashboard -->
     </section>
 
     <!-- ══ LEARN ══ -->
@@ -865,7 +1019,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
         <span class="callout-icon">📦</span>
         <div class="callout-body">
           <strong>Fastest path: fork a ready-made app</strong>
-          Don't want to build from scratch? Several complete apps are ready to copy. In the <strong>Build</strong> tab, pick any template showing the green <strong>✓ ready to fork</strong> badge, then tap <strong>📦 Download your copy</strong>. You'll be asked for your own details (your wallet, your app's web address) and the app is zipped up in your browser with those filled in — no code to touch. Unzip it, follow the included <span class="inline-code">README</span>, and host it. The steps below still explain how everything works whenever you're ready to understand or customize it.
+          Don't want to build from scratch? Several complete apps are ready to copy. In the <strong>Build</strong> tab, pick any template showing the <strong>✓ ready to fork</strong> badge, then tap <strong>📦 Download your copy</strong>. You'll be asked for your own details (your wallet, your app's web address) and the app is zipped up in your browser with those filled in — no code to touch. Unzip it, follow the included <span class="inline-code">README</span>, and host it. The steps below still explain how everything works whenever you're ready to understand or customize it.
           <div style="margin-top:14px;"><button class="btn btn-primary" onclick="showSection('build')">Go to Build &amp; fork a template →</button></div>
         </div>
       </div>
@@ -995,7 +1149,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
         </div>
 
         <div class="callout tip">
-          <span class="callout-icon">💡</span>
+          <span class="callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></span>
           <div class="callout-body">
             <strong>Helpful Shortcut</strong>
             Most apps in the Orca Pod were built using just GitHub + Railway. You don't need Cloudflare until you want a custom domain. Start with GitHub and Railway.
@@ -1009,7 +1163,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
         </div>
 
         <!-- WINDOWS -->
-        <div class="os-block win card" style="border-color:rgba(0,120,215,.25);">
+        <div class="os-block win card" style="border-color:rgba(var(--brand-rgb),.25);">
           <div class="card-title"><span class="os-tag win">🪟 WINDOWS</span> Desktop Tools to Install</div>
           <p><strong>1. GitHub Desktop</strong> — the easiest way to put your app files onto GitHub. Drag, click, done. No terminal needed.<br>
           👉 Download: <a href="https://desktop.github.com" target="_blank" style="color:var(--cyan);">desktop.github.com</a> — free, just click the Windows installer and run it.</p>
@@ -1023,7 +1177,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
         </div>
 
         <!-- MAC -->
-        <div class="os-block mac card" style="border-color:rgba(168,85,247,.25);">
+        <div class="os-block mac card" style="border-color:rgba(var(--brand-rgb),.25);">
           <div class="card-title"><span class="os-tag mac">🍎 MAC</span> Desktop Tools to Install</div>
           <p><strong>1. GitHub Desktop</strong> — easiest way to upload your files to GitHub.<br>
           👉 Download: <a href="https://desktop.github.com" target="_blank" style="color:var(--cyan);">desktop.github.com</a> — free, download the Mac version and drag to Applications.</p>
@@ -1281,7 +1435,7 @@ requests</pre></div>
         </div>
 
         <!-- OS-specific pip install notes -->
-        <div class="os-block win card" style="border-color:rgba(0,120,215,.25);">
+        <div class="os-block win card" style="border-color:rgba(var(--brand-rgb),.25);">
           <div class="card-title"><span class="os-tag win">🪟 WINDOWS</span> Installing Python Packages Locally</div>
           <p>If you want to test your server on your Windows PC before pushing to Railway, open <strong>Command Prompt</strong> (search "cmd" in Start menu) and run:</p>
           <div class="code-block" style="margin:8px 0 0;">
@@ -1292,7 +1446,7 @@ requests</pre></div>
           <p>To run your server locally: <span class="inline-code">py server.py</span> (Windows uses <span class="inline-code">py</span>, not <span class="inline-code">python3</span>)</p>
         </div>
 
-        <div class="os-block mac card" style="border-color:rgba(168,85,247,.25);">
+        <div class="os-block mac card" style="border-color:rgba(var(--brand-rgb),.25);">
           <div class="card-title"><span class="os-tag mac">🍎 MAC</span> Installing Python Packages Locally</div>
           <p>Open <strong>Terminal</strong> (search in Spotlight) and run:</p>
           <div class="code-block" style="margin:8px 0 0;">
@@ -1338,7 +1492,7 @@ requests</pre></div>
         </div>
 
         <div class="callout tip">
-          <span class="callout-icon">💡</span>
+          <span class="callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></span>
           <div class="callout-body">
             <strong>Where to Get the Full Server Code</strong>
             The OrcaAppBuilder backend (orcaapp-server.py) is a complete, working example. The <span class="inline-code">run_aivm_inference()</span> function handles the entire AIVM flow. Copy the AIVMClient pattern and change the system prompt to match your app.
@@ -1355,8 +1509,8 @@ requests</pre></div>
           </ul>
         </div>
 
-        <div class="callout info advanced-only" style="border-color:rgba(0,212,255,0.35);background:rgba(0,212,255,0.06)">
-          <span class="callout-icon">💬</span>
+        <div class="callout info advanced-only" style="border-color:rgba(var(--brand-rgb),0.35);background:rgba(var(--brand-rgb),0.06)">
+          <span class="callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"></use></svg></span>
           <div class="callout-body">
             <strong>Official reference: lcai-chat-v2</strong><br>
             Lightchain's production chat app is open source:
@@ -1394,7 +1548,7 @@ requests</pre></div>
           </ul>
         </div>
 
-        <div class="callout info" style="border-color:rgba(0,212,255,0.35);background:rgba(0,212,255,0.06)">
+        <div class="callout info" style="border-color:rgba(var(--brand-rgb),0.35);background:rgba(var(--brand-rgb),0.06)">
           <span class="callout-icon">⚡</span>
           <div class="callout-body">
             <strong>Node.js Builder? There's a 5-line path to AIVM.</strong>
@@ -1457,8 +1611,8 @@ requests</pre></div>
           <div class="card-title">🎨 Making It Look Good</div>
           <p>You don't need to be a designer. The Orca Pod apps all use the same simple approach:</p>
           <ul>
-            <li>Dark navy background (<span class="inline-code">#080c18</span>) — matches the Lightchain vibe</li>
-            <li>Cyan accent color (<span class="inline-code">#00d4ff</span>) for buttons and highlights</li>
+            <li>Dark navy background (<span class="inline-code">#14152C</span>) — matches the Lightchain vibe</li>
+            <li>Purple accent color (<span class="inline-code">#5B4BFF</span>) for buttons and highlights</li>
             <li>CSS variables so you only define colors once and change everything at once</li>
             <li>CSS Grid or Flexbox for layout — no extra libraries needed</li>
           </ul>
@@ -1572,7 +1726,7 @@ async function purchaseAccess(walletData) {
         </div>
 
         <div class="callout tip">
-          <span class="callout-icon">💡</span>
+          <span class="callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></span>
           <div class="callout-body">
             <strong>Dynamic Pricing Tip</strong>
             When an app you build charges money, use the pool with the most money in it. Set a floor in one place and ignore a smaller pool. Accept only real numbers. The word true is not a price.
@@ -1665,7 +1819,7 @@ async function purchaseAccess(walletData) {
         </div>
 
         <!-- GitHub Desktop option (Windows + Mac) -->
-        <div class="os-block win-mac card" style="border-color:rgba(0,212,255,.2);">
+        <div class="os-block win-mac card" style="border-color:rgba(var(--brand-rgb),.2);">
           <div class="card-title">
             <span class="os-tag win">🪟</span><span class="os-tag mac">🍎</span> GitHub Desktop — Easiest Option (No Terminal)
           </div>
@@ -1717,7 +1871,7 @@ git push origin main</pre></div>
         </div>
 
         <div class="callout tip">
-          <span class="callout-icon">💡</span>
+          <span class="callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></span>
           <div class="callout-body">
             <strong>First Time Setup? (Command Line Only)</strong>
             If you've never used git before, run these two commands once before your first push:
@@ -1761,7 +1915,7 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
             <li>☐ Add a Terms &amp; Disclaimer to your app</li>
             <li>☐ Share publicly or list on the hub only after the above pass</li>
           </ul>
-          <button class="btn btn-primary" style="background:var(--yellow);color:#000;margin-top:12px;" onclick="showSection('launchcheck')">🚀 Run Launch Check Now</button>
+          <button class="btn btn-primary" style="background:var(--fill);color:var(--on-fill);margin-top:12px;" onclick="showSection('launchcheck')">🚀 Run Launch Check Now</button>
         </div>
 
         <div class="step-nav">
@@ -1780,7 +1934,7 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
         </div>
 
         <div class="callout success">
-          <span class="callout-icon">🎉</span>
+          <span class="callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-party-popper"></use></svg></span>
           <div class="callout-body">
             <strong>Optional — For Public Apps</strong>
             Many builders stop at a working link they share with friends. Hub listing is a free extra step when you want the whole Lightchain community to discover your app.
@@ -1878,42 +2032,42 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
           <p id="bwiz-s1-sub" style="font-size:14px;color:var(--muted);margin-bottom:20px;">Pick the one that excites you most. Don't overthink it — there are no wrong answers.</p>
           <div class="choice-grid" id="bwiz-category-grid">
             <div class="choice-card" onclick="selectChoice(this,'bwiz-category','DeFi','selected')">
-              <div class="choice-icon">💰</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-circle-dollar-sign"></use></svg></div>
               <div class="choice-label">Money &amp; Finance</div>
               <div class="choice-sub">Payments, lending, trading, saving</div>
             </div>
             <div class="choice-card" onclick="selectChoice(this,'bwiz-category','NFTs &amp; Art','selected')">
-              <div class="choice-icon">🎨</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-palette"></use></svg></div>
               <div class="choice-label">Art &amp; Collectibles</div>
               <div class="choice-sub">NFTs, digital art, creator tools</div>
             </div>
             <div class="choice-card" onclick="selectChoice(this,'bwiz-category','Community &amp; Social','selected')">
-              <div class="choice-icon">👥</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg></div>
               <div class="choice-label">Community &amp; Social</div>
               <div class="choice-sub">Groups, messaging, reputation</div>
             </div>
             <div class="choice-card" onclick="selectChoice(this,'bwiz-category','AI Tools','selected')">
-              <div class="choice-icon">🤖</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-bot"></use></svg></div>
               <div class="choice-label">AI-Powered Tools</div>
               <div class="choice-sub">Generators, analyzers, assistants</div>
             </div>
             <div class="choice-card" onclick="selectChoice(this,'bwiz-category','Education &amp; Learning','selected')">
-              <div class="choice-icon">📚</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg></div>
               <div class="choice-label">Education</div>
               <div class="choice-sub">Courses, tutors, quizzes</div>
             </div>
             <div class="choice-card" onclick="selectChoice(this,'bwiz-category','Security &amp; Safety','selected')">
-              <div class="choice-icon">🛡️</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg></div>
               <div class="choice-label">Security &amp; Safety</div>
               <div class="choice-sub">Scam protection, audits, verification</div>
             </div>
             <div class="choice-card" onclick="selectChoice(this,'bwiz-category','Productivity &amp; Files','selected')">
-              <div class="choice-icon">📁</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-folder"></use></svg></div>
               <div class="choice-label">Productivity</div>
               <div class="choice-sub">File management, notes, organization</div>
             </div>
             <div class="choice-card" onclick="selectChoice(this,'bwiz-category','Gaming &amp; Fun','selected')">
-              <div class="choice-icon">🎮</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-gamepad-2"></use></svg></div>
               <div class="choice-label">Games &amp; Fun</div>
               <div class="choice-sub">Games, competitions, rewards</div>
             </div>
@@ -1961,7 +2115,7 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
           <div class="step-nav">
             <button class="btn btn-ghost" id="bwiz-back" onclick="bwizBack(3)">← Try Different Answers</button>
             <button class="btn btn-primary green" id="bwiz-build-btn" onclick="showSection('build')">🔨 I have an idea — Let's Build It</button>
-            <button class="btn btn-primary" style="background:var(--purple);color:var(--on-accent);" id="bwiz-save-btn" onclick="saveToProject('brainstormResult', document.getElementById('bwiz-result').innerText)">📂 Save to Project</button>
+            <button class="btn btn-primary" style="background:var(--fill);color:var(--on-fill);" id="bwiz-save-btn" onclick="saveToProject('brainstormResult', document.getElementById('bwiz-result').innerText)">📂 Save to Project</button>
           </div>
         </div>
       </div>
@@ -1973,15 +2127,15 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
       <div class="page-header compact-head">
         <div class="page-badge green" id="build-badge">🔨 Build wizard</div>
         <h1 class="page-title" id="build-title">Build Your App or Agent</h1>
-        <p class="page-sub" id="build-sub">Describe your idea in plain English. The AI gives you a simple step-by-step plan using tools you already have — no extra websites to visit first. Building an app or an AI agent both start right here.</p>
+        <p class="page-sub" id="build-sub">Describe your idea in plain English. The AI writes a step-by-step plan and guides you through it.</p>
         <div id="bld-escape-bar" class="bld-escape-bar">
           <button type="button" class="btn btn-ghost" id="bld-start-over-btn" onclick="resetBuildWizard()">← Scratch or Already started</button>
           <span class="bld-escape-hint" id="bld-escape-hint">Always available — leaves the upload/plan screen and shows both options again.</span>
         </div>
       </div>
       <div class="callout warn callout-compact">
-        <div class="callout-icon">💻</div>
-        <div class="callout-body"><strong id="build-pc-warn-title">PC Required to Build</strong><span id="build-pc-warn-body">Setting up GitHub, writing code, and deploying to Railway can't be done from a phone. You'll need a Windows, Mac, or Linux computer for those steps. On a phone now? Plan it right here — then tap <strong>Email it to myself</strong> under your plan and pick up on your PC. No momentum lost.</span></div>
+        <div class="callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-monitor"></use></svg></div>
+        <div class="callout-body"><strong id="build-pc-warn-title">You will need a computer to build</strong><span id="build-pc-warn-body">Planning works on any phone. To build, you set up a few accounts and copy files on a Windows, Mac or Linux computer. The AI explains each step in plain words. It does not write the app's code for you, so the quickest way to a working app is a ready-made one. On a phone now? Make your plan, then tap Email it to myself.</span></div>
       </div>
 
       <div class="wizard-body">
@@ -1998,12 +2152,12 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
           <div class="field-sub" id="bld-kind-sub" style="margin-bottom:12px;">An <strong>app</strong> is a page people open and use. An <strong>agent</strong> is a page with a question box plus a small server that answers using AI and pays per answer. Not sure? Start with an app.</div>
           <div class="choice-grid" style="grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:0;">
             <div class="choice-card selected-green" onclick="selectKind(this,'app')" style="text-align:center;">
-              <div class="choice-icon">📱</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-smartphone"></use></svg></div>
               <div class="choice-label" id="bld-kind-app-label">An app</div>
               <div class="choice-sub" id="bld-kind-app-sub">A page people open and use</div>
             </div>
             <div class="choice-card" onclick="selectKind(this,'agent')" style="text-align:center;">
-              <div class="choice-icon">🤖</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-bot"></use></svg></div>
               <div class="choice-label" id="bld-kind-agent-label">An AI agent</div>
               <div class="choice-sub" id="bld-kind-agent-sub">Answers people using AI, pays per answer</div>
             </div>
@@ -2017,17 +2171,17 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
           <div class="field-sub" id="bld-agent-sub" style="margin-bottom:12px;">Pick the shape that fits — you can change it later. The first one is the cheapest to run: it only costs when someone actually asks.</div>
           <div class="choice-grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:0;">
             <div class="choice-card selected-green" onclick="selectAgentShape(this,'answer')" style="text-align:left;">
-              <div class="choice-icon">💬</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"></use></svg></div>
               <div class="choice-label">Answer agent</div>
               <div class="choice-sub">A question box. Someone asks, it answers. You pay only per answer (~0.02 LCAI each) — no idle cost. Best place to start.</div>
             </div>
             <div class="choice-card" onclick="selectAgentShape(this,'idea')" style="text-align:left;">
-              <div class="choice-icon">🔁</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-repeat"></use></svg></div>
               <div class="choice-label">Idea agent</div>
               <div class="choice-sub">Runs on its own — generating ideas or chatting with itself. Costs ~0.02 LCAI every turn, even when nobody is watching.</div>
             </div>
             <div class="choice-card" onclick="selectAgentShape(this,'watcher')" style="text-align:left;">
-              <div class="choice-icon">👁️</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-eye"></use></svg></div>
               <div class="choice-label">Watcher agent</div>
               <div class="choice-sub">Checks something on a schedule — a page, a price, a feed. Free while it just watches; pays AIVM only when it asks the AI to judge or summarize.</div>
             </div>
@@ -2035,7 +2189,7 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
           <input type="hidden" id="bld-agent-shape" value="answer">
           <div id="bld-agent-fork-wrap" style="margin-top:14px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,0.02);">
             <div class="field-sub" style="margin-bottom:10px;">The <strong>Answer agent</strong> is <strong>ready to fork</strong> — download your own copy (a question-box page plus a small server that pays per answer), then deploy it to Railway. The included README walks you through it. Everything runs in your browser; nothing is uploaded.</div>
-            <button type="button" class="btn" id="bld-agent-fork-btn" onclick="window.__forkTemplateId='answeragent';window.__forkTemplateName='Answer agent';openForkModal();" style="width:auto;">📦 Download your copy</button>
+            <button type="button" class="btn btn-primary" id="bld-agent-fork-btn" onclick="window.__forkTemplateId='answeragent';window.__forkTemplateName='Answer agent';openForkModal();" style="width:auto;">📦 Download your copy</button>
           </div>
         </div>
 
@@ -2045,23 +2199,23 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
           <div class="field-sub" id="bld-lane-sub" style="margin-bottom:12px;">Pick a lane and start from a working app you can fork and make your own in minutes — the fastest way to ship something real. Optional: skip it if you already know your idea.</div>
           <div class="choice-grid" id="bld-lane-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-bottom:0;">
             <div class="choice-card" onclick="selectLane(this,'money')" style="text-align:center;">
-              <div class="choice-icon">🚀</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-rocket"></use></svg></div>
               <div class="choice-label" id="bld-lane-money-label">Make money / go viral</div>
             </div>
             <div class="choice-card" onclick="selectLane(this,'business')" style="text-align:center;">
-              <div class="choice-icon">💼</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"></use></svg></div>
               <div class="choice-label" id="bld-lane-business-label">For my business</div>
             </div>
             <div class="choice-card" onclick="selectLane(this,'personal')" style="text-align:center;">
-              <div class="choice-icon">🏠</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-house"></use></svg></div>
               <div class="choice-label" id="bld-lane-personal-label">Just for me</div>
             </div>
             <div class="choice-card" onclick="selectLane(this,'fun')" style="text-align:center;">
-              <div class="choice-icon">🎉</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-party-popper"></use></svg></div>
               <div class="choice-label" id="bld-lane-fun-label">Just for fun</div>
             </div>
             <div class="choice-card" onclick="selectLane(this,'community')" style="text-align:center;">
-              <div class="choice-icon">🤝</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-handshake"></use></svg></div>
               <div class="choice-label" id="bld-lane-community-label">For my community</div>
             </div>
           </div>
@@ -2070,7 +2224,7 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
             <div class="choice-grid" id="bld-template-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-bottom:0;"></div>
             <div id="bld-fork-wrap" style="display:none;margin-top:14px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,0.02);">
               <div class="field-sub" style="margin-bottom:10px;">This one's <strong>ready to fork</strong> — download your own copy, already personalized, that you can deploy to any static host. Everything runs in your browser; nothing is uploaded.</div>
-              <button type="button" class="btn" id="bld-fork-btn" onclick="openForkModal()" style="width:auto;">📦 Download your copy</button>
+              <button type="button" class="btn btn-primary" id="bld-fork-btn" onclick="openForkModal()" style="width:auto;">📦 Download your copy</button>
             </div>
           </div>
           <input type="hidden" id="bld-lane" value="">
@@ -2080,12 +2234,12 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
           <div class="card-title" id="bld-s1-title">What's your situation?</div>
           <div class="choice-grid" id="bld-situation-grid">
             <div class="choice-card" onclick="selectChoice(this,'bld-mode','scratch','selected-green')" style="text-align:center;">
-              <div class="choice-icon">🌱</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-sprout"></use></svg></div>
               <div class="choice-label" id="bld-scratch-label">Starting from scratch</div>
               <div class="choice-sub" id="bld-scratch-sub">I have an idea and want a full plan</div>
             </div>
             <div class="choice-card" onclick="selectChoice(this,'bld-mode','existing','selected-green')" style="text-align:center;">
-              <div class="choice-icon">🔧</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-wrench"></use></svg></div>
               <div class="choice-label" id="bld-existing-label">Already started</div>
               <div class="choice-sub" id="bld-existing-sub">I have code or a partial app — upload/paste it next</div>
             </div>
@@ -2096,17 +2250,17 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
           <div class="field-sub" id="bld-audience-sub" style="margin-bottom:12px;">This helps the AI tailor your plan. Hub listing is never required.</div>
           <div class="choice-grid" style="grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:0;">
             <div class="choice-card" onclick="selectChoice(this,'bld-audience','personal','selected-green')" style="text-align:center;">
-              <div class="choice-icon">🏠</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-house"></use></svg></div>
               <div class="choice-label" id="bld-aud-personal-label">Just for me</div>
               <div class="choice-sub" id="bld-aud-personal-sub">Personal use or learning</div>
             </div>
             <div class="choice-card" onclick="selectChoice(this,'bld-audience','friends','selected-green')" style="text-align:center;">
-              <div class="choice-icon">👥</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg></div>
               <div class="choice-label" id="bld-aud-friends-label">Friends &amp; family</div>
               <div class="choice-sub" id="bld-aud-friends-sub">Share a link with people I know</div>
             </div>
             <div class="choice-card" onclick="selectChoice(this,'bld-audience','hub','selected-green')" style="text-align:center;">
-              <div class="choice-icon">🌐</div>
+              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg></div>
               <div class="choice-label" id="bld-aud-hub-label">Public / hub</div>
               <div class="choice-sub" id="bld-aud-hub-sub">List on the dApp Hub eventually</div>
             </div>
@@ -2136,7 +2290,7 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
           </div>
 
           <!-- Already started: upload / paste what they have -->
-          <div class="card" id="bld-existing-panel" style="display:none;margin-top:12px;border-color:rgba(0,230,118,.35);">
+          <div class="card" id="bld-existing-panel" style="display:none;margin-top:12px;border-color:rgba(var(--brand-rgb),.35);">
             <div class="card-title" id="bld-exist-panel-title">📎 Your starting point — upload or paste what you have</div>
             <p id="bld-exist-panel-sub" style="font-size:14px;color:var(--muted);margin-bottom:14px;line-height:1.5;">Add the code, files, or errors you already have. The AI uses this as the base — not a blank idea.</p>
             <div class="field-group">
@@ -2155,20 +2309,20 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
             </div>
             <div class="field-group" id="bld-exist-help-wrap">
               <label class="field-label" id="bld-exist-help-label">What kind of help do you need?</label>
-              <div class="field-sub" id="bld-exist-help-hint">Tap one, then tap the green button below.</div>
+              <div class="field-sub" id="bld-exist-help-hint">Tap one, then tap the button below.</div>
               <div class="choice-grid bld-exist-help-grid" id="bld-exist-help-grid" role="group" aria-label="Help type">
                 <button type="button" class="choice-card selected-green" data-exist-help="finish" id="bld-exist-help-finish">
-                  <div class="choice-icon">🏁</div>
+                  <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-flag"></use></svg></div>
                   <div class="choice-title" id="bld-exist-finish">Finish It</div>
                   <div class="choice-sub">Help me complete it</div>
                 </button>
                 <button type="button" class="choice-card" data-exist-help="fix" id="bld-exist-help-fix">
-                  <div class="choice-icon">🔧</div>
+                  <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-wrench"></use></svg></div>
                   <div class="choice-title" id="bld-exist-fix">Fix It</div>
                   <div class="choice-sub">Something's broken</div>
                 </button>
                 <button type="button" class="choice-card" data-exist-help="review" id="bld-exist-help-review">
-                  <div class="choice-icon">🔍</div>
+                  <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></div>
                   <div class="choice-title" id="bld-exist-review">Review It</div>
                   <div class="choice-sub">Check for issues</div>
                 </button>
@@ -2186,18 +2340,18 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
         <div class="bld-results-scroll" id="bld-results-scroll">
           <div id="bld-result"></div>
           <div id="bld-start-here" class="start-here-card" style="display:none;">
-            <div class="start-here-title" id="bld-start-title">✅ Your plan is ready — here's how to start (no coding knowledge needed)</div>
+            <div class="start-here-title" id="bld-start-title">Your plan is ready. Here is how to start.</div>
             <ol class="start-here-steps">
               <li><span class="start-here-num">1</span><span id="bld-start-s1">Read your plan above — it's written in plain English.</span></li>
-              <li><span class="start-here-num">2</span><span id="bld-start-s2">Tap the green button below. The AI walks you through the very first step, one thing at a time.</span></li>
+              <li><span class="start-here-num">2</span><span id="bld-start-s2">Tap the Walk Me Through Step 1 button. The AI guides you through the very first step, one thing at a time.</span></li>
               <li><span class="start-here-num">3</span><span id="bld-start-s3">Stuck on anything? Ask in the chat — you never have to figure out code alone.</span></li>
             </ol>
           </div>
           <div id="bld-actions" style="display:none;margin-top:16px;">
             <div class="bld-actions-primary">
               <button class="btn btn-primary green" id="bld-walk-btn" onclick="startBuildWalkthrough()">🚶 Walk Me Through Step 1</button>
-              <button class="btn btn-primary" style="background:var(--purple);color:var(--on-accent);" id="bld-ask-btn" onclick="startBuildAskAnything()">💬 Ask AI Anything</button>
-              <button class="btn btn-primary" style="background:var(--orange);color:#000;" id="bld-save-btn" onclick="saveToProject('buildPlan', getBuildPlanText())">📂 Save to Project</button>
+              <button class="btn btn-primary" style="background:var(--fill);color:var(--on-fill);" id="bld-ask-btn" onclick="startBuildAskAnything()">💬 Ask AI Anything</button>
+              <button class="btn btn-primary" style="background:var(--fill);color:var(--on-fill);" id="bld-save-btn" onclick="saveToProject('buildPlan', getBuildPlanText())">📂 Save to Project</button>
             </div>
             <div class="bld-actions-secondary">
               <button class="btn btn-ghost" id="bld-email-btn" onclick="emailBuildPlan()">📧 Email it to myself (build on PC)</button>
@@ -2250,7 +2404,7 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
               <option value="curious">Just testing</option>
             </select>
           </div>
-          <button class="btn btn-primary" style="background:var(--yellow);color:#000;margin-bottom:0;" id="lc-scan-btn" onclick="runLaunchCheck()">🔍 Scan</button>
+          <button class="btn btn-primary" style="background:var(--fill);color:var(--on-fill);margin-bottom:0;" id="lc-scan-btn" onclick="runLaunchCheck()">🔍 Scan</button>
           <button class="btn btn-ghost" id="lc-rerun-btn" style="display:none;margin-bottom:0;" onclick="runLaunchCheck()">🔄 Rescan</button>
         </div>
         <div class="lc-optional" style="margin-top:6px;">
@@ -2286,27 +2440,27 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
 
       <div class="issue-grid">
         <div class="issue-card" onclick="quickIssue('My AIVM calls are failing with an error about signatures or authentication')">
-          <div class="issue-icon">🔑</div>
+          <div class="issue-icon"><svg class="ico" aria-hidden="true"><use href="#i-key-round"></use></svg></div>
           <div class="issue-title" id="issue-1-title">AIVM Not Working</div>
           <div class="issue-desc" id="issue-1-desc">Getting "invalid signature" or authentication errors when trying to use AI</div>
         </div>
         <div class="issue-card" onclick="quickIssue('My Railway server deployed but my app is returning errors or not responding')">
-          <div class="issue-icon">🚂</div>
+          <div class="issue-icon"><svg class="ico" aria-hidden="true"><use href="#i-train-front"></use></svg></div>
           <div class="issue-title" id="issue-2-title">Railway Server Down</div>
           <div class="issue-desc" id="issue-2-desc">Server deployed but returning errors or not responding</div>
         </div>
         <div class="issue-card" onclick="quickIssue('Users cannot connect their wallet to my app, or the wallet connection is not working')">
-          <div class="issue-icon">👛</div>
+          <div class="issue-icon"><svg class="ico" aria-hidden="true"><use href="#i-wallet"></use></svg></div>
           <div class="issue-title" id="issue-3-title">Wallet Won't Connect</div>
           <div class="issue-desc" id="issue-3-desc">Wallet connection fails or users get an error</div>
         </div>
         <div class="issue-card" onclick="quickIssue('My smart contract deployment failed or I cannot interact with my deployed contract')">
-          <div class="issue-icon">📜</div>
+          <div class="issue-icon"><svg class="ico" aria-hidden="true"><use href="#i-scroll-text"></use></svg></div>
           <div class="issue-title" id="issue-4-title">Smart Contract Issue</div>
           <div class="issue-desc" id="issue-4-desc">Deployment failed or contract calls return errors</div>
         </div>
         <div class="issue-card" onclick="quickIssue('My GitHub Pages site is not updating after I push new code, or the site is returning 404')">
-          <div class="issue-icon">🌐</div>
+          <div class="issue-icon"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg></div>
           <div class="issue-title" id="issue-5-title">GitHub Pages Not Updating</div>
           <div class="issue-desc" id="issue-5-desc">Site not refreshing after push, or showing 404</div>
         </div>
@@ -2321,7 +2475,7 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
           <div class="issue-desc" id="issue-7-desc">LCAI transactions failing or users unable to pay</div>
         </div>
         <div class="issue-card" onclick="showSection('launchcheck')">
-          <div class="issue-icon">🚀</div>
+          <div class="issue-icon"><svg class="ico" aria-hidden="true"><use href="#i-rocket"></use></svg></div>
           <div class="issue-title" id="issue-8-title">Works on My PC Only</div>
           <div class="issue-desc" id="issue-8-desc">App works for me but friends get errors — likely localhost backend</div>
         </div>
@@ -2392,7 +2546,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
       </div>
       <button class="btn btn-ghost" id="links-add-account-btn" onclick="showAddAccountForm()" style="margin-top:8px;font-size:13px;">➕ Add Another Account</button>
       <div id="add-account-form" style="display:none;margin-top:16px;">
-        <div class="card" style="border-color:rgba(0,212,255,.2);max-width:480px;">
+        <div class="card" style="border-color:rgba(var(--brand-rgb),.2);max-width:480px;">
           <div class="card-title" id="links-add-account-title">➕ Add Custom Account</div>
           <div class="field-group">
             <label class="field-label" id="links-svc-label">Service Name</label>
@@ -2433,10 +2587,10 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
         <div class="field-group">
           <label class="field-label" id="links-type-label">Type</label>
           <div class="choice-grid" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px;" id="mylink-type-grid">
-            <div class="choice-card selected" onclick="selectMylinkType(this,'live')"><div class="choice-icon">🌐</div><div class="choice-title" id="links-type-live" style="font-size:12px;">Live App</div></div>
-            <div class="choice-card" onclick="selectMylinkType(this,'repo')"><div class="choice-icon">📁</div><div class="choice-title" id="links-type-repo" style="font-size:12px;">GitHub Repo</div></div>
-            <div class="choice-card" onclick="selectMylinkType(this,'server')"><div class="choice-icon">🚂</div><div class="choice-title" id="links-type-server" style="font-size:12px;">Railway</div></div>
-            <div class="choice-card" onclick="selectMylinkType(this,'other')"><div class="choice-icon">🔗</div><div class="choice-title" id="links-type-other" style="font-size:12px;">Other</div></div>
+            <div class="choice-card selected" onclick="selectMylinkType(this,'live')"><div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg></div><div class="choice-title" id="links-type-live" style="font-size:12px;">Live App</div></div>
+            <div class="choice-card" onclick="selectMylinkType(this,'repo')"><div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-folder"></use></svg></div><div class="choice-title" id="links-type-repo" style="font-size:12px;">GitHub Repo</div></div>
+            <div class="choice-card" onclick="selectMylinkType(this,'server')"><div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-train-front"></use></svg></div><div class="choice-title" id="links-type-server" style="font-size:12px;">Railway</div></div>
+            <div class="choice-card" onclick="selectMylinkType(this,'other')"><div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-link"></use></svg></div><div class="choice-title" id="links-type-other" style="font-size:12px;">Other</div></div>
           </div>
           <input type="hidden" id="new-mylink-type" value="live">
         </div>
@@ -2448,12 +2602,12 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
       <p id="links-tools-sub" style="font-size:13px;color:var(--muted);margin-bottom:16px;">Essential tools for builders — blockchain links below are optional advanced.</p>
       <div class="resource-grid">
         <a href="https://github.com" target="_blank" class="resource-card"><div class="resource-icon">🐙</div><div><div class="resource-name" id="res-github-name">GitHub</div><div class="resource-desc" id="res-github-desc">Host your code and app for free</div></div></a>
-        <a href="https://desktop.github.com" target="_blank" class="resource-card"><div class="resource-icon">💻</div><div><div class="resource-name" id="res-ghdesktop-name">GitHub Desktop</div><div class="resource-desc" id="res-ghdesktop-desc">Push code without using a terminal</div></div></a>
-        <a href="https://railway.app" target="_blank" class="resource-card"><div class="resource-icon">🚂</div><div><div class="resource-name" id="res-railway-name">Railway</div><div class="resource-desc" id="res-railway-desc">Host your Python AI server</div></div></a>
-        <a href="https://cloudflare.com" target="_blank" class="resource-card"><div class="resource-icon">☁️</div><div><div class="resource-name" id="res-cloudflare-name">Cloudflare</div><div class="resource-desc" id="res-cloudflare-desc">Domain names and DNS management</div></div></a>
+        <a href="https://desktop.github.com" target="_blank" class="resource-card"><div class="resource-icon"><svg class="ico" aria-hidden="true"><use href="#i-monitor"></use></svg></div><div><div class="resource-name" id="res-ghdesktop-name">GitHub Desktop</div><div class="resource-desc" id="res-ghdesktop-desc">Push code without using a terminal</div></div></a>
+        <a href="https://railway.app" target="_blank" class="resource-card"><div class="resource-icon"><svg class="ico" aria-hidden="true"><use href="#i-train-front"></use></svg></div><div><div class="resource-name" id="res-railway-name">Railway</div><div class="resource-desc" id="res-railway-desc">Host your Python AI server</div></div></a>
+        <a href="https://cloudflare.com" target="_blank" class="resource-card"><div class="resource-icon"><svg class="ico" aria-hidden="true"><use href="#i-cloud"></use></svg></div><div><div class="resource-name" id="res-cloudflare-name">Cloudflare</div><div class="resource-desc" id="res-cloudflare-desc">Domain names and DNS management</div></div></a>
         <a href="https://remix.ethereum.org" target="_blank" class="resource-card"><div class="resource-icon">⚗️</div><div><div class="resource-name" id="res-remix-name">Remix IDE</div><div class="resource-desc" id="res-remix-desc">Deploy smart contracts in your browser</div></div></a>
-        <a href="https://hub.lightchain.ai" target="_blank" class="resource-card"><div class="resource-icon">💡</div><div><div class="resource-name" id="res-hub-name">Lightchain dApp Hub</div><div class="resource-desc" id="res-hub-desc">The official Lightchain app store</div></div></a>
-        <a href="https://discord.gg/lightchain" target="_blank" class="resource-card"><div class="resource-icon">💬</div><div><div class="resource-name" id="res-discord-name">Lightchain Discord</div><div class="resource-desc" id="res-discord-desc">Community support and announcements</div></div></a>
+        <a href="https://hub.lightchain.ai" target="_blank" class="resource-card"><div class="resource-icon"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></div><div><div class="resource-name" id="res-hub-name">Lightchain dApp Hub</div><div class="resource-desc" id="res-hub-desc">The official Lightchain app store</div></div></a>
+        <a href="https://discord.gg/lightchain" target="_blank" class="resource-card"><div class="resource-icon"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"></use></svg></div><div><div class="resource-name" id="res-discord-name">Lightchain Discord</div><div class="resource-desc" id="res-discord-desc">Community support and announcements</div></div></a>
         <a href="https://docs.lightchain.ai" target="_blank" class="resource-card"><div class="resource-icon">📖</div><div><div class="resource-name" id="res-docs-name">Lightchain Docs</div><div class="resource-desc" id="res-docs-desc">Official developer documentation</div></div></a>
         <a href="https://rpc.mainnet.lightchain.ai" target="_blank" class="resource-card"><div class="resource-icon">🔵</div><div><div class="resource-name" id="res-rpc-name">Lightchain RPC</div><div class="resource-desc" id="res-rpc-desc">Chain ID 9200 — mainnet endpoint</div></div></a>
         <a href="https://code.visualstudio.com" target="_blank" class="resource-card"><div class="resource-icon">📝</div><div><div class="resource-name" id="res-vscode-name">VS Code</div><div class="resource-desc" id="res-vscode-desc">Free code editor — best for HTML files</div></div></a>
@@ -2461,11 +2615,11 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
         <a href="https://app.uniswap.org" target="_blank" class="resource-card"><div class="resource-icon">🦄</div><div><div class="resource-name" id="res-uniswap-name">Uniswap</div><div class="resource-desc" id="res-uniswap-desc">Buy/swap LCAI tokens</div></div></a>
         <a href="https://metamask.io" target="_blank" class="resource-card"><div class="resource-icon">🦊</div><div><div class="resource-name" id="res-metamask-name">MetaMask</div><div class="resource-desc" id="res-metamask-desc">Browser wallet extension (desktop)</div></div></a>
         <a href="https://trustwallet.com" target="_blank" class="resource-card"><div class="resource-icon">🔐</div><div><div class="resource-name" id="res-trust-name">Trust Wallet</div><div class="resource-desc" id="res-trust-desc">Mobile wallet (iOS &amp; Android)</div></div></a>
-        <a href="https://etherscan.io" target="_blank" class="resource-card"><div class="resource-icon">🔍</div><div><div class="resource-name" id="res-etherscan-name">Etherscan</div><div class="resource-desc" id="res-etherscan-desc">Look up transactions and contracts</div></div></a>
+        <a href="https://etherscan.io" target="_blank" class="resource-card"><div class="resource-icon"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></div><div><div class="resource-name" id="res-etherscan-name">Etherscan</div><div class="resource-desc" id="res-etherscan-desc">Look up transactions and contracts</div></div></a>
         <a href="https://mainnet.lightscan.app" target="_blank" class="resource-card"><div class="resource-icon">🔭</div><div><div class="resource-name" id="res-explorer-name">Lightchain Explorer</div><div class="resource-desc" id="res-explorer-desc">Browse Lightchain transactions</div></div></a>
         <a href="https://coinbase.com" target="_blank" class="resource-card"><div class="resource-icon">🏦</div><div><div class="resource-name" id="res-coinbase-name">Coinbase</div><div class="resource-desc" id="res-coinbase-desc">Buy ETH to fund your wallet</div></div></a>
         <a href="https://github.com/lightchain-protocol/lcai-chat-v2" target="_blank" class="resource-card"><div class="resource-icon">⚡</div><div><div class="resource-name" id="res-lcaichat-src-name">lcai-chat-v2</div><div class="resource-desc" id="res-lcaichat-src-desc">Official Lightchain chat source (chat.lightchain.ai)</div></div></a>
-        <a href="https://chat.lightchain.ai" target="_blank" class="resource-card"><div class="resource-icon">🤖</div><div><div class="resource-name" id="res-lcaichat-name">Lightchain Chat</div><div class="resource-desc" id="res-lcaichat-desc">Production wallet-native AI chat on mainnet</div></div></a>
+        <a href="https://chat.lightchain.ai" target="_blank" class="resource-card"><div class="resource-icon"><svg class="ico" aria-hidden="true"><use href="#i-bot"></use></svg></div><div><div class="resource-name" id="res-lcaichat-name">Lightchain Chat</div><div class="resource-desc" id="res-lcaichat-desc">Production wallet-native AI chat on mainnet</div></div></a>
       </div>
 
     </section>
@@ -2480,7 +2634,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
 
       <!-- New project form (hidden by default) -->
       <div id="proj-new-form" style="display:none;margin-bottom:24px;">
-        <div class="card" style="border-color:rgba(0,212,255,.3);">
+        <div class="card" style="border-color:rgba(var(--brand-rgb),.3);">
           <div class="card-title" id="proj-new-title">➕ New Project</div>
           <p id="proj-new-save-hint" style="display:none;font-size:14px;color:var(--muted);line-height:1.5;margin-bottom:14px;"></p>
           <div class="field-group">
@@ -2495,15 +2649,15 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
             <label class="field-label" id="proj-status-label">Status</label>
             <div class="choice-grid" style="gap:10px;margin-top:6px;" id="proj-status-grid">
               <div class="choice-card selected" onclick="selectProjStatus(this,'💡 Brainstorming')">
-                <div class="choice-icon">💡</div>
+                <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></div>
                 <div class="choice-title" id="proj-status-brainstorm">Brainstorming</div>
               </div>
               <div class="choice-card" onclick="selectProjStatus(this,'🔨 Building')">
-                <div class="choice-icon">🔨</div>
+                <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-hammer"></use></svg></div>
                 <div class="choice-title" id="proj-status-building">Building</div>
               </div>
               <div class="choice-card" onclick="selectProjStatus(this,'🚀 Launched')">
-                <div class="choice-icon">🚀</div>
+                <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-rocket"></use></svg></div>
                 <div class="choice-title" id="proj-status-launched">Launched</div>
               </div>
             </div>
@@ -2521,13 +2675,13 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
         <div id="proj-count" style="font-size:14px;color:var(--muted);"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn btn-primary" id="proj-new-btn" onclick="showNewProjectForm()">➕ New Project</button>
-          <button class="btn btn-primary" id="proj-import-open-btn" style="background:var(--purple);color:var(--on-accent);" onclick="showImportForm()">📥 Import Project</button>
+          <button class="btn btn-primary" id="proj-import-open-btn" style="background:var(--fill);color:var(--on-fill);" onclick="showImportForm()">📥 Import Project</button>
         </div>
       </div>
 
       <!-- Import project form (hidden by default) -->
       <div id="proj-import-form" style="display:none;margin-bottom:24px;">
-        <div class="card" style="border-color:rgba(168,85,247,.35);">
+        <div class="card" style="border-color:rgba(var(--brand-rgb),.35);">
           <div class="card-title" id="proj-import-title">📥 Import a Project You've Already Started</div>
           <p id="proj-import-sub" style="font-size:14px;color:var(--muted);margin-bottom:16px;">Paste in code or error messages from a project you started somewhere else (with Grok, ChatGPT, or on your own). OrcaAppBuilder's AI will read it and help you finish or fix it.</p>
           <div class="field-group">
@@ -2549,14 +2703,14 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
           <div class="field-group">
             <label class="field-label" id="proj-import-help-label">What kind of help do you need?</label>
             <div class="choice-grid" style="grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px;" id="import-help-grid">
-              <div class="choice-card selected" onclick="selectImportHelp(this,'finish')"><div class="choice-icon">🏁</div><div class="choice-title" id="proj-import-finish">Finish It</div><div class="choice-sub">Help me complete it</div></div>
-              <div class="choice-card" onclick="selectImportHelp(this,'fix')"><div class="choice-icon">🔧</div><div class="choice-title" id="proj-import-fix">Fix It</div><div class="choice-sub">Something's broken</div></div>
-              <div class="choice-card" onclick="selectImportHelp(this,'review')"><div class="choice-icon">🔍</div><div class="choice-title" id="proj-import-review">Review It</div><div class="choice-sub">Check for issues</div></div>
+              <div class="choice-card selected" onclick="selectImportHelp(this,'finish')"><div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-flag"></use></svg></div><div class="choice-title" id="proj-import-finish">Finish It</div><div class="choice-sub">Help me complete it</div></div>
+              <div class="choice-card" onclick="selectImportHelp(this,'fix')"><div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-wrench"></use></svg></div><div class="choice-title" id="proj-import-fix">Fix It</div><div class="choice-sub">Something's broken</div></div>
+              <div class="choice-card" onclick="selectImportHelp(this,'review')"><div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></div><div class="choice-title" id="proj-import-review">Review It</div><div class="choice-sub">Check for issues</div></div>
             </div>
             <input type="hidden" id="import-help-input" value="finish">
           </div>
           <div style="display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;">
-            <button class="btn btn-primary" id="proj-import-btn" style="background:var(--purple);color:var(--on-accent);" onclick="saveImportedProject()">📥 Import &amp; Analyze with AI</button>
+            <button class="btn btn-primary" id="proj-import-btn" style="background:var(--fill);color:var(--on-fill);" onclick="saveImportedProject()">📥 Import &amp; Analyze with AI</button>
             <button class="btn btn-ghost" id="proj-import-cancel" onclick="document.getElementById('proj-import-form').style.display='none'">Cancel</button>
           </div>
           <p id="proj-import-note" style="font-size:12px;color:var(--muted);margin-top:10px;">Paste the whole app. You do not need to find the broken parts. The browser checks the scripts, then the review reads the whole file. A long file is read in parts, in order. The project stays in this browser.</p>
@@ -2565,7 +2719,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
 
       <!-- Empty state -->
       <div id="proj-empty" style="display:none;text-align:center;padding:60px 20px;">
-        <div style="font-size:56px;margin-bottom:16px;">📂</div>
+        <div style="font-size:56px;margin-bottom:16px;"><svg class="ico" aria-hidden="true"><use href="#i-folder-open"></use></svg></div>
         <div id="proj-empty-title" style="font-size:18px;font-weight:800;margin-bottom:10px;">No projects yet</div>
         <div id="proj-empty-sub" style="font-size:14px;color:var(--muted);margin-bottom:24px;">Start a new project to save your ideas and build plans. You can create as many as you like.</div>
         <button class="btn btn-primary" id="proj-empty-btn" onclick="showNewProjectForm()">➕ Start My First Project</button>
@@ -2598,32 +2752,19 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
 </button>
 <nav class="mobile-nav">
   <div class="mobile-nav-items">
-    <button class="mobile-nav-item active" onclick="showSection('home')" id="mnav-home">
-      <span class="mn-icon">🏠</span>Home
-    </button>
-    <button class="mobile-nav-item" onclick="showSection('learn')" id="mnav-learn">
-      <span class="mn-icon">📚</span>Learn
-    </button>
-    <button class="mobile-nav-item" onclick="showSection('brainstorm')" id="mnav-brainstorm">
-      <span class="mn-icon">💡</span>Brainstorm
-    </button>
-    <button class="mobile-nav-item" onclick="showSection('build')" id="mnav-build">
-      <span class="mn-icon">🔨</span>Build
-    </button>
-    <button class="mobile-nav-item" onclick="showSection('troubleshoot')" id="mnav-troubleshoot">
-      <span class="mn-icon">🔧</span>Fix
-    </button>
-    <button class="mobile-nav-item" onclick="showSection('launchcheck')" id="mnav-launchcheck">
-      <span class="mn-icon">🚀</span>Check
-    </button>
-    <button class="mobile-nav-item" onclick="showSection('projects')" id="mnav-projects">
-      <span class="mn-icon">📂</span>Projects
-    </button>
-    <button class="mobile-nav-item" onclick="showSection('links')" id="mnav-links">
-      <span class="mn-icon">🔗</span>Links
-    </button>
+    <button class="mobile-nav-item active" type="button" onclick="showSection('home')" id="mnav-home"><span class="mn-icon"><svg class="ico" aria-hidden="true"><use href="#i-house"></use></svg></span><span id="mnav-home-label">Home</span></button>
+    <button class="mobile-nav-item" type="button" onclick="showSection('build')" id="mnav-build"><span class="mn-icon"><svg class="ico" aria-hidden="true"><use href="#i-hammer"></use></svg></span><span id="mnav-build-label">Build</span></button>
+    <button class="mobile-nav-item" type="button" onclick="showSection('brainstorm')" id="mnav-brainstorm"><span class="mn-icon"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></span><span id="mnav-brainstorm-label">Ideas</span></button>
+    <button class="mobile-nav-item" type="button" onclick="showSection('launchcheck')" id="mnav-launchcheck"><span class="mn-icon"><svg class="ico" aria-hidden="true"><use href="#i-rocket"></use></svg></span><span id="mnav-launchcheck-label">Check</span></button>
+    <button class="mobile-nav-item" type="button" id="mnav-more" aria-expanded="false" aria-controls="more-sheet" onclick="toggleMore(event)"><span class="mn-icon"><svg class="ico" aria-hidden="true"><use href="#i-settings-2"></use></svg></span><span id="mnav-more-label">More</span></button>
   </div>
 </nav>
+<div id="more-sheet">
+  <button class="mobile-nav-item" type="button" onclick="showSection('learn')" id="mnav-learn"><span class="mn-icon"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg></span><span id="mnav-learn-label">Learn</span></button>
+  <button class="mobile-nav-item" type="button" onclick="showSection('troubleshoot')" id="mnav-troubleshoot"><span class="mn-icon"><svg class="ico" aria-hidden="true"><use href="#i-wrench"></use></svg></span><span id="mnav-troubleshoot-label">Fix a problem</span></button>
+  <button class="mobile-nav-item" type="button" onclick="showSection('projects')" id="mnav-projects"><span class="mn-icon"><svg class="ico" aria-hidden="true"><use href="#i-folder-open"></use></svg></span><span id="mnav-projects-label">My projects</span></button>
+  <button class="mobile-nav-item" type="button" onclick="showSection('links')" id="mnav-links"><span class="mn-icon"><svg class="ico" aria-hidden="true"><use href="#i-link"></use></svg></span><span id="mnav-links-label">Links and accounts</span></button>
+</div>
 </div>
 
 <!-- ═══ AI CHAT PANEL ═══ -->
@@ -2697,7 +2838,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
       <p id="terms-s8-body">There is no pay button on this page.</p>
     </div>
     <p id="terms-ack" style="font-size:12px;color:var(--muted);text-align:center;margin-top:16px;">You must acknowledge these terms before using OrcaAppBuilder.</p>
-    <button class="terms-close" id="terms-close-btn" onclick="acceptTerms()" style="background:var(--cyan);color:#000;border-color:var(--cyan);font-size:15px;padding:14px;margin-top:8px;">✅ I Understand &amp; Agree — Enter OrcaAppBuilder</button>
+    <button class="terms-close" id="terms-close-btn" onclick="acceptTerms()" style="background:var(--fill);color:var(--on-fill);border-color:var(--cyan);font-size:15px;padding:14px;margin-top:8px;">✅ I Understand &amp; Agree — Enter OrcaAppBuilder</button>
   </div>
 </div>
 
@@ -2810,7 +2951,128 @@ const SESSION_ID = (typeof crypto !== 'undefined' && crypto.randomUUID)
 // ── SECTION NAVIGATION ──
 const SECTIONS  = ['home','learn','brainstorm','build','launchcheck','troubleshoot','projects','links'];
 
+
+function closeMore() {
+  const sheet = document.getElementById('more-sheet');
+  const btn = document.getElementById('mnav-more');
+  if (sheet) sheet.classList.remove('open');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+function toggleMore(event) {
+  if (event) event.stopPropagation();
+  const sheet = document.getElementById('more-sheet');
+  const btn = document.getElementById('mnav-more');
+  if (!sheet || !btn) return;
+  const open = !sheet.classList.contains('open');
+  sheet.classList.toggle('open', open);
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function (event) {
+  const sheet = document.getElementById('more-sheet');
+  const btn = document.getElementById('mnav-more');
+  if (!sheet || !sheet.classList.contains('open')) return;
+  if (sheet.contains(event.target) || (btn && btn.contains(event.target))) return;
+  closeMore();
+});
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape') closeMore();
+});
+
+function planIsOpen() {
+  const step = document.getElementById('bld-2');
+  return !!(step && step.classList.contains('has-results'));
+}
+function askReplace(go) {
+  const note = document.getElementById('idea-note');
+  if (!note) return;
+  note.textContent = '';
+  note.appendChild(document.createTextNode(t('idea_plan_open') + ' '));
+  const keep = document.createElement('button');
+  keep.type = 'button';
+  keep.className = 'btn btn-ghost';
+  keep.id = 'plan-keep';
+  keep.textContent = t('plan_keep');
+  keep.onclick = function () { note.textContent = ''; showSection('build'); };
+  const start = document.createElement('button');
+  start.type = 'button';
+  start.className = 'btn btn-ghost';
+  start.id = 'plan-new';
+  start.textContent = t('plan_new');
+  start.onclick = function () { note.textContent = ''; go(); };
+  note.appendChild(keep);
+  note.appendChild(document.createTextNode(' '));
+  note.appendChild(start);
+}
+function ideaGo(force) {
+  const box = document.getElementById('idea-box');
+  const note = document.getElementById('idea-note');
+  const raw = box ? box.value : '';
+  if (!raw.trim()) {
+    if (note) note.textContent = t('idea_empty');
+    if (box) box.focus();
+    return;
+  }
+  if (note) note.textContent = '';
+  if (planIsOpen() && !force) { askReplace(function () { ideaGo(true); }); return; }
+  resetBuildWizard();
+  showSection('build');
+  const scratch = document.querySelector('#bld-situation-grid .choice-card');
+  if (scratch) selectChoice(scratch, 'bld-mode', 'scratch', 'selected-green');
+  const friends = document.querySelector("[onclick*=\"bld-audience','friends\"]");
+  if (friends) selectChoice(friends, 'bld-audience', 'friends', 'selected-green');
+  const desc = document.getElementById('bld-description');
+  if (desc) desc.value = raw;
+  persistBuildDraft();
+  bldNext(1);
+}
+function startReadyMade(lane, id) {
+  const go = function () {
+    resetBuildWizard();
+    const laneCard = document.querySelector("#bld-lane-grid [onclick*=\"'" + lane + "'\"]");
+    if (laneCard) selectLane(laneCard, lane);
+    const card = document.querySelector('#bld-template-grid [data-id="' + id + '"]');
+    if (card) selectTemplate(card, lane, id);
+  };
+  if (planIsOpen()) askReplace(go);
+  else go();
+}
+function renderHomeTemplates() {
+  const grid = document.getElementById('home-tpls');
+  if (!grid || typeof BUILD_LANES === 'undefined') return;
+  const tiles = [
+    ['business', 'orcalearn', 'graduation-cap', 'tpl_orcalearn'],
+    ['personal', 'lightweather', 'cloud', 'tpl_lightweather'],
+    ['personal', 'orcamail', 'send', 'tpl_orcamail'],
+    ['business', 'orcaguard', 'shield', 'tpl_orcaguard'],
+    ['personal', 'myice', 'smartphone', 'tpl_myice'],
+    ['fun', 'lightjury', 'users', 'tpl_lightjury']
+  ];
+  grid.textContent = '';
+  tiles.forEach(function (tile) {
+    const lane = tile[0], id = tile[1], icon = tile[2], key = tile[3];
+    const found = (BUILD_LANES[lane] && BUILD_LANES[lane].templates || []).find(function (item) { return item.id === id; });
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'tpl';
+    const mark = document.createElement('span');
+    mark.className = 'tpl-i';
+    mark.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-' + icon + '"></use></svg>';
+    const words = document.createElement('span');
+    const name = document.createElement('b');
+    name.textContent = t(key);
+    const copy = document.createElement('small');
+    copy.textContent = t('tpl_copy') + (found ? found.name : id);
+    words.appendChild(name);
+    words.appendChild(copy);
+    button.appendChild(mark);
+    button.appendChild(words);
+    button.onclick = function () { startReadyMade(lane, id); };
+    grid.appendChild(button);
+  });
+}
+
 function showSection(name) {
+  if (typeof closeMore === 'function') closeMore();
   SECTIONS.forEach(s => {
     document.getElementById('section-' + s).classList.toggle('active', s === name);
     const nav  = document.getElementById('nav-' + s);
@@ -3118,7 +3380,7 @@ function renderLaneTemplates(lane) {
     label.appendChild(document.createTextNode(tpl.name));
     if (tpl.ready) {
       const mark = document.createElement('span');
-      mark.style.fontSize = '11px';
+      mark.style.fontSize = '12px';
       mark.style.fontWeight = '600';
       mark.style.color = 'var(--green)';
       mark.textContent = ' ✓ ready to fork';
@@ -3188,6 +3450,11 @@ function _forkLabel(ph) {
   if (/WALLET$/.test(ph)) return { label: ph.replace(/^YOUR_/, '').replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase()), hint: 'a wallet address you control' };
   return { label: ph.replace(/^YOUR_/, '').replace(/_/g, ' '), hint: '' };
 }
+async function forkGet(url) {
+  const res = await fetch(url, { cache: 'no-store' });
+  if (!res.ok) throw new Error('missing');
+  return res;
+}
 let _forkCtx = null;
 async function openForkModal() {
   const id = window.__forkTemplateId;
@@ -3202,13 +3469,13 @@ async function openForkModal() {
   modal.style.display = 'flex';
   try {
     const base = FORK_TEMPLATE_BASE + id + '/';
-    const files = await (await fetch(base + 'files.json', { cache: 'no-store' })).json();
+    const files = await (await forkGet(base + 'files.json')).json();
     const texts = {};
     const placeholders = new Set();
     for (const f of files) {
       if (f === 'files.json') continue;
       if (_forkIsTextFile(f)) {
-        const t = await (await fetch(base + f, { cache: 'no-store' })).text();
+        const t = await (await forkGet(base + f)).text();
         texts[f] = t;
         (t.match(/YOUR_[A-Z0-9_]+/g) || []).forEach(p => placeholders.add(p));
         if (t.indexOf('your-domain.example') !== -1) placeholders.add('your-domain.example');
@@ -3242,7 +3509,7 @@ async function openForkModal() {
       row.appendChild(input);
       if (info.hint) {
         const hintEl = document.createElement('div');
-        hintEl.style.cssText = 'font-size:11px;opacity:0.6;margin-top:3px;';
+        hintEl.style.cssText = 'font-size:13px;color:var(--muted);margin-top:3px;';
         hintEl.textContent = info.hint;
         row.appendChild(hintEl);
       }
@@ -3250,7 +3517,7 @@ async function openForkModal() {
     });
     const zipBtn = document.createElement('button');
     zipBtn.type = 'button';
-    zipBtn.className = 'btn';
+    zipBtn.className = 'btn btn-primary';
     zipBtn.setAttribute('data-act', 'fork-zip');
     zipBtn.style.cssText = 'width:100%;margin-top:6px;';
     zipBtn.textContent = '📦 Build & download my copy';
@@ -3260,7 +3527,7 @@ async function openForkModal() {
     statusEl.style.cssText = 'font-size:12px;opacity:0.7;margin-top:10px;text-align:center;';
     body.appendChild(statusEl);
   } catch (e) {
-    body.innerHTML = '<div style="padding:18px 0;color:var(--red,#e05555);">Could not load this template. Please try again.</div>';
+    body.innerHTML = '<div style="padding:18px 0;color:var(--red);">Could not load this template. Please try again.</div>';
   }
 }
 function closeForkModal() {
@@ -3295,7 +3562,7 @@ async function generateForkZip() {
       if (texts[f] !== undefined) {
         zip.file(f, applyVals(texts[f]));
       } else {
-        const buf = await (await fetch(base + f, { cache: 'no-store' })).arrayBuffer();
+        const buf = await (await forkGet(base + f)).arrayBuffer();
         zip.file(f, buf);
       }
     }
@@ -4041,6 +4308,8 @@ function resetBuildWizard() {
   }
   syncBldExistingUI('');
   updateBldNextState();
+  const appCard = document.querySelector("#bld-kind-card .choice-card");
+  if (appCard) selectKind(appCard, 'app');
   clearBuildDraftStorage();
   persistBuildDraft({
     step: 1,
@@ -4547,7 +4816,7 @@ function quickIssue(description) {
   document.getElementById('trouble-input').value = description;
   const urlBox = document.getElementById('trouble-url');
   if (urlBox) urlBox.focus();
-  document.getElementById('trouble-result').innerHTML = `<div class="callout"><span class="callout-icon">🔗</span><div class="callout-body">${escapeHtml(t('msg_need_link'))}</div></div>`;
+  document.getElementById('trouble-result').innerHTML = `<div class="callout"><span class="callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-link"></use></svg></span><div class="callout-body">${escapeHtml(t('msg_need_link'))}</div></div>`;
 }
 
 function troubleshoot() {
@@ -5264,9 +5533,9 @@ function openProject(id) {
     <div class="card" style="margin-top:16px;">
       <div class="card-title">🔄 Update Status</div>
       <div class="choice-grid" style="gap:10px;" id="proj-edit-status-${escHtml(id)}">
-        <div class="choice-card ${p.status==='💡 Brainstorming'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="💡 Brainstorming"><div class="choice-icon">💡</div><div class="choice-title">Brainstorming</div></div>
-        <div class="choice-card ${p.status==='🔨 Building'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="🔨 Building"><div class="choice-icon">🔨</div><div class="choice-title">Building</div></div>
-        <div class="choice-card ${p.status==='🚀 Launched'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="🚀 Launched"><div class="choice-icon">🚀</div><div class="choice-title">Launched</div></div>
+        <div class="choice-card ${p.status==='💡 Brainstorming'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="💡 Brainstorming"><div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></div><div class="choice-title">Brainstorming</div></div>
+        <div class="choice-card ${p.status==='🔨 Building'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="🔨 Building"><div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-hammer"></use></svg></div><div class="choice-title">Building</div></div>
+        <div class="choice-card ${p.status==='🚀 Launched'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="🚀 Launched"><div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-rocket"></use></svg></div><div class="choice-title">Launched</div></div>
       </div>
     </div>
   `;
@@ -5583,10 +5852,10 @@ function openProject(id) {
     <div class="card" style="margin-bottom:16px;">
       <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
         <span>📥 Imported Project</span>
-        <button class="btn btn-primary" style="padding:8px 16px;font-size:13px;background:var(--purple);color:var(--on-accent);" id="ai-review-btn-${escHtml(id)}" data-act="run-review" data-id="${escHtml(id)}">${escHtml(reviewButtonLabel(buildReviewPrompts(p.importedCode || '', p.desc || '', p.importedErrors || '').length))}</button>
+        <button class="btn btn-primary" style="padding:8px 16px;font-size:13px;background:var(--fill);color:var(--on-fill);" id="ai-review-btn-${escHtml(id)}" data-act="run-review" data-id="${escHtml(id)}">${escHtml(reviewButtonLabel(buildReviewPrompts(p.importedCode || '', p.desc || '', p.importedErrors || '').length))}</button>
       </div>
       ${p.desc ? `<p style="font-size:14px;margin-bottom:12px;">${escHtml(p.desc)}</p>` : ''}
-      ${p.importedCode ? `<details style="margin-bottom:10px;"><summary style="cursor:pointer;font-size:13px;color:var(--muted);font-weight:700;">📄 View Pasted Code</summary><pre style="font-family:'Fira Code',monospace;font-size:12px;line-height:1.6;color:#c8d4f0;white-space:pre-wrap;margin-top:10px;padding:12px;background:var(--code-bg);border-radius:8px;overflow-x:auto;">${escHtml(p.importedCode)}</pre></details>` : ''}
+      ${p.importedCode ? `<details style="margin-bottom:10px;"><summary style="cursor:pointer;font-size:13px;color:var(--muted);font-weight:700;">📄 View Pasted Code</summary><pre style="font-family:'Fira Code',monospace;font-size:12px;line-height:1.6;color:var(--code-text);white-space:pre-wrap;margin-top:10px;padding:12px;background:var(--code-bg);border-radius:8px;overflow-x:auto;">${escHtml(p.importedCode)}</pre></details>` : ''}
       ${p.importedErrors ? `<details><summary style="cursor:pointer;font-size:13px;color:var(--muted);font-weight:700;">⚠️ View Error Messages</summary><pre style="font-size:12px;color:var(--red);white-space:pre-wrap;margin-top:10px;padding:12px;background:rgba(255,82,82,.05);border-radius:8px;">${escHtml(p.importedErrors)}</pre></details>` : ''}
       <div id="script-check-${escHtml(id)}" style="margin-top:14px;">${scriptProblemHtml(p.importedCode || '')}</div>
       <div id="ai-review-result-${escHtml(id)}" style="margin-top:14px;">
@@ -5619,9 +5888,9 @@ function openProject(id) {
     <div class="card" style="margin-top:16px;">
       <div class="card-title">🔄 Update Status</div>
       <div class="choice-grid" style="gap:10px;" id="proj-edit-status-${escHtml(id)}">
-        <div class="choice-card ${p.status==='💡 Brainstorming'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="💡 Brainstorming"><div class="choice-icon">💡</div><div class="choice-title">Brainstorming</div></div>
-        <div class="choice-card ${p.status==='🔨 Building'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="🔨 Building"><div class="choice-icon">🔨</div><div class="choice-title">Building</div></div>
-        <div class="choice-card ${p.status==='🚀 Launched'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="🚀 Launched"><div class="choice-icon">🚀</div><div class="choice-title">Launched</div></div>
+        <div class="choice-card ${p.status==='💡 Brainstorming'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="💡 Brainstorming"><div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></div><div class="choice-title">Brainstorming</div></div>
+        <div class="choice-card ${p.status==='🔨 Building'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="🔨 Building"><div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-hammer"></use></svg></div><div class="choice-title">Building</div></div>
+        <div class="choice-card ${p.status==='🚀 Launched'?'selected':''}" data-act="set-status" data-id="${escHtml(id)}" data-status="🚀 Launched"><div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-rocket"></use></svg></div><div class="choice-title">Launched</div></div>
       </div>
     </div>
   `;
@@ -5888,16 +6157,15 @@ document.addEventListener('change', function (event) {
   toggleFixStep(row.getAttribute('data-pb'), row.getAttribute('data-step'), el);
 }, true);
 
+if (typeof renderHomeTemplates === 'function') renderHomeTemplates();
 </script>
-<!-- X HANDLE -->
-<div style="text-align:center;padding:6px 16px 12px;font-size:13px;opacity:0.65;"><a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener" style="color:#9b7fe8;text-decoration:none;font-weight:600;">𝕏 @KeikoDevLCAI</a></div>
 <!-- dev contact footer -->
 <!-- Fork-a-template modal -->
 <div id="fork-modal" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closeForkModal()">
-  <div style="background:var(--card,#161b22);border:1px solid var(--border,#30363d);border-radius:16px;max-width:460px;width:100%;max-height:85vh;overflow:auto;padding:22px;box-shadow:0 8px 40px rgba(0,0,0,.5);">
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;max-width:460px;width:100%;max-height:85vh;overflow:auto;padding:22px;box-shadow:0 8px 40px rgba(0,0,0,.5);">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
       <div id="fork-modal-title" style="font-size:18px;font-weight:700;">Download your copy</div>
-      <button type="button" onclick="closeForkModal()" style="background:none;border:none;color:var(--text,#e6edf3);font-size:22px;cursor:pointer;line-height:1;opacity:.7;">&times;</button>
+      <button type="button" onclick="closeForkModal()" style="background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;line-height:1;opacity:.7;">&times;</button>
     </div>
     <div id="fork-modal-body"></div>
   </div>

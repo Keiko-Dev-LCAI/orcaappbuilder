@@ -61,7 +61,6 @@ window.ORCAAPP_I18N = {
     /* beginner-first UX — English source strings */
     android_download: "📲 Download Android App",
     android_hint: "Download → open file → tap Install. Allow unknown apps if your phone asks.",
-    header_tag: "NO CODING NEEDED",
     health_label: "AI",
     health_online: "AI Online",
     proj_import_cancel: "Cancel",
@@ -69,7 +68,7 @@ window.ORCAAPP_I18N = {
     health_offline: "AI Offline",
     wallet_connect: "🔗 Connect Wallet",
     wallet_connected: "✅ Connected",
-    sidebar_tagline: "Describe your app or agent — get a plan — build it here.",
+    sidebar_tagline: "Describe your idea. Get a plan. Build it step by step.",
     nav_section_start: "Start Here",
     nav_section_build: "Build Your App",
     nav_home_label: "Home",
@@ -89,8 +88,8 @@ window.ORCAAPP_I18N = {
     nav_links_label: "Links & Accounts",
     nav_links_sub: "All your tools in one place",
     sidebar_terms: "📋 Terms & Disclaimer",
-    hero_title: "Build Your App or Agent — No Coding Needed",
-    hero_sub: "Describe what you need, get a step-by-step plan, and walk through it right here. No extra websites to visit first.",
+    hero_title: "Turn your idea into an app, one step at a time",
+    hero_sub: "Type your idea in everyday words. The AI writes your plan, then guides you through it. Want a working app sooner? Start from a ready-made one and make it yours.",
     free_banner_headline: "💚 Free to build & launch — you keep 100% of what you charge",
     free_banner_body: "GitHub Pages hosting, no platform fees. Optional Railway ~$5/mo if your app or agent uses AI.",
     free_stack_gh: "🌐 GitHub Pages",
@@ -98,7 +97,7 @@ window.ORCAAPP_I18N = {
     free_stack_ai: "🤖 AI optional",
     free_stack_domain: "🌍 Custom domain optional",
     mode_learn_title: "Learn the Basics",
-    mode_learn_desc: "Optional deep dive — code hidden by default. Start with Build first.",
+    mode_learn_desc: "Short lessons in plain English. Optional: you can start with Build.",
     mode_brainstorm_title: "Brainstorm an Idea",
     mode_brainstorm_desc: "Tell the AI what interests you — get 3 realistic app or agent ideas.",
     mode_build_title: "Build Your App",
@@ -169,9 +168,9 @@ window.ORCAAPP_I18N = {
     bwiz_save_btn: "📂 Save to Project",
     build_badge: "🔨 BUILD WIZARD",
     build_title: "Build Your App",
-    build_sub: "Describe your idea in plain English. The AI gives you a simple step-by-step plan using tools you already have — no extra websites to visit first.",
-    build_pc_warn_title: "PC Required to Build",
-    build_pc_warn_body: "Setting up GitHub, writing code, and deploying to Railway can't be done from a phone. You'll need a Windows, Mac, or Linux computer for those steps. On a phone now? Plan it right here — then tap Email it to myself under your plan and pick up on your PC. No momentum lost.",
+    build_sub: "Describe your idea in plain English. The AI writes a step-by-step plan and guides you through it.",
+    build_pc_warn_title: "You will need a computer to build",
+    build_pc_warn_body: "Planning works on any phone. To build, you set up a few accounts and copy files on a Windows, Mac or Linux computer. The AI explains each step in plain words. It does not write the app's code for you, so the quickest way to a working app is a ready-made one. On a phone now? Make your plan, then tap Email it to myself.",
     bld_audience_title: "Who is this app for?",
     bld_audience_sub: "This helps the AI tailor your plan. Hub listing is never required.",
     bld_aud_personal_label: "Just for me",
@@ -181,9 +180,9 @@ window.ORCAAPP_I18N = {
     bld_aud_hub_label: "Public / hub",
     bld_aud_hub_sub: "List on the dApp Hub eventually",
     bld_walk_btn: "🚶 Walk Me Through Step 1",
-    bld_start_title: "✅ Your plan is ready — here's how to start (no coding knowledge needed)",
+    bld_start_title: "Your plan is ready. Here is how to start.",
     bld_start_s1: "Read your plan above — it's written in plain English.",
-    bld_start_s2: "Tap the green button below. The AI walks you through the very first step, one thing at a time.",
+    bld_start_s2: "Tap the Walk Me Through Step 1 button. The AI guides you through the very first step, one thing at a time.",
     bld_start_s3: "Stuck on anything? Ask in the chat — you never have to figure out code alone.",
     learn_beginner_title: "👋 New here? You don't need to read code.",
     learn_beginner_body: "Start with Build to describe your idea, then tap Walk Me Through Step 1. This guide is optional — code is hidden until you choose to show it.",
@@ -385,11 +384,11 @@ window.ORCAAPP_I18N = {
     proj_import_open_btn: "📥 Import Project",
     mnav_home: "Home",
     mnav_learn: "Learn",
-    mnav_brainstorm: "Brainstorm",
+    mnav_brainstorm: "Ideas",
     mnav_build: "Build",
-    mnav_troubleshoot: "Fix",
-    mnav_projects: "Projects",
-    mnav_links: "Links",
+    mnav_troubleshoot: "Fix a problem",
+    mnav_projects: "My projects",
+    mnav_links: "Links and accounts",
     ai_fab_text: "Ask OrcaAppBuilder AI",
     ai_panel_title: "OrcaAppBuilder AI",
     ai_panel_powered: "Asking here is free.",
@@ -466,7 +465,34 @@ window.ORCAAPP_I18N = {
     dyn_mylink_need_both: "Please enter both a name and a URL.",
     dyn_confirm_remove_link: "Remove this link?",
     dyn_wallet_connect_err: "Could not connect wallet: {err}",
+  
+    hero_kicker: "Free plan. No account, no wallet.",
+    idea_label: "What do you want to build?",
+    idea_placeholder: "Example: A page where my customers can book a dog grooming time and I see the list for the day.",
+    idea_go: "Get my free plan",
+    idea_need: "I need an idea",
+    idea_cost: "Planning is free. A simple page is free to host on GitHub Pages. An app that needs its own server costs about $5 a month.",
+    idea_empty: "Type a few words about your idea first.",
+    idea_plan_open: "You already have a plan open. Starting something new clears it from this page.",
+    plan_keep: "Open my plan",
+    plan_new: "Start new",
+    tpl_heading: "Or start from a ready-made app",
+    tpl_sub: "Download a copy, put your name on it, and host it yourself.",
+    tpl_copy: "Copy of ",
+    tpl_orcalearn: "AI tutor and courses",
+    tpl_lightweather: "Weather",
+    tpl_orcamail: "Wallet messages",
+    tpl_orcaguard: "Community security",
+    tpl_myice: "Emergency card",
+    tpl_lightjury: "AI jury",
+    footer_built: "Built on",
+    footer_note: "A community app. Not run by Lightchain.",
+    footer_x: "𝕏 @KeikoDevLCAI",
+    footer_apps: "Other Orca dApps",
+    footer_terms: "Terms & Disclaimer",
+    mnav_more: "More",
   },
+
   es: {
     android_download: "📲 Descargar app Android",
     android_hint: "Descargar → abrir archivo → tocar Instalar. Permite apps desconocidas si tu teléfono lo pide.",
@@ -3011,7 +3037,6 @@ window.applyI18n = function() {
   const setPh = function(id, key) { const el = document.getElementById(id); if (el) el.placeholder = t(key); };
   const setHTML = function(id, key, vars) { const el = document.getElementById(id); if (el) el.innerHTML = t(key, vars); };
 
-  set('header-tag', 'header_tag');
   set('sidebar-tagline', 'sidebar_tagline');
   set('nav-section-start', 'nav_section_start');
   set('nav-section-build', 'nav_section_build');
@@ -3026,6 +3051,15 @@ window.applyI18n = function() {
   set('android-download', 'android_download'); set('android-hint', 'android_hint');
   set('sidebar-terms', 'sidebar_terms');
   set('hero-title', 'hero_title'); set('hero-sub', 'hero_sub');
+  set('hero-kicker', 'hero_kicker');
+  set('idea-label', 'idea_label'); setPh('idea-box', 'idea_placeholder');
+  set('idea-go', 'idea_go'); set('idea-need', 'idea_need'); set('idea-cost', 'idea_cost');
+  set('tpl-heading', 'tpl_heading'); set('tpl-sub', 'tpl_sub');
+  set('header-built', 'footer_built'); set('footer-built', 'footer_built');
+  set('footer-note', 'footer_note'); set('footer-x', 'footer_x');
+  set('footer-apps', 'footer_apps'); set('footer-terms', 'footer_terms');
+  set('mnav-more-label', 'mnav_more');
+  if (typeof renderHomeTemplates === 'function') renderHomeTemplates();
   set('free-banner-headline', 'free_banner_headline'); set('free-banner-body', 'free_banner_body');
   set('free-stack-gh', 'free_stack_gh'); set('free-stack-code', 'free_stack_code');
   set('free-stack-ai', 'free_stack_ai'); set('free-stack-domain', 'free_stack_domain');
@@ -3193,10 +3227,10 @@ window.applyI18n = function() {
   set('proj-empty-title', 'proj_empty_title');
   set('proj-empty-sub', 'proj_empty_sub');
   set('proj-empty-btn', 'proj_empty_btn');
-  set('mnav-home', 'mnav_home'); set('mnav-learn', 'mnav_learn'); set('mnav-brainstorm', 'mnav_brainstorm');
-  set('mnav-build', 'mnav_build'); set('mnav-troubleshoot', 'mnav_troubleshoot');
-  set('mnav-launchcheck', 'mnav_launchcheck');
-  set('mnav-projects', 'mnav_projects'); set('mnav-links', 'mnav_links');
+  set('mnav-home-label', 'mnav_home'); set('mnav-learn-label', 'mnav_learn'); set('mnav-brainstorm-label', 'mnav_brainstorm');
+  set('mnav-build-label', 'mnav_build'); set('mnav-troubleshoot-label', 'mnav_troubleshoot');
+  set('mnav-launchcheck-label', 'mnav_launchcheck');
+  set('mnav-projects-label', 'mnav_projects'); set('mnav-links-label', 'mnav_links');
   set('ai-fab-text', 'ai_fab_text'); set('ai-panel-title', 'ai_panel_title');
   set('ai-panel-powered', 'ai_panel_powered');
   const aiWelcome = document.getElementById('ai-welcome');

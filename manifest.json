@@ -1,11 +1,11 @@
 {
   "name": "OrcaAppBuilder",
   "short_name": "OrcaAppBuilder",
-  "description": "Build dApps on Lightchain AI",
+  "description": "Turn your idea into an app, one step at a time",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0d0f1a",
-  "theme_color": "#9B59D0",
+  "background_color": "#14152C",
+  "theme_color": "#14152C",
   "orientation": "portrait-primary",
   "icons": [
     {
