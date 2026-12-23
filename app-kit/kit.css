@@ -21,6 +21,8 @@ button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px;min-width:0}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+.card:empty{display:none}
+.row>.card{flex:1 1 220px}
 .row+.row,.row+button{margin-top:12px}
 .row>*{min-width:0}
 .row>.grow{flex:1 1 160px}
@@ -43,4 +45,4 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left}
 .kit-veil>.card{max-width:440px;margin:0}
 .kit-foot{color:var(--soft);font-size:16px}
 .kit-foot a{color:inherit}
-@media print{.kit-foot,.kit-say,.no-print,button{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}.new-page{break-before:page}}
+@media print{.kit-foot,.kit-say,.no-print,button{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}.new-page{break-before:page}h1.new-page,.new-page:first-child{break-before:auto}.grid:has(>.new-page),.row:has(>.new-page){display:block}.new-page table{font-size:20px;table-layout:fixed}.new-page td{padding:18px 8px}}

@@ -358,6 +358,18 @@ const AppMaker = (function () {
   function readReview(reply, parts) {
     let list = null;
     try { list = JSON.parse(reply.slice(reply.indexOf('['), reply.lastIndexOf(']') + 1)); } catch (e) { list = null; }
+    if (!Array.isArray(list)) {      // a long answer can stop halfway: keep the lines that are whole
+      list = [];
+      for (let from = reply.indexOf('{'); from >= 0;) {
+        let to = reply.indexOf('}', from);
+        let one = null;
+        for (; to >= 0 && !one; to = reply.indexOf('}', to + 1)) { try { one = JSON.parse(reply.slice(from, to + 1)); from = to; } catch (e) { one = null; } }
+        if (!one) break;
+        list.push(one);
+        from = reply.indexOf('{', from);
+      }
+      if (!list.length) list = null;
+    }
     if (!Array.isArray(list)) return null;
     // Readers copy code with other quote marks, or write a new line as \n. That is still the same code.
     const flat = function (s) { return String(s || '').replace(/\\n/g, '\n').replace(/[\s"'`\\]+/g, ''); };
@@ -396,10 +408,12 @@ const AppMaker = (function () {
           + wrong.map(function (w, i) { return (i + 1) + '. ' + w; }).join('\n')
           + (last.parts.main ? '\n\nWrite the whole page again with every problem repaired. Keep what already works.\n\nYOUR LAST VERSION:\n' + source(last.parts) : ''), 'make', last ? 0 : ANSWERS));
         left--;
-        if (parts.cannot) return best && !best.faults.length ? best : parts;
+        // Told what is missing, the AI may say it cannot be done at all. A page that does nothing of what was asked is no help then.
+        const useless = best && best.asked && best.asked.length && missing(best) === best.asked.length;
+        if (parts.cannot) return best && !best.faults.length && !useless ? best : parts;
         step('try');
         last = { parts: parts, faults: await check(parts, idea), asked: null };
-        if (!last.faults.length && left > 0) {
+        while (!last.faults.length && !last.asked && left > 0) {
           step('compare');
           left--;
           last.asked = readReview(await ask('THE REQUEST:\n' + idea + '\n\nTHE CODE:\n' + source(parts) + ((parts.once || []).length ? '\n\nWHAT HAPPENED WHEN THE PAGE WAS USED:\n' + parts.once.join('\n') : ''), 'makecheck'), parts);
