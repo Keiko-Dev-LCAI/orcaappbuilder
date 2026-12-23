@@ -48,6 +48,9 @@ const AppMaker = (function () {
 
   // A loop that never ends would freeze the visitor's whole tab. For the try-out and the preview, every loop gets a
   // watch that stops it after two seconds without a break. The app a person downloads does not hold this.
+  function parse(code) {
+    try { return window.acorn.parse(code, { ecmaVersion: 'latest' }); } catch (e) { return window.acorn.parse(code, { ecmaVersion: 'latest', sourceType: 'module' }); }
+  }
   function watched(code) {
     const marks = [];
     (function walk(node) {
@@ -58,7 +61,7 @@ const AppMaker = (function () {
         else marks.push([node.body.start, '{__loop();'], [node.body.end, '}']);
       }
       Object.keys(node).forEach(function (k) { if (k !== 'type') walk(node[k]); });
-    })(window.acorn.parse(code, { ecmaVersion: 'latest' }));
+    })(parse(code));
     return marks.sort(function (a, b) { return b[0] - a[0]; }).reduce(function (text, m) { return text.slice(0, m[0]) + m[1] + text.slice(m[0]); }, code);
   }
   const WATCH = 'const __loop=(function(){let from=performance.now(),n=0;setInterval(function(){from=performance.now()},200);return function(){if(++n%500===0&&performance.now()-from>2000)throw new Error("a loop that never ends")}})();';
@@ -73,7 +76,7 @@ const AppMaker = (function () {
       + '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; connect-src ' + (hosts.join(' ') || "'none'") + '; base-uri \'none\'; form-action \'none\'">\n'
       + '<title>' + escapeHtml(parts.title) + '</title>\n<style>\n' + files.css + '</style>\n' + (first ? '<script>' + inScript(first) + '</script>\n' : '')
       + '<script>\n' + inScript(files.js) + '</script>\n</head>\n<body>\n<main>\n' + parts.main + '\n</main>\n'
-      + '<footer class="kit-foot"' + (keeps ? ' data-keeps' : '') + '>' + credits + '</footer>\n<script>\n' + inScript(parts.code) + '\n</script>\n</body>\n</html>\n';
+      + '<footer class="kit-foot"' + (keeps ? ' data-keeps' : '') + '>' + credits + '</footer>\n<script type="module">\n' + inScript(parts.code) + '\n</script>\n</body>\n</html>\n';
   }
 
   // Runs inside the sealed frame, before anything else on the page. Uses the page the way a careful person would.
@@ -87,7 +90,7 @@ const AppMaker = (function () {
       key: function (i) { return Object.keys(store)[i] || null; }, get length() { return Object.keys(store).length; },
     };
     ['localStorage', 'sessionStorage'].forEach(function (n) { Object.defineProperty(window, n, { value: bag }); });
-    const out = { errors: [], blocked: [], popups: [], wide: [], dead: [], pressed: 0, typed: false, markup: false, empty: false, unnamed: 0, lives: 0 };
+    const out = { errors: [], blocked: [], popups: [], wide: [], dead: [], pressed: 0, typed: false, markup: false, empty: false, unnamed: 0, lives: 0, guessed: [] };
     const note = function (list, text) { if (list.length < 6 && !list.includes(text)) list.push(text); };
     let doing = 'opening the page';
     addEventListener('error', function (e) { note(out.errors, (e.message || 'error') + ' while ' + doing); });
@@ -112,6 +115,9 @@ const AppMaker = (function () {
     window.fetch = async function (url) {
       out.lives++;
       const u = String(url);
+      // Nobody has typed anything yet, so whatever is looked up now was made up by the page.
+      const wanted = doing === 'opening the page' && /[?&](?:name|q|titles|search|gsrsearch)=([^&]+)|\/summary\/([^?]+)/.exec(u);
+      if (wanted) note(out.guessed, decodeURIComponent((wanted[1] || wanted[2]).replace(/\+/g, ' ')));
       await new Promise(function (r) { setTimeout(r, 5); });
       if (offline) throw new TypeError('Failed to fetch');
       const say = function (body) { return new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } }); };
@@ -179,7 +185,7 @@ const AppMaker = (function () {
       const main = document.querySelector(ROOT);
       out.empty = main.innerText.trim().length < 20;
       out.shown = main.innerText + ' ' + fields().map(function (n) { return n.value; }).join(' ');
-      out.unnamed = fields().filter(function (n) { return !n.labels.length && !n.getAttribute('aria-label') && !n.getAttribute('aria-labelledby'); }).length;
+      out.unnamed = fields().filter(function (n) { return !Array.from(n.labels).some(function (l) { return l.textContent.trim(); }) && !n.getAttribute('aria-label') && !n.getAttribute('aria-labelledby'); }).length;
       measure();
       const works = new Map();
       const growers = new Set();
@@ -292,11 +298,11 @@ const AppMaker = (function () {
   }
 
   // Everything that can be found out by using the page. Each fault is one sentence for the AI, and stops the hand-over.
-  async function check(parts) {
+  async function check(parts, idea) {
     if (!parts.main) return parts.problems;
     const faults = parts.problems.slice();
     await loadAcorn();
-    findScriptProblems('<script>' + parts.code + '<\/script>').forEach(function (p) { faults.push('The script has a typing mistake. ' + p.where + ': ' + p.detail); });
+    findScriptProblems('<script type="module">' + parts.code + '<\/script>').forEach(function (p) { faults.push('The script has a typing mistake. ' + p.where + ': ' + p.detail); });
     if (/\bkit\s*\.\s*load\s*\(/.test(parts.code) && !/\bkit\s*\.\s*save\s*\(/.test(parts.code)) faults.push('Entries are loaded but never saved. Call kit.save after every change.');
     if (faults.length) return faults;
     const files = await kit();
@@ -309,6 +315,9 @@ const AppMaker = (function () {
     if (one.wide.length) faults.push('Too wide for a phone: ' + one.wide.join(', ') + '. Use class row or grid, or put a table inside a div with class table.');
     if (one.dead.length) faults.push('Nothing happens after pressing: ' + one.dead.join(', ') + '.');
     if (one.markup) faults.push('What a person types is read as page code. Use kit.make or textContent.');
+    one.guessed.filter(function (x) { return !String(idea || '').toLowerCase().includes(x.toLowerCase().split(/[\s,_]/)[0]); }).forEach(function (x) {
+      faults.push('It looks up "' + x + '" before the person typed anything. Only the person knows what to look up. Let them type it, keep it with kit.save, and look up nothing until then.');
+    });
     if (one.unnamed) faults.push(one.unnamed + ' input(s) have no label.');
     if (!faults.length && Object.keys(one.kept || {}).length) {
       const two = await runOnce(parts, files, one.kept, false);
@@ -342,37 +351,40 @@ const AppMaker = (function () {
   const source = function (parts) { return '<title>' + parts.title + '</title>\n<main>\n' + parts.main + '\n</main>\n<script>\n' + parts.code + '\n<\/script>'; };
 
   // idea -> { cannot } or { parts, faults, asked }. ask(message, mode, answersNeeded) gives the AI's reply. step(n) tells the page how far it is.
+  // One answer writes, one compares. A try with faults goes straight back to be repaired, so no answer is spent on comparing it.
+  const ANSWERS = 4;
   async function make(idea, ask, step) {
-    const tryIt = async function (reply) {
-      const parts = read(reply);
-      if (parts.cannot) return parts;
-      step('try');
-      const faults = await check(parts);
-      let asked = null;
-      if (parts.main) {
-        step('compare');
-        asked = readReview(await ask('THE REQUEST:\n' + idea + '\n\nTHE CODE:\n' + source(parts), 'makecheck'), parts);
+    const request = 'THE IDEA:\n---\n' + idea + '\n---';
+    const missing = function (r) { return (r.asked || []).filter(function (x) { return !x.done; }).length; };
+    const better = function (a, b) { return a.faults.length < b.faults.length || (a.faults.length === b.faults.length && missing(a) < missing(b)); };
+    let best = null;
+    let last = null;
+    for (let left = ANSWERS; left > 0;) {
+      step(last ? 'fix' : 'write');
+      const wrong = last && last.faults.concat((last.asked || []).filter(function (x) { return !x.done; }).map(function (x) { return 'Asked for but not right: ' + x.asked + '. ' + x.why; }));
+      let parts;
+      try {
+        parts = read(await ask(!last ? request : request + (last.parts.main ? '\n\nYour last version is below. Someone used it and found these problems:\n' : '\n\nYour last try did not work:\n')
+          + wrong.map(function (w, i) { return (i + 1) + '. ' + w; }).join('\n')
+          + (last.parts.main ? '\n\nWrite the whole page again with every problem repaired. Keep what already works.\n\nYOUR LAST VERSION:\n' + source(last.parts) : ''), 'make', last ? 0 : ANSWERS));
+        left--;
+        if (parts.cannot) return best && !best.faults.length ? best : parts;
+        step('try');
+        last = { parts: parts, faults: await check(parts, idea), asked: null };
+        if (!last.faults.length && left > 0) {
+          step('compare');
+          left--;
+          last.asked = readReview(await ask('THE REQUEST:\n' + idea + '\n\nTHE CODE:\n' + source(parts), 'makecheck'), parts);
+        }
+      } catch (e) {
+        if (best && !best.faults.length) return best;
+        if (last && !last.faults.length) return last;
+        throw e;
       }
-      return { parts: parts, faults: faults, asked: asked };
-    };
-    const missing = function (r) { return (r.asked || []).filter(function (x) { return !x.done; }); };
-    step('write');
-    const first = await tryIt(await ask('THE IDEA:\n---\n' + idea + '\n---', 'make', 4));
-    if (first.cannot || (!first.faults.length && !missing(first).length)) return first;
-    step('fix');
-    const wrong = first.faults.concat(missing(first).map(function (x) { return 'Asked for but not right: ' + x.asked + '. ' + x.why; }));
-    let second;
-    try {
-      second = await tryIt(await ask('THE IDEA:\n---\n' + idea + '\n---\n\n' + (first.parts.main ? 'Your first version is below. Someone used it and found these problems:\n' : 'Your first try did not work:\n')
-        + wrong.map(function (w, i) { return (i + 1) + '. ' + w; }).join('\n')
-        + (first.parts.main ? '\n\nWrite the whole page again with every problem repaired. Keep what already works.\n\nYOUR FIRST VERSION:\n' + source(first.parts) : ''), 'make'));
-    } catch (e) {
-      if (first.faults.length) throw e;
-      return first;
+      if (!best || better(last, best)) best = last;
+      if (!last.faults.length && (!missing(last) || left < 2)) break;   // a repair for something missing has to be compared again
     }
-    if (second.cannot) return first.faults.length ? second : first;
-    const worse = second.faults.length > first.faults.length || (second.faults.length === first.faults.length && missing(second).length > missing(first).length);
-    return worse ? first : second;
+    return best;
   }
 
   // The same app for the preview: it forgets its entries, and a runaway loop cannot freeze this page.

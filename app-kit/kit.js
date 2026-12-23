@@ -36,6 +36,27 @@ const kit = (function () {
   function addDays(day, n) { const d = noon(day); d.setDate(d.getDate() + Number(n)); return text(d); }
   function daysBetween(from, to) { return Math.round((noon(to) - noon(from)) / 864e5); }
   function niceDay(day) { return noon(day).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }); }
+  // Birthdays and other days that come back each year. The day itself counts, so on a birthday the answer is today.
+  function yearsBetween(from, to) {
+    const a = String(from).split('-').map(Number);
+    const b = String(to).split('-').map(Number);
+    return b[0] - a[0] - (b[1] < a[1] || (b[1] === a[1] && b[2] < a[2]) ? 1 : 0);
+  }
+  function nextYearly(day) {
+    const p = String(day).split('-').map(Number);
+    const now = today();
+    const inYear = function (y) { return text(new Date(y, p[1] - 1, p[2], 12)); };
+    const y = Number(now.slice(0, 4));
+    return inYear(y) >= now ? inYear(y) : inYear(y + 1);
+  }
+  // The week starts on the day it starts on where the person lives.
+  function thisWeek(day) {
+    let first = 7;
+    try { const l = new Intl.Locale(navigator.language); first = (l.getWeekInfo ? l.getWeekInfo() : l.weekInfo).firstDay; } catch (e) { first = 7; }
+    const now = today();
+    const start = addDays(now, -((noon(now).getDay() - first + 7) % 7));
+    return day >= start && day < addDays(start, 7);
+  }
   function newDay(fn) {
     const look = function () {
       const last = read('day');
@@ -196,5 +217,5 @@ const kit = (function () {
       make('p', { class: 'row' }, make('button', { type: 'button', class: 'quiet', 'data-kit': '1', onclick: saveCopy }, 'Save a copy'), make('button', { type: 'button', class: 'quiet', 'data-kit': '1', onclick: function () { pick.click(); } }, 'Open a saved copy'), pick));
   });
 
-  return { load, save, today, addDays, daysBetween, niceDay, newDay, make, show, say, ask, money, weather, rates, books, lookUp, quakes };
+  return { load, save, today, addDays, daysBetween, niceDay, thisWeek, nextYearly, yearsBetween, newDay, make, show, say, ask, money, weather, rates, books, lookUp, quakes };
 })();
