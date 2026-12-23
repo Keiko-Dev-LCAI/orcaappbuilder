@@ -3,8 +3,8 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), { spawnSyn
 const root = path.join(__dirname, '..');
 const box = { document: { documentElement: { classList: { add() {} } }, getElementById() { return null; } }, navigator: { userAgent: 'Windows' }, localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} } };
 vm.createContext(box);
-vm.runInContext(fs.readFileSync(path.join(root, 'starter.js'), 'utf8') + ';this.api={readStarter,planWithSteps,fillStarter,BUILD_STEPS};', box);
-const { readStarter, planWithSteps, fillStarter, BUILD_STEPS } = box.api;
+vm.runInContext(fs.readFileSync(path.join(root, 'starter.js'), 'utf8') + ';this.api={readStarter,planWithSteps,fillStarter,BUILD_STEPS,CONNECTIONS};', box);
+const { readStarter, planWithSteps, fillStarter, BUILD_STEPS, CONNECTIONS } = box.api;
 let bad = 0;
 const ok = (what, good) => { if (!good) { bad++; console.log('FAIL ' + what); } };
 const block = 'name: Pool Club\nsentence: Swim times.\npeople add: none\nsample: none\nquestions: When is it open? | Who teaches?\neveryone sees: Open at 9 | Closed on Sunday\nai job: Answer questions about the pool.';
@@ -17,6 +17,15 @@ for (const mark of ['STARTER', '**STARTER**', '## STARTER', '---\nSTARTER']) {
   const plan = planWithSteps(made.plan);
   ok(mark + ' steps once', plan.split(BUILD_STEPS).length === 2 && !plan.includes('[STEPS]'));
 }
+const live = readStarter('P\n\n[STEPS]\n\nSTARTER\nname: Sky\nquestions: What did I note?\nlive facts: Weather\nlive questions: Do I need a coat? | Will it rain?\nnext changes: Show the moon. | Save three towns.', 'weather');
+ok('a ready connection is put in', live.words.live === 'weather' && live.words.liveAsks.length === 2 && live.words.next.length === 2);
+ok('a ready connection needs no extra steps', !planWithSteps(live.plan, live.words).includes('Connect it to the web page'));
+const paged = readStarter('P\n[STEPS]\nSTARTER\nname: Hall\nlive facts: page\nlive questions: none', 'x');
+ok('a page comes after the basic app', planWithSteps(paged.plan, paged.words).indexOf('Connect it to the web page') > planWithSteps(paged.plan, paged.words).indexOf('Put your app online'));
+ok('an unknown connection is none', readStarter('STARTER\nlive facts: stocks\nlive questions: a?', 'x').words.live === '');
+ok('the way on is in every plan', /Keep going, one change at a time/.test(planWithSteps('p', {})));
+const kinds = [...fs.readFileSync(path.join(root, 'starter/main.py'), 'utf8').matchAll(/^    '(\w+)': \(\w+, '/gm)].map(m => m[1]).join();
+ok('the list and the app know the same connections', kinds === CONNECTIONS.map(c => c[0]).filter(Boolean).join());
 const none = readStarter('Only a plan.', 'a page for my choir');
 ok('no block still gives an app', none.words.name && none.words.job && none.plan.includes('Only a plan.'));
 ok('no room still gives steps', planWithSteps(none.plan).includes(BUILD_STEPS));
