@@ -2206,7 +2206,7 @@ git push origin main</pre></div>
             <p id="bld-exist-panel-sub" style="font-size:14px;color:var(--muted);margin-bottom:14px;line-height:1.5;">Add the code, files, or errors you already have. The AI uses this as the base — not a blank idea.</p>
             <div class="field-group">
               <label class="field-label" id="bld-exist-upload-label">Upload files (optional)</label>
-              <div class="field-sub" id="bld-exist-upload-hint">Text files only: .html .js .css .py .sol .json .md .txt .log. The AI can read about 8,000 characters here, roughly 200 lines. For a whole app, use My Projects, then Import: it is read in pieces.</div>
+              <div class="field-sub" id="bld-exist-upload-hint">Text files only: .html .js .css .py .sol .json .md .txt .log. The AI can read about 6,000 characters here, roughly 150 lines. For a whole app, use My Projects, then Import: it is read in pieces.</div>
               <input type="file" id="bld-exist-files" multiple accept=".html,.htm,.js,.mjs,.cjs,.css,.py,.sol,.json,.md,.txt,.log,.ts,.tsx,.jsx,.vue,.toml,.yml,.yaml,.csv,text/*" style="width:100%;margin-top:8px;padding:12px;background:var(--bg3);border:1px dashed var(--border);border-radius:10px;color:var(--text);font-size:14px;cursor:pointer;">
               <div id="bld-exist-file-list" style="font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5;"></div>
             </div>
@@ -3352,11 +3352,45 @@ function buildIsShowing() {
   const sec = document.getElementById('section-build');
   return !!(sec && sec.classList.contains('active'));
 }
-function writePlan(waiting, heading, prompt, idea) {
+// Runs the pages somebody already has, as "Check a file" does, in their own browser. The AI only reads code, and reading
+// misses mistakes, so what was found by running it is shown as it is, and the AI is told to explain it.
+const TRIED_ROOM = 1500;
+async function tryMaterial() {
+  const files = _bldExistUploaded.slice();
+  const pasted = document.getElementById('bld-exist-code').value;
+  if (pasted.trim()) files.push({ name: 'the code you pasted', text: pasted });
+  const last = name => name.split(/[\\/]/).pop().split(/[?#]/)[0].toLowerCase();
+  const pages = files.filter(f => /<(?:!doctype html|html|head|body|script|main|div|h1|form|button|input)\b/i.test(f.text) && !/\.(?:js|mjs|cjs|jsx|ts|tsx|vue|py|sol|json|md|css)$/i.test(f.name)).slice(0, 3);
+  const used = new Set(pages);
+  const parts = [];
+  for (const page of pages) {
+    // Scripts and styles that came along are put into the page, so it runs as it would online.
+    const html = page.text.replace(/<script\b[^>]*\ssrc\s*=\s*["']?([^"'\s>]+)[^>]*>\s*<\/script>|<link\b[^>]*\shref\s*=\s*["']?([^"'\s>]+)[^>]*>/gi, function (all, script, style) {
+      const own = files.find(f => last(f.name) === last(script || style));
+      if (!own) return all;
+      used.add(own);
+      return script ? '<script' + (/type\s*=\s*["']?module/i.test(all) ? ' type="module"' : '') + '>' + own.text.replace(/<\/script/gi, '<\\/script') + '</' + 'script>' : '<style>' + own.text + '</style>';
+    });
+    let got;
+    try { got = await AppMaker.checkFile(html); } catch (e) { used.delete(page); continue; }
+    parts.push('We opened **' + page.name + '** in your browser and pressed every button we could see.'
+      + (got.found.length ? '\n\n' + got.found.map(x => '- ' + x.replace(/<[^>]+>/g, '`$&`')).join('\n') : ' Nothing broke.')
+      + (got.unsure.length ? '\n\nWhat this could not see:\n\n' + got.unsure.map(x => '- ' + x).join('\n') : ''));
+  }
+  const readOnly = files.filter(f => !used.has(f)).map(f => f.name);
+  return {
+    words: (parts.length ? '## What we found by running it\n\n' + parts.join('\n\n') + '\n\n' : '')
+      + '**What can still be missed:** ' + (readOnly.length ? 'the AI only read ' + readOnly.join(', ') + '. Nobody ran ' + (readOnly.length === 1 ? 'it' : 'them') + ', and reading alone misses mistakes. ' : '')
+      + 'We did not check that the answers and numbers your app gives are right. The next part is what the AI thinks from reading, so test your app by hand too.\n\n',
+    forAI: parts.length ? ('\n\n=== FOUND BY RUNNING THE PAGE (these are facts; the reader sees this list too) ===\n' + parts.join('\n')).slice(0, TRIED_ROOM - 260)
+      + '\n=== END ===\nIn "What you have now", explain in plain words what each of these means for a visitor and which line causes it. Fixing them comes first in the three most important things. Do not say the page works if this list says something broke.' : ''
+  };
+}
+function writePlan(waiting, heading, prompt, idea, tryFirst) {
   const run = ++_planRun;
   const resultEl = document.getElementById('bld-result');
   const actionsEl = document.getElementById('bld-actions');
-  _planAgain = function () { writePlan(waiting, heading, prompt, idea); };
+  _planAgain = function () { writePlan(waiting, heading, prompt, idea, tryFirst); };
   showStarter(null);
   setBuildResultsMode(true);
   document.getElementById('bld-start-here').style.display = 'none';
@@ -3364,11 +3398,16 @@ function writePlan(waiting, heading, prompt, idea) {
   resultEl.innerHTML = aiWait(waiting);
   scrollBuildPlanToTop();
   persistBuildDraft({ generating: true, hasResults: true, step: 2 });
-  return callAI(prompt, 'build').then(function (reply) {
+  let tried = { words: '', forAI: '' };
+  return Promise.resolve(tryFirst ? tryMaterial() : tried).then(function (got) {
+    tried = got;
+    if (run !== _planRun) return '';
+    return callAI(prompt + tried.forAI, 'build');
+  }).then(function (reply) {
     if (run !== _planRun) return;
     resultEl.replaceChildren();
     const made = readStarter(reply, idea);
-    placeAnswer(resultEl, heading, planWithSteps(made.plan));
+    placeAnswer(resultEl, heading, tried.words + planWithSteps(made.plan));
     showStarter(made.words);
     actionsEl.style.display = '';
     document.getElementById('bld-start-here').style.display = '';
@@ -3982,12 +4021,13 @@ ${audiencePrompt}
 Write this for someone who has never coded before.${BUILD_PLAN_RULES}`;
   }
 
-  if (prompt.length > AI_MAX_CHARS) {
-    const over = prompt.length - AI_MAX_CHARS;
+  const most = AI_MAX_CHARS - (isExisting && material.hasMaterial ? TRIED_ROOM : 0);
+  if (prompt.length > most) {
+    const over = prompt.length - most;
     fieldNote('bld-description', 'This is ' + over.toLocaleString('en-US') + ' characters too long for the AI to read at once. Send only the part you need help with. To have a whole app read in pieces, use My Projects, then Import.');
     return;
   }
-  writePlan('Building your plan', '🔨 Your Build Plan', prompt, description);
+  writePlan('Building your plan', '🔨 Your Build Plan', prompt, description, isExisting && material.hasMaterial);
 }
 
 // ── LAUNCH CHECK ──
