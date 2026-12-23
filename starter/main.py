@@ -169,10 +169,12 @@ def weather(asked):
 
 
 def rates(asked):
-    base = (re.search(r'[A-Za-z]{3}', asked) or [''])[0].upper()
     names = data_from('https://api.frankfurter.dev/v1/currencies')
-    if base not in names:
-        raise Told('Type a money code of three letters, like USD, EUR or MXN. "' + asked[:30] + '" is not one that this service has.')
+    said = asked.strip().lower()
+    fits = [c for c in names if said == c.lower()] or [c for c in names if said.rstrip('s') in names[c].lower()]
+    if len(fits) != 1:
+        raise Told('Which money do you mean? Type one of these codes: ' + ', '.join('%s (%s)' % (c, names[c]) for c in fits or names))
+    base = fits[0]
     got = data_from('https://api.frankfurter.dev/v1/latest?base=' + base)
     first = ['USD', 'EUR', 'GBP', 'CAD', 'MXN', 'JPY', 'CNY', 'AUD']
     codes = sorted(got['rates'], key=lambda c: (first.index(c) if c in first else 99, c))
@@ -230,7 +232,7 @@ def page(asked):
 # kind: what it does, who gives the facts, their address, what the visitor types
 KINDS = {
     'weather': (weather, 'Weather by Open-Meteo.com', 'https://open-meteo.com/', 'Town'),
-    'rates': (rates, 'Rates by Frankfurter', 'https://frankfurter.dev/', 'Money code, like USD'),
+    'rates': (rates, 'Rates by Frankfurter', 'https://frankfurter.dev/', 'Money, like USD or Mexican peso'),
     'holidays': (holidays, 'Holidays by Nager.Date', 'https://date.nager.at/', 'Country'),
     'quakes': (quakes, 'Earthquakes by USGS', 'https://earthquake.usgs.gov/', ''),
     'books': (books, 'Books by Open Library', 'https://openlibrary.org/', 'Title or writer'),
@@ -474,7 +476,7 @@ if (APP.live) {
   $('look').onsubmit = e => { e.preventDefault(); asked = $('asked').value.trim(); if (!asked) { $('asked').focus(); return; } try { localStorage.setItem(PLACE, asked); } catch (e) {} look(); };
   if (asked || !APP.liveBox) look();
 }
-[...(APP.live ? APP.liveAsks || [] : []), ...APP.asks].slice(0, 5).forEach(text => { const b = document.createElement('button'); b.type = 'button'; b.className = 'quiet'; b.textContent = text; b.onclick = () => { $('question').value = text; send(); }; $('asks').append(b); });
+[...new Set([...(APP.live ? APP.liveAsks || [] : []), ...APP.asks])].slice(0, 5).forEach(text => { const b = document.createElement('button'); b.type = 'button'; b.className = 'quiet'; b.textContent = text; b.onclick = () => { $('question').value = text; send(); }; $('asks').append(b); });
 const wait = ms => new Promise(r => setTimeout(r, ms));
 let busy = false;
 async function send() {
