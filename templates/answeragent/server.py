@@ -15,7 +15,7 @@ Optional environment variables:
 Your key stays in Railway's environment. It is never shown on the page and
 is never written into the downloaded copy.
 """
-import json, os, time, threading
+import json, os, time, threading, socketserver
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse
 
@@ -75,6 +75,9 @@ def _charge():
 
 
 class Handler(BaseHTTPRequestHandler):
+    # A connection that sends nothing is closed instead of holding the server.
+    timeout = 20
+
     def log_message(self, *a):  # keep logs quiet
         pass
 
@@ -136,4 +139,7 @@ if __name__ == "__main__":
     print(f"Answer Agent starting on port {PORT}…")
     print("  AI:", "Lightchain AIVM (connected)" if aivm_client.configured()
           else "NOT CONNECTED — set LIGHTCHAIN_PRIVATE_KEY")
-    HTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
+    class AgentServer(socketserver.ThreadingMixIn, HTTPServer):
+        daemon_threads = True
+        request_queue_size = 128
+    AgentServer(("0.0.0.0", PORT), Handler).serve_forever()

@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(os.path.expanduser('~'), 'pylibs'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from http.server import HTTPServer, BaseHTTPRequestHandler
+import socketserver
 import urllib.request
 import json
 import secrets
@@ -1025,6 +1026,9 @@ def _ungate_ai():
     with _active_lock: _active = max(0, _active - 1)
 
 class Handler(BaseHTTPRequestHandler):
+    # A connection that sends nothing is closed instead of holding the server.
+    timeout = 20
+
 
     def send_json(self, code, obj):
         body = json.dumps(obj).encode()
@@ -1596,10 +1600,16 @@ Infrastructure (routers/factories/multicall) is different from holdable tokens �
             print(f"  [{self.address_string()}] {args[0]}")
 
 
+class ExplainerServer(socketserver.ThreadingMixIn, HTTPServer):
+    """Serve each visitor on their own thread. A silent one cannot stop the rest."""
+    daemon_threads = True
+    request_queue_size = 128
+
+
 if __name__ == '__main__':
     ready = bool(os.environ.get("LIGHTCHAIN_PRIVATE_KEY", "").strip())
     aivm_mode = "AIVM-only (Lightchain)" if AIVM_ONLY else "AIVM with optional local fallback"
-    server = HTTPServer(('0.0.0.0', PORT), Handler)
+    server = ExplainerServer(('0.0.0.0', PORT), Handler)
     print(f"\n  Smart Contract Explainer server")
     print(f"  ─────────────────────────────────")
     print(f"  Local:   http://localhost:{PORT}/")

@@ -9,6 +9,7 @@ Requires LIGHTCHAIN_PRIVATE_KEY env var (a Lightchain wallet YOU fund).
 Run: python3 server.py
 """
 
+import socketserver
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import json, os, threading, time, secrets, base64, uuid as _uuid_mod
 from urllib.parse import urlparse, parse_qs, quote as url_quote
@@ -650,6 +651,9 @@ Begin the lesson plan now:"""
 # ════════════════════════════════════════════════════════════════════════
 
 class Handler(BaseHTTPRequestHandler):
+    # A connection that sends nothing is closed instead of holding the server.
+    timeout = 20
+
 
     # ── Maintenance mode ─────────────────────────────────────────────────────
 
@@ -1088,7 +1092,10 @@ if __name__ == '__main__':
     else:
         print("  AI: UNAVAILABLE — set LIGHTCHAIN_PRIVATE_KEY to enable lesson generation")
 
-    server = HTTPServer(('0.0.0.0', PORT), Handler)
+    class LearnServer(socketserver.ThreadingMixIn, HTTPServer):
+        daemon_threads = True
+        request_queue_size = 128
+    server = LearnServer(('0.0.0.0', PORT), Handler)
     print(f"  Ready: http://localhost:{PORT}")
     try:
         server.serve_forever()
