@@ -331,8 +331,8 @@ def ask(question, items, today, live=''):
     use = models()
     about = ['You are the helper inside an app called ' + APP['name'] + '. ' + APP['intro'], APP['job'],
              'Use short, plain sentences and no tables. It is now ' + today + '.',
-             'Use only the facts below and what the person writes. If the answer is not there, say so. Never make up a date, a price or a name.',
-             'If a wrong answer could hurt somebody, give only what is written down and tell them to check it with a person who knows.']
+             'Answer the question itself in the first sentence, then give the facts behind it. Facts come only from below and from what the person writes. If they are not there, say so. Never make up a date, a price or a name. For everyday advice, like what to wear or bring, use common sense with those facts.',
+             'Never judge if something is safe, allowed or enough when a mistake could hurt somebody, not even with a maybe. Then give only the facts that are written down and tell them who to check with.']
     if APP['shown']:
         about.append('Facts from the owner of the app:\n- ' + '\n- '.join(APP['shown']))
     if APP['item']:
@@ -404,14 +404,14 @@ PAGE = r'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>App</title><link rel="icon" href="data:,">
 <style>
 .top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}.badge{display:inline-flex;align-items:center;gap:8px;font-size:15px;text-decoration:none;min-height:32px}.badge img{height:22px;width:auto}*{box-sizing:border-box}body{margin:0;background:#14152C;color:#fff;font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1100px;margin:0 auto;padding:24px 18px 40px}h1{margin:0 0 6px;font-size:clamp(28px,5vw,42px);line-height:1.15;overflow-wrap:anywhere}
+main{max-width:1760px;margin:0 auto;padding:24px 18px 40px}h1{margin:0 0 6px;font-size:clamp(28px,5vw,42px);line-height:1.15;overflow-wrap:anywhere}
 h2{margin:0 0 10px;font-size:21px}p{margin:0 0 14px}.soft{color:#CCCEEF}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;align-items:start;margin-top:18px}
 .card{background:#1F2145;border:1px solid #3A3D6B;border-radius:14px;padding:18px}.row{display:flex;gap:10px;flex-wrap:wrap}
 label{display:block;font-weight:700;margin-bottom:6px}input,textarea{width:100%;font:inherit;color:#fff;background:#14152C;border:2px solid #5B4BFF;border-radius:10px;padding:12px}
 textarea{min-height:92px;resize:vertical}button,.go{font:inherit;font-weight:700;color:#fff;background:#5B4BFF;border:0;border-radius:10px;padding:12px 18px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-block}
 button.quiet{background:none;border:1px solid #6d70a8;font-weight:600}button:disabled{opacity:.6;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 ul{list-style:none;margin:12px 0 0;padding:0}li{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #3A3D6B;padding:10px 0;overflow-wrap:anywhere}li span{min-width:0}li small{display:block;color:#CCCEEF;font-size:14px}
-#facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px;margin-top:14px}.fact{background:#14152C;border:1px solid #3A3D6B;border-radius:12px;padding:14px;overflow-wrap:anywhere}.fact:first-child:has(.icon){grid-column:1/-1}.fact b{display:block}.fact strong{font-size:30px;line-height:1.2}.fact:first-child:has(.icon) strong{font-size:54px}.icon{font-size:30px;margin-right:8px}#words{max-height:340px;overflow:auto;margin-top:14px;padding-right:8px}#words p{margin:0 0 8px}
+#facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:12px;margin-top:14px}.fact{background:#14152C;border:1px solid #3A3D6B;border-radius:12px;padding:14px;overflow-wrap:anywhere}.fact:first-child:has(.icon){grid-column:1/-1}.fact b{display:block}.fact strong{font-size:30px;line-height:1.2}.fact:first-child:has(.icon) strong{font-size:54px}.icon{font-size:30px;margin-right:8px}#words{max-height:340px;overflow:auto;margin-top:14px;padding-right:8px}#words p{margin:0 0 8px}
 #answer{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:14px}.small{font-size:15px}[hidden]{display:none!important}a{color:#CCCEEF}
 </style></head><body><main>
 <div class="top"><h1 id="name"></h1><a class="badge" href="https://lightchain.ai" target="_blank" rel="noopener">Runs on <img src="https://orcaappbuilder.win/brand/lightchain-logo-on-dark.svg" alt="Lightchain" height="22"></a></div><p class="soft" id="intro"></p><p id="linkline" hidden><a class="go" id="link" target="_blank" rel="noopener"></a></p>
