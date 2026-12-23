@@ -3012,7 +3012,6 @@ window.applyI18n = function() {
   const setHTML = function(id, key, vars) { const el = document.getElementById(id); if (el) el.innerHTML = t(key, vars); };
 
   set('header-tag', 'header_tag');
-  set('wallet-btn', 'wallet_connect');
   set('sidebar-tagline', 'sidebar_tagline');
   set('nav-section-start', 'nav_section_start');
   set('nav-section-build', 'nav_section_build');

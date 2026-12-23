@@ -40,9 +40,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .health-dot.online{background:var(--green);}
 .health-label{font-size:15px;color:var(--muted);}
 /* ── WALLET CONNECT ── */
-.wallet-btn{padding:9px 18px;border-radius:20px;border:1px solid var(--border);background:var(--bg3);color:var(--muted);font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap;}
-.wallet-btn:hover{border-color:var(--cyan);color:var(--cyan);}
-.wallet-btn.connected{border-color:var(--green);color:var(--green);background:rgba(0,230,118,.08);}
+
 /* ── TIP JAR ── */
 .tip-jar{background:var(--card);border:1px solid rgba(0,212,255,.2);border-radius:16px;padding:24px;margin:24px auto 0;max-width:560px;text-align:center;}
 .tip-jar-title{font-size:17px;font-weight:800;margin-bottom:6px;}
@@ -267,8 +265,8 @@ body.build-results-open .wizard-body .wizard-step.active#bld-2{overflow:visible!
 .bld-sticky-hint{flex:1 1 100%;text-align:center;font-size:12px;color:var(--muted);line-height:1.35;}
 .bld-sticky-inner .btn{flex:1 1 auto;min-width:140px;max-width:280px;min-height:48px;touch-action:manipulation;pointer-events:auto;}
 /* When plan sticky is up, tuck AI FAB so it doesn't cover Walk Me Through */
-body.bld-sticky-open .ai-fab{bottom:150px;}
-body.bld-sticky-open.build-results-open .main{padding-bottom:160px!important;}
+body.bld-sticky-open .ai-fab{bottom:calc(var(--sticky-h, 96px) + var(--terms-h, 0px) + 12px);}
+body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h, 96px) + var(--terms-h, 0px) + var(--fab-clear, 70px)) !important;}
 .lc-form-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;flex-shrink:0;}
 .lc-form-row .field-group{flex:1;min-width:200px;margin-bottom:0;}
 .lc-form-row .field-group.narrow{flex:0 0 180px;min-width:140px;}
@@ -327,9 +325,9 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:160px!important;}
 .free-stack-item{background:rgba(0,200,100,.12);border:1px solid rgba(0,200,100,.35);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;color:#00c864;}
 .free-stack-item span{color:var(--muted);font-weight:400;}
 .home-bottom{display:flex;gap:12px;margin-top:4px;align-items:flex-start;justify-content:center;}
-.tip-jar-compact{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;width:200px;flex-shrink:0;text-align:center;display:flex;flex-direction:column;justify-content:center;}
-.tip-jar-compact-title{font-size:13px;font-weight:800;margin-bottom:4px;}
-.tip-jar-compact-sub{font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.3;}
+.tip-jar-compact{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;width:max-content;max-width:100%;flex-shrink:0;text-align:center;display:flex;flex-direction:column;}
+.tip-jar-compact-title{font-size:13px;font-weight:800;margin-bottom:2px;}
+.tip-jar-compact-sub{font-size:12px;color:var(--muted);margin-bottom:0;line-height:1.3;}
 .tip-jar-compact .tip-btns{gap:6px;margin-bottom:8px;}
 .tip-jar-compact .tip-btn{padding:6px 10px;font-size:12px;}
 .tip-jar-compact .tip-custom input{width:70px;padding:5px 8px;font-size:12px;}
@@ -471,6 +469,17 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:160px!important;}
 .pick-option-btn:active{transform:translateY(0);}
 .ai-response-header{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:13px;font-weight:700;color:var(--cyan);}
 .ai-response-body{font-size:17px;line-height:1.8;white-space:pre-wrap;color:var(--text);}
+.ai-response-body.ai-blocks,.ai-msg.bot.ai-blocks{white-space:normal;}
+.ai-blocks p{margin:0 0 8px;}
+.ai-blocks h1,.ai-blocks h2,.ai-blocks h3,.ai-blocks h4,.ai-blocks h5,.ai-blocks h6{font-weight:800;margin:12px 0 6px;line-height:1.35;color:var(--text);}
+.ai-blocks h1{font-size:22px;}
+.ai-blocks h2{font-size:19px;}
+.ai-blocks h3,.ai-blocks h4,.ai-blocks h5,.ai-blocks h6{font-size:17px;}
+.ai-blocks ul,.ai-blocks ol{margin:0 0 8px;padding-left:1.25em;}
+.ai-blocks li{margin:2px 0;}
+.ai-blocks pre{margin:0 0 8px;padding:10px 12px;overflow:auto;background:var(--bg);border:1px solid var(--border);border-radius:8px;white-space:pre-wrap;}
+.ai-blocks code{font-family:ui-monospace,monospace;font-size:.92em;}
+.ai-blocks a{color:var(--cyan);}
 .ai-thinking{display:flex;flex-direction:column;gap:9px;color:var(--muted);font-size:15px;padding:14px 0;}
 .ai-wait-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--text);font-weight:600;}
 .ai-wait-label{font-size:15px;}
@@ -543,7 +552,8 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:160px!important;}
 
 /* ── AI CHAT PANEL ── */
 .ai-fab{position:fixed;bottom:24px;right:24px;height:54px;padding:0 22px 0 14px;border-radius:30px;background:linear-gradient(135deg,var(--cyan2),var(--cyan));border:none;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.28);transition:all .2s;z-index:200;font-family:inherit;}
-body:has(#orca-terms-banner.open) .ai-fab{bottom:84px;}
+body:has(#orca-terms-banner.open) .ai-fab{bottom:calc(var(--terms-h, 56px) + 16px);}
+body.bld-sticky-open:has(#orca-terms-banner.open) .ai-fab{bottom:calc(var(--sticky-h, 96px) + var(--terms-h, 56px) + 12px);}
 body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 .field-note{font-size:13px;color:var(--yellow);margin:6px 0 0;line-height:1.4;}
 .ai-fab:hover{transform:scale(1.05);box-shadow:0 6px 22px rgba(0,0,0,.35);}
@@ -636,6 +646,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   #section-learn .page-header,#section-troubleshoot .page-header,#section-links .page-header,#section-projects .page-header{flex-shrink:0;}
   #section-learn.section.active,#section-troubleshoot.section.active,#section-links.section.active,#section-projects.section.active{overflow-y:auto;overscroll-behavior:contain;}
   #section-build.section.active,#section-brainstorm.section.active{overflow-y:auto;overscroll-behavior:contain;}
+  #section-learn.section.active::after,#section-troubleshoot.section.active::after,#section-links.section.active::after,#section-projects.section.active::after,#section-build.section.active::after,#section-brainstorm.section.active::after{content:'';display:block;height:var(--end-clear, 96px);flex:0 0 auto;}
   #section-build .page-header,#section-brainstorm .page-header,#section-build .callout-compact{flex-shrink:0;}
   .home-dashboard{flex:1;min-height:0;overflow:hidden;}
 }
@@ -647,7 +658,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 @media(max-width:820px){
   html,body{height:auto;overflow:auto;}
   .layout{height:auto;overflow:visible;}
-  .main{margin-left:0;padding:20px 16px 160px;height:auto;overflow:visible;display:block;}
+  .main{margin-left:0;padding:20px 16px calc(var(--nav-h, 64px) + var(--terms-h, 0px) + var(--fab-clear, 74px));height:auto;overflow:visible;display:block;}
   .section.active{display:block;overflow:visible;flex:none;height:auto;}
   .wizard-body{display:block;overflow:visible;}
   .wizard-body .wizard-step.active{display:block;overflow:visible;flex:none;}
@@ -659,7 +670,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   .hero-sub{font-size:14px;}
   .home-bottom{flex-direction:column;}
   .pod-apps{grid-template-columns:repeat(2,1fr);}
-  .tip-jar-compact{width:100%;}
+  .tip-jar-compact{width:max-content;max-width:100%;}
   .upload-callout{flex-direction:column;align-items:flex-start;}
   .mobile-nav{display:block;}
   .header-tag{display:none;}
@@ -667,22 +678,21 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   .header{padding:0 10px;gap:6px;}
   .header-right{gap:6px;}
   .health-label{font-size:11px;line-height:1.15;max-width:38vw;white-space:normal;}
-  .wallet-btn{padding:0;width:40px;height:40px;border-radius:50%;font-size:0;display:flex;align-items:center;justify-content:center;}
-  .wallet-btn::before{content:'🔗';font-size:18px;}
-  .wallet-btn.connected::before{content:'✅';font-size:18px;}
-  .ai-fab{bottom:74px;}
-  .bld-sticky-bar{left:0;right:0;bottom:52px;padding:10px 12px 12px;z-index:160;}
-  body.build-results-open .main{padding-bottom:120px;}
-  body.bld-sticky-open .ai-fab{bottom:168px;}
-  body.bld-sticky-open.build-results-open .main{padding-bottom:190px!important;}
-  .ai-panel{width:calc(100vw - 28px);right:14px;bottom:130px;height:70vh;min-height:300px;}
+  .ai-fab{bottom:calc(var(--nav-h, 64px) + var(--terms-h, 0px) + 12px);}
+  .bld-sticky-bar{left:0;right:0;bottom:calc(var(--nav-h, 64px) + var(--terms-h, 0px));padding:10px 12px 12px;z-index:160;}
+  body.build-results-open .main{padding-bottom:calc(var(--nav-h, 64px) + var(--terms-h, 0px) + var(--fab-clear, 74px));}
+  body.bld-sticky-open .ai-fab{bottom:calc(var(--nav-h, 64px) + var(--terms-h, 0px) + var(--sticky-h, 96px) + 12px);}
+  body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--nav-h, 64px) + var(--terms-h, 0px) + var(--sticky-h, 96px) + var(--fab-clear, 74px)) !important;}
+  .ai-panel{width:calc(100vw - 28px);right:14px;bottom:calc(var(--nav-h, 64px) + var(--terms-h, 0px) + var(--fab-clear, 74px));height:70vh;min-height:300px;}
   .ai-resize-handle{display:none;}
   .choice-grid{grid-template-columns:1fr 1fr;}
   .issue-grid{grid-template-columns:1fr 1fr;}
-  #orca-terms-banner.open{bottom:52px;}
+  #orca-terms-banner.open{bottom:var(--nav-h, 64px);}
   .mobile-nav-item{font-size:10px;padding:8px 1px;}
-  body:has(#orca-terms-banner.open) .main{padding-bottom:220px;}
-  body:has(#orca-terms-banner.open) .ai-fab{bottom:130px;}
+  body:has(#orca-terms-banner.open) .main{padding-bottom:calc(var(--nav-h, 64px) + var(--terms-h, 64px) + var(--fab-clear, 74px));}
+  body:has(#orca-terms-banner.open) .ai-fab{bottom:calc(var(--nav-h, 64px) + var(--terms-h, 64px) + 12px);}
+  body.bld-sticky-open:has(#orca-terms-banner.open) .ai-fab{bottom:calc(var(--nav-h, 64px) + var(--terms-h, 64px) + var(--sticky-h, 96px) + 12px);}
+  body.bld-sticky-open.build-results-open:has(#orca-terms-banner.open) .main{padding-bottom:calc(var(--nav-h, 64px) + var(--terms-h, 64px) + var(--sticky-h, 96px) + var(--fab-clear, 74px)) !important;}
 }
 @media(max-width:480px){
   .choice-grid{grid-template-columns:1fr;}
@@ -703,14 +713,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 <script src="orca-integrations.js"></script>
 <script src="orca-sentry.js" defer></script>
 <script src="orca-sw-register.js?v=11" defer></script>
-<script src="getlcai/ethers-6.13.2.umd.min.js"></script>
 <script src="getlcai/jszip-3.10.1.min.js"></script>
-<script type="module">
-  try {
-    const { EthereumProvider } = await import('./getlcai/walletconnect-ethereum-provider-2.17.3.js');
-    window.WCEthereumProvider = EthereumProvider;
-  } catch(e) { console.warn('WalletConnect unavailable:', e); }
-</script>
 </head>
 <body>
 
@@ -724,7 +727,6 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   <div class="header-right">
     <span class="health-dot" id="health-dot"></span>
     <span class="health-label" id="health-label">Checking the helper…</span>
-    <button class="wallet-btn" id="wallet-btn" onclick="connectWallet()">🔗 Connect Wallet</button>
   </div>
 </header>
 
@@ -2782,6 +2784,8 @@ function buildLanguageGrid(gridId, onSelect) {
     };
     grid.appendChild(b);
   });
+  const section = grid.closest('.lang-section');
+  if (section) section.hidden = offered.length < 2;
 }
 function initLanguagePickers() {
   buildLanguageGrid('langGrid', () => { applyI18n(); paintDemoNote(); });
@@ -2793,12 +2797,6 @@ window.resetDynamicUI = function() {
   if (id === 'section-projects') renderProjects();
   if (id === 'section-links') renderLinks();
   if (typeof checkHealth === 'function') checkHealth();
-  const btn = document.getElementById('wallet-btn');
-  if (btn && btn.classList.contains('connected') && walletAddress) {
-    btn.textContent = t('wallet_connected') + ' ' + walletAddress.slice(0,6) + '…' + walletAddress.slice(-4);
-  } else if (btn && !btn.classList.contains('connected')) {
-    btn.textContent = t('wallet_connect');
-  }
 };
 
 // Session ID — generated once per page load so the AI remembers this conversation
@@ -3418,7 +3416,8 @@ Write this for someone who has never coded before.${BUILD_PLAN_RULES}`;
   persistBuildDraft({ generating: true, hasResults: true, step: 2 });
 
   callAI(prompt, 'build').then(reply => {
-    resultEl.innerHTML = `<div class="ai-response-box"><div class="ai-response-header">🔨 Build Plan — Option ${n}</div><div class="ai-response-body">${escapeHtml(reply)}</div></div>`;
+    resultEl.replaceChildren();
+    placeAnswer(resultEl, '🔨 Build Plan — Option ' + n, reply);
     if (actionsEl) actionsEl.style.display = '';
     showBuildStartHere();
     persistBuildDraft({ generating: false, actionsVisible: true, startHereVisible: true });
@@ -3479,16 +3478,14 @@ After the 3 ideas, recommend which one you think is the best fit for a first-tim
     _lastBrainstormReply = reply;
     resultEl.innerHTML = `
       ${summaryHtml}
-      <div class="ai-response-box">
-        <div class="ai-response-header">🐬 OrcaAppBuilder AI Suggestions</div>
-        <div class="ai-response-body">${escapeHtml(reply)}</div>
-      </div>
-      <p style="margin-top:20px;font-size:14px;color:var(--muted);text-align:center;">Like one of these ideas? Pick it and we\'ll build a full plan for it.</p>
+      <div id="bwiz-answer-slot"></div>
+      <p style="margin-top:20px;font-size:14px;color:var(--muted);text-align:center;">Like one of these ideas? Pick it and we'll build a full plan for it.</p>
       <div class="pick-option-row">
         <button class="pick-option-btn" onclick="pickBrainstormOption(1)">→ Build Option 1</button>
         <button class="pick-option-btn" onclick="pickBrainstormOption(2)">→ Build Option 2</button>
         <button class="pick-option-btn" onclick="pickBrainstormOption(3)">→ Build Option 3</button>
       </div>`;
+    placeAnswer(document.getElementById('bwiz-answer-slot'), '🐬 OrcaAppBuilder AI Suggestions', reply);
     actionsEl.style.display = '';
   }).catch(err => {
     resultEl.innerHTML = `<div class="callout danger"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>No ideas yet</strong> ${escapeHtml(aiErrorText(err))}</div></div>`;
@@ -3792,6 +3789,7 @@ function setBuildStickyBar(show) {
   bar.classList.toggle('visible', visible);
   bar.setAttribute('aria-hidden', visible ? 'false' : 'true');
   document.body.classList.toggle('bld-sticky-open', visible);
+  if (typeof placeChrome === 'function') placeChrome();
   if (visible) {
     // Keep Walk Me Through in the thumb zone above mobile nav
     const hint = document.getElementById('bld-sticky-hint');
@@ -3872,7 +3870,7 @@ function sendCoachMessage(promptForAI, mode, displayText) {
     thinking.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   } catch (e) {}
   callAI(promptForAI, mode || 'build').then(reply => {
-    thinking.textContent = reply;
+    fillAnswer(thinking, reply);
     try {
       thinking.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } catch (e) {}
@@ -4146,7 +4144,8 @@ Write this for someone who has never coded before.${BUILD_PLAN_RULES}`;
   }
 
   callAI(prompt, 'build').then(reply => {
-    resultEl.innerHTML = `<div class="ai-response-box"><div class="ai-response-header">🔨 Your Build Plan</div><div class="ai-response-body">${escapeHtml(reply)}</div></div>`;
+    resultEl.replaceChildren();
+    placeAnswer(resultEl, '🔨 Your Build Plan', reply);
     actionsEl.style.display = '';
     showBuildStartHere();
     revealBuildStickyBar();
@@ -4191,15 +4190,24 @@ function launchVerdictLabel(hint) {
   if (hint.includes('NOT READY')) return '⛔ Not ready to go live';
   if (hint.includes('DID NOT FINISH')) return 'Checked — some checks did not finish';
   if (hint.includes('WARNING')) return '⚠️ Almost ready — fix warnings first';
-  return '✅ Looking good — test from another device';
+  return 'Nothing wrong found in what was checked';
 }
 
 function renderLaunchVerdict(scan) {
   const cls = launchVerdictClass(scan.verdict_hint);
   const profile = scan.app_profile || {};
   const head = (scan.findings || []).find(f => f.headline);
+  const checks = scan.checks || [];
   let html = `<div class="launch-verdict-banner ${cls}">`;
-  html += `<div class="launch-verdict-title">${launchVerdictLabel(scan.verdict_hint)}</div>`;
+  if (checks.length) {
+    const sentences = checks.map(function (c) {
+      var line = String(c.plain || 'Not checked: this part.').trim();
+      if (line && !/[.!?]$/.test(line)) line += '.';
+      return line;
+    });
+    html += '<div class="launch-verdict-body">' + escapeHtml(sentences.join(' ')) + '</div>';
+  }
+  html += '<div class="launch-verdict-title">' + escapeHtml(launchVerdictLabel(scan.verdict_hint)) + '</div>';
   if (head) {
     html += `<div class="launch-verdict-body"><strong>First failure</strong> ${escapeHtml(head.title || '')}<br>${escapeHtml(head.detail || '')}</div>`;
   }
@@ -4207,12 +4215,6 @@ function renderLaunchVerdict(scan) {
     html += `<div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Detected: <strong style="color:var(--text);">${escapeHtml(profile.detected_summary)}</strong></div>`;
   }
   html += `<div class="launch-verdict-body">${escapeHtml(scan.plain_summary || 'Scan complete.')}</div>`;
-  const checks = scan.checks || [];
-  if (checks.length) {
-    html += `<div style="font-size:12px;color:var(--muted);margin-top:8px;">${escapeHtml(t('lc_what_ran'))}: `;
-    html += checks.map(c => escapeHtml(c.plain || 'Not checked: this part')).join('; ');
-    html += '</div>';
-  }
   if (scan._rescan) {
     const r = scan._rescan;
     html += `<div style="font-size:12px;margin-top:8px;">${escapeHtml(t('lc_rescan_cleared'))}: ${r.cleared.length}. ${escapeHtml(t('lc_rescan_remain'))}: ${r.remain.length}.</div>`;
@@ -4530,7 +4532,8 @@ async function runLaunchCheck() {
   aiEl.innerHTML = '<details class="lc-ai-details"><summary>🐬 AI coach loading…</summary><div class="ai-thinking" style="padding:12px;"><span class="ai-wait-label">Working…</span></div></details>';
   try {
     const reply = await callAI(buildLaunchCheckPrompt(scan), 'launchcheck');
-    aiEl.innerHTML = `<details class="lc-ai-details"><summary>🐬 AI coach — tap to read full walkthrough</summary><div class="ai-response-box"><div class="ai-response-body">${escapeHtml(reply)}</div></div></details>`;
+    aiEl.innerHTML = '<details class="lc-ai-details"><summary>🐬 AI coach — tap to read full walkthrough</summary><div class="ai-response-box"><div class="ai-response-body"></div></div></details>';
+    fillAnswer(aiEl.querySelector('.ai-response-body'), reply);
   } catch (e) {
     aiEl.innerHTML = `<details class="lc-ai-details"><summary>🐬 AI coach offline — use Help on each step</summary><p style="padding:12px;font-size:12px;color:var(--muted);">Fix plan above still works.</p></details>`;
   }
@@ -4600,7 +4603,8 @@ ${findingsText || '(no findings)'}
 Tell them the first failure, then the other findings already in the list. Plain English. Do not invent a bug that is not in the list.`;
     try {
       const reply = await callAI(prompt, 'troubleshoot');
-      resultEl.innerHTML = html + `<div class="ai-response-box"><div class="ai-response-header">🔧 What to fix</div><div class="ai-response-body">${escapeHtml(reply)}</div></div>`;
+      resultEl.innerHTML = html + '<div class="ai-response-box"><div class="ai-response-header">🔧 What to fix</div><div class="ai-response-body" id="trouble-answer"></div></div>';
+      fillAnswer(document.getElementById('trouble-answer'), reply);
     } catch (e) {
       resultEl.innerHTML = html + `<div class="callout"><span class="callout-icon">⚠️</span><div class="callout-body">The checker finished. The explanation is unavailable right now. The findings above are the result.</div></div>`;
     }
@@ -4651,7 +4655,7 @@ function sendAiMessage() {
   const thinking = addAiMessage('bot', t('ai_thinking'));
 
   callAI(msg, 'chat').then(reply => {
-    thinking.textContent = reply;
+    fillAnswer(thinking, reply);
   }).catch((err) => {
     thinking.textContent = '⚠️ ' + aiErrorText(err);
   }).finally(() => {
@@ -4766,23 +4770,6 @@ function toggleAiPanelExpand() {
 }
 
 // ── API CALL (polling pattern — avoids Railway 60s timeout) ──
-async function sha256Hex(text) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(buf)).map(function (b) {
-    return b.toString(16).padStart(2, '0');
-  }).join('');
-}
-
-async function signBuilder(mode, message) {
-  if (!walletSigner || !walletAddress) await connectWallet();
-  if (!walletSigner || !walletAddress) throw new Error('Connect your wallet to use the AI.');
-  const wallet = walletAddress.toLowerCase();
-  const extra = await sha256Hex(message);
-  const authMessage = 'OrcaApp|' + mode + '|' + wallet + '|' + Math.floor(Date.now() / 1000) + '|' + extra;
-  const signature = await walletSigner.signMessage(authMessage);
-  return { address: wallet, auth_message: authMessage, signature: signature };
-}
-
 function aiErrorText(err) {
   const msg = (err && err.message) ? String(err.message) : '';
   const code = err && (err.code || (err.error && err.error.code));
@@ -4846,6 +4833,135 @@ function safeHttpUrl(value) {
   return '';
 }
 
+function appendAnswerInline(parent, text) {
+  var re = /\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*([^*\n]+)\*\*|`([^`\n]+)`|(https?:\/\/[^\s<>\]]+)/g;
+  var last = 0;
+  var match;
+  while ((match = re.exec(text))) {
+    if (match.index > last) parent.appendChild(document.createTextNode(text.slice(last, match.index)));
+    if (match[1] != null) {
+      var href = safeHttpUrl(match[2]);
+      if (href) {
+        var link = document.createElement('a');
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = match[1];
+        parent.appendChild(link);
+      } else {
+        parent.appendChild(document.createTextNode(match[0]));
+      }
+    } else if (match[3] != null) {
+      var strong = document.createElement('strong');
+      strong.textContent = match[3];
+      parent.appendChild(strong);
+    } else if (match[4] != null) {
+      var code = document.createElement('code');
+      code.textContent = match[4];
+      parent.appendChild(code);
+    } else if (match[5] != null) {
+      var bare = match[5].replace(/[),.;:]+$/, '');
+      var tail = match[5].slice(bare.length);
+      var bareHref = safeHttpUrl(bare);
+      if (bareHref) {
+        var bareLink = document.createElement('a');
+        bareLink.href = bareHref;
+        bareLink.target = '_blank';
+        bareLink.rel = 'noopener noreferrer';
+        bareLink.textContent = bare;
+        parent.appendChild(bareLink);
+        if (tail) parent.appendChild(document.createTextNode(tail));
+      } else {
+        parent.appendChild(document.createTextNode(match[0]));
+      }
+    }
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+}
+
+function fillAnswer(el, raw) {
+  if (!el) return;
+  el.replaceChildren();
+  el.classList.add('ai-blocks');
+  var lines = String(raw == null ? '' : raw).replace(/\r\n/g, '\n').split('\n');
+  var i = 0;
+  while (i < lines.length) {
+    var line = lines[i];
+    if (line.indexOf('```') === 0) {
+      var buf = [];
+      i += 1;
+      while (i < lines.length && lines[i].indexOf('```') !== 0) {
+        buf.push(lines[i]);
+        i += 1;
+      }
+      if (i < lines.length) i += 1;
+      var pre = document.createElement('pre');
+      var fenced = document.createElement('code');
+      fenced.textContent = buf.join('\n');
+      pre.appendChild(fenced);
+      el.appendChild(pre);
+      continue;
+    }
+    var heading = /^(#{1,6})\s+(.*)$/.exec(line);
+    if (heading) {
+      var h = document.createElement('h' + heading[1].length);
+      appendAnswerInline(h, heading[2]);
+      el.appendChild(h);
+      i += 1;
+      continue;
+    }
+    if (/^[-*•]\s+/.test(line)) {
+      var ul = document.createElement('ul');
+      while (i < lines.length && /^[-*•]\s+/.test(lines[i])) {
+        var item = document.createElement('li');
+        appendAnswerInline(item, lines[i].replace(/^[-*•]\s+/, ''));
+        ul.appendChild(item);
+        i += 1;
+      }
+      el.appendChild(ul);
+      continue;
+    }
+    if (/^\d+\.\s+/.test(line)) {
+      var ol = document.createElement('ol');
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i])) {
+        var numbered = document.createElement('li');
+        appendAnswerInline(numbered, lines[i].replace(/^\d+\.\s+/, ''));
+        ol.appendChild(numbered);
+        i += 1;
+      }
+      el.appendChild(ol);
+      continue;
+    }
+    if (line.trim() === '') {
+      i += 1;
+      continue;
+    }
+    var p = document.createElement('p');
+    appendAnswerInline(p, line);
+    el.appendChild(p);
+    i += 1;
+  }
+}
+
+function placeAnswer(parent, header, text) {
+  if (!parent) return null;
+  var box = document.createElement('div');
+  box.className = 'ai-response-box';
+  if (header) {
+    var title = document.createElement('div');
+    title.className = 'ai-response-header';
+    title.textContent = header;
+    box.appendChild(title);
+  }
+  var body = document.createElement('div');
+  body.className = 'ai-response-body';
+  fillAnswer(body, text);
+  box.appendChild(body);
+  parent.appendChild(box);
+  return body;
+}
+
 // ── TERMS ──
 function openTerms()  { document.getElementById('orca-terms-overlay').classList.add('open'); }
 function closeTerms() { document.getElementById('orca-terms-overlay').classList.remove('open'); }
@@ -4853,13 +4969,36 @@ function acceptTerms() {
   try { localStorage.setItem('orcaappbuilder_terms_accepted','1'); } catch(e){}
   var b = document.getElementById('orca-terms-banner'); if (b) b.classList.remove('open');
   closeTerms();
+  placeChrome();
 }
 function checkTermsOnLoad() {
   var b = document.getElementById('orca-terms-banner');
   try {
     if (!localStorage.getItem('orcaappbuilder_terms_accepted') && b) b.classList.add('open');
   } catch(e) { if (b) b.classList.add('open'); }
+  placeChrome();
 }
+function placeChrome() {
+  var nav = document.querySelector('.mobile-nav');
+  var navShown = !!(nav && window.getComputedStyle(nav).display !== 'none');
+  var navH = navShown ? nav.offsetHeight : 0;
+  var banner = document.getElementById('orca-terms-banner');
+  var termsOpen = !!(banner && banner.classList.contains('open'));
+  var termsH = termsOpen ? banner.offsetHeight : 0;
+  var fab = document.querySelector('.ai-fab');
+  var fabH = fab ? fab.offsetHeight : 54;
+  var fabTop = fab ? fab.getBoundingClientRect().top : (window.innerHeight - 78);
+  var sticky = document.querySelector('.bld-sticky-bar');
+  var stickyOn = !!(sticky && document.body.classList.contains('bld-sticky-open') && window.getComputedStyle(sticky).display !== 'none');
+  var stickyH = stickyOn ? sticky.offsetHeight : 0;
+  var root = document.documentElement;
+  root.style.setProperty('--nav-h', navH + 'px');
+  root.style.setProperty('--terms-h', termsH + 'px');
+  root.style.setProperty('--sticky-h', stickyH + 'px');
+  root.style.setProperty('--fab-clear', (fabH + 16) + 'px');
+  root.style.setProperty('--end-clear', Math.max(0, Math.ceil(window.innerHeight - fabTop) + 8) + 'px');
+}
+window.addEventListener('resize', placeChrome);
 
 // ── HEALTH CHECK ──
 function checkHealth() {
@@ -5082,7 +5221,7 @@ function openProject(id) {
         <span>🤖 AI Brainstorm Result</span>
         <button class="proj-btn proj-btn-edit" data-act="clear-field" data-id="${escHtml(id)}" data-field="brainstormResult" style="font-size:12px;padding:4px 8px;">Clear</button>
       </div>
-      <div style="font-size:14px;line-height:1.8;white-space:pre-wrap;">${escHtml(p.brainstormResult)}</div>
+      <div data-fill="ideas"></div>
     </div>` : ''}
 
     ${p.buildPlan ? `
@@ -5091,7 +5230,7 @@ function openProject(id) {
         <span>🔨 AI Build Plan</span>
         <button class="proj-btn proj-btn-edit" data-act="clear-field" data-id="${escHtml(id)}" data-field="buildPlan" style="font-size:12px;padding:4px 8px;">Clear</button>
       </div>
-      <div style="font-size:14px;line-height:1.8;white-space:pre-wrap;">${escHtml(p.buildPlan)}</div>
+      <div data-fill="plan"></div>
     </div>` : ''}
 
     <div class="card">
@@ -5113,6 +5252,11 @@ function openProject(id) {
       </div>
     </div>
   `;
+  detail.querySelectorAll('[data-fill]').forEach(function (el) {
+    var key = el.getAttribute('data-fill');
+    var value = key === 'ideas' ? p.brainstormResult : key === 'plan' ? p.buildPlan : '';
+    fillAnswer(el, value || '');
+  });
 }
 
 function saveProjNotes(id) {
@@ -5341,7 +5485,7 @@ function buildReviewPrompts(code, desc, errors) {
 
 function reviewButtonLabel(count) {
   const n = count || 1;
-  return 'This uses ' + n + ' free answer' + (n === 1 ? '' : 's');
+  return 'Run AI Review (uses ' + n + ' free answer' + (n === 1 ? '' : 's') + ')';
 }
 
 async function runAiReview(id) {
@@ -5357,16 +5501,14 @@ async function runAiReview(id) {
   const prompts = buildReviewPrompts(p.importedCode || '', p.desc || '', p.importedErrors || '');
   const replies = [];
   try {
-    const freeRes = await fetch(API_BASE + '/api/free', { signal: AbortSignal.timeout(8000) });
+    const freeRes = await fetch(API_BASE + '/api/free?parts=' + encodeURIComponent(String(prompts.length)), { signal: AbortSignal.timeout(8000) });
     const free = await freeRes.json();
-    const left = Number(free.remaining);
-    const visitorLeft = Number(free.visitor_remaining);
-    const appLeft = Number(free.app_remaining);
-    if (!(left >= prompts.length)) {
-      const sentence = appLeft <= visitorLeft
-        ? "Today's free answers are all used up. Please come back tomorrow."
-        : "You've used today's free answers. Please come back tomorrow.";
-      resultEl.innerHTML = '<div class="field-note">' + escapeHtml(free.error || sentence) + '</div>';
+    if (!freeRes.ok) {
+      resultEl.replaceChildren();
+      const note = document.createElement('div');
+      note.className = 'field-note';
+      note.textContent = (free && free.error) ? free.error : "You've used today's free answers. Please come back tomorrow.";
+      resultEl.appendChild(note);
       return;
     }
     for (let i = 0; i < prompts.length; i++) {
@@ -5378,16 +5520,28 @@ async function runAiReview(id) {
       replies.push(prompts.length > 1 ? ('Part ' + (i + 1) + ' of ' + prompts.length + '\n' + reply) : reply);
     }
     const combined = replies.join('\n\n');
-    resultEl.innerHTML = '<div class="ai-response-box"><div class="ai-response-header">Problems found</div><div class="ai-response-body" style="white-space:pre-wrap;">' + escapeHtml(combined) + '</div></div>';
+    resultEl.replaceChildren();
+    placeAnswer(resultEl, 'Problems found', combined);
     const list2 = getProjects();
     const p2 = list2.find(x => x.id === id);
     if (p2) { p2.aiReview = combined; p2.updatedAt = Date.now(); saveProjects(list2); }
   } catch (err) {
-    const soFar = replies.length
-      ? '<div class="ai-response-box"><div class="ai-response-header">Problems found so far</div><div class="ai-response-body" style="white-space:pre-wrap;">' + escapeHtml(replies.join('\n\n')) + '</div></div>'
-      : '';
-    const msg = aiErrorText(err) || 'The AI review did not finish.';
-    resultEl.innerHTML = soFar + '<div class="callout danger"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>AI review stopped</strong> ' + escapeHtml(msg) + '</div></div>';
+    resultEl.replaceChildren();
+    if (replies.length) placeAnswer(resultEl, 'Problems found so far', replies.join('\n\n'));
+    const stopped = document.createElement('div');
+    stopped.className = 'callout danger';
+    const stoppedIcon = document.createElement('span');
+    stoppedIcon.className = 'callout-icon';
+    stoppedIcon.textContent = '⚠️';
+    const stoppedBody = document.createElement('div');
+    stoppedBody.className = 'callout-body';
+    const stoppedTitle = document.createElement('strong');
+    stoppedTitle.textContent = 'AI review stopped';
+    stoppedBody.appendChild(stoppedTitle);
+    stoppedBody.appendChild(document.createTextNode(' ' + (aiErrorText(err) || 'The AI review did not finish.')));
+    stopped.appendChild(stoppedIcon);
+    stopped.appendChild(stoppedBody);
+    resultEl.appendChild(stopped);
   } finally {
     if (btn) btn.disabled = false;
   }
@@ -5418,7 +5572,7 @@ function openProject(id) {
       ${p.importedErrors ? `<details><summary style="cursor:pointer;font-size:13px;color:var(--muted);font-weight:700;">⚠️ View Error Messages</summary><pre style="font-size:12px;color:var(--red);white-space:pre-wrap;margin-top:10px;padding:12px;background:rgba(255,82,82,.05);border-radius:8px;">${escHtml(p.importedErrors)}</pre></details>` : ''}
       <div id="script-check-${escHtml(id)}" style="margin-top:14px;">${scriptProblemHtml(p.importedCode || '')}</div>
       <div id="ai-review-result-${escHtml(id)}" style="margin-top:14px;">
-        ${p.aiReview ? `<div class="ai-response-box"><div class="ai-response-header">🐬 AI Review (saved)</div><div class="ai-response-body">${escapeHtml(p.aiReview)}</div></div>` : ''}
+        ${p.aiReview ? `<div class="ai-response-box"><div class="ai-response-header">🐬 AI Review (saved)</div><div class="ai-response-body" data-fill="review"></div></div>` : ''}
       </div>
     </div>` : '';
 
@@ -5433,8 +5587,8 @@ function openProject(id) {
     </div>
     ${importSection}
     ${p.desc && !p.importedCode ? `<div class="card" style="margin-bottom:16px;"><div class="card-title">💡 Idea</div><p>${escHtml(p.desc)}</p></div>` : ''}
-    ${p.brainstormResult ? `<div class="card" style="margin-bottom:16px;"><div class="card-title" style="display:flex;justify-content:space-between;"><span>🤖 AI Brainstorm Result</span><button class="proj-btn proj-btn-edit" data-act="clear-field" data-id="${escHtml(id)}" data-field="brainstormResult" style="font-size:12px;padding:4px 8px;">Clear</button></div><div style="font-size:14px;line-height:1.8;white-space:pre-wrap;">${escHtml(p.brainstormResult)}</div></div>` : ''}
-    ${p.buildPlan ? `<div class="card" style="margin-bottom:16px;"><div class="card-title" style="display:flex;justify-content:space-between;"><span>🔨 AI Build Plan</span><button class="proj-btn proj-btn-edit" data-act="clear-field" data-id="${escHtml(id)}" data-field="buildPlan" style="font-size:12px;padding:4px 8px;">Clear</button></div><div style="font-size:14px;line-height:1.8;white-space:pre-wrap;">${escHtml(p.buildPlan)}</div></div>` : ''}
+    ${p.brainstormResult ? `<div class="card" style="margin-bottom:16px;"><div class="card-title" style="display:flex;justify-content:space-between;"><span>🤖 AI Brainstorm Result</span><button class="proj-btn proj-btn-edit" data-act="clear-field" data-id="${escHtml(id)}" data-field="brainstormResult" style="font-size:12px;padding:4px 8px;">Clear</button></div><div data-fill="ideas"></div></div>` : ''}
+    ${p.buildPlan ? `<div class="card" style="margin-bottom:16px;"><div class="card-title" style="display:flex;justify-content:space-between;"><span>🔨 AI Build Plan</span><button class="proj-btn proj-btn-edit" data-act="clear-field" data-id="${escHtml(id)}" data-field="buildPlan" style="font-size:12px;padding:4px 8px;">Clear</button></div><div data-fill="plan"></div></div>` : ''}
     <div class="card">
       <div class="card-title">📝 My Notes</div>
       <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Jot down links, decisions, questions, anything you want to remember.</p>
@@ -5453,6 +5607,11 @@ function openProject(id) {
       </div>
     </div>
   `;
+  detail.querySelectorAll('[data-fill]').forEach(function (el) {
+    var key = el.getAttribute('data-fill');
+    var value = key === 'review' ? p.aiReview : key === 'ideas' ? p.brainstormResult : key === 'plan' ? p.buildPlan : '';
+    fillAnswer(el, value || '');
+  });
 }
 
 // ── LINKS & ACCOUNTS ──
@@ -5630,87 +5789,6 @@ showSection = function(name) {
   _showSectionBase(name);
   if (name === 'links') renderLinks();
 };
-
-// ── WALLET CONNECT ──
-const LIGHTCHAIN_CHAIN_ID = '0x23F0'; // 9200 decimal
-const LIGHTCHAIN_PARAMS = {
-  chainId: LIGHTCHAIN_CHAIN_ID,
-  chainName: 'Lightchain AI Mainnet',
-  nativeCurrency: { name: 'LCAI', symbol: 'LCAI', decimals: 18 },
-  rpcUrls: ['https://rpc.mainnet.lightchain.ai'],
-  blockExplorerUrls: ['https://mainnet.lightscan.app']
-};
-let walletProvider = null;
-let walletSigner   = null;
-let walletAddress  = null;
-let _wcProv        = null;
-
-async function connectViaWalletConnect() {
-  if (!window.WCEthereumProvider) { alert('WalletConnect not loaded yet. Try again.'); return; }
-  try {
-    _wcProv = await window.WCEthereumProvider.init({
-      projectId: (window.ORCA_INTEGRATIONS && window.ORCA_INTEGRATIONS.walletConnectProjectId) || '3c6a0da53258912a28923198ddac3333',
-      chains: [9200], optionalChains: [1], showQrModal: true,
-      metadata: { name: 'OrcaApp Builder', description: 'App Builder — no coding needed', url: 'https://orcaappbuilder.win', icons: ['https://orcaappbuilder.win/icon-192.png'] },
-      rpcMap: { 9200: 'https://rpc.mainnet.lightchain.ai' }
-    });
-    await _wcProv.enable();
-    window.ethereum = _wcProv;
-    await doConnect();
-  } catch(e) {
-    if (!e || e.message?.includes('User rejected') || e.message?.includes('rejected') || e.code === 4001) return;
-    alert('WalletConnect failed. Try a different wallet.');
-  }
-}
-
-async function connectWallet() {
-  if (!window.ethereum) {
-    if (window.WCEthereumProvider) { await connectViaWalletConnect(); return; }
-    alert('No wallet detected. Install a browser wallet extension or use WalletConnect.');
-    return;
-  }
-  await doConnect();
-}
-
-async function doConnect() {
-  const btn = document.getElementById('wallet-btn');
-  try {
-    btn.textContent = t('btn_connecting');
-    btn.disabled = true;
-    walletProvider = new ethers.BrowserProvider(window.ethereum);
-    await walletProvider.send('eth_requestAccounts', []);
-    await switchToLightchain();
-    walletSigner  = await walletProvider.getSigner();
-    walletAddress = await walletSigner.getAddress();
-    updateWalletUI(walletAddress);
-  } catch(e) {
-    console.error('Wallet connect error:', e);
-    btn.textContent = t('wallet_connect');
-    btn.disabled = false;
-    if (e.code !== 4001) alert(t('dyn_wallet_connect_err', { err: e.message || e }));
-  }
-}
-
-async function switchToLightchain() {
-  try {
-    await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: LIGHTCHAIN_CHAIN_ID }] });
-  } catch(switchErr) {
-    if (switchErr.code === 4902) {
-      await window.ethereum.request({ method: 'wallet_addEthereumChain', params: [LIGHTCHAIN_PARAMS] });
-    } else {
-      throw switchErr;
-    }
-  }
-}
-
-function updateWalletUI(address) {
-  const btn = document.getElementById('wallet-btn');
-  const short = address.slice(0,6) + '…' + address.slice(-4);
-  btn.textContent = t('wallet_connected') + ' ' + short;
-  btn.classList.add('connected');
-  btn.disabled = false;
-  btn.onclick = null;
-}
 
 // ── TIP JAR ──
 async function sendTip(amountStr) {
