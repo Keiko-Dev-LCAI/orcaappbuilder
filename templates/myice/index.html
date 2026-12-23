@@ -4753,16 +4753,16 @@ async function getLCAIPrice() {
     } catch(e) {}
   }
   try {
-    const r = await fetch('https://api.dexscreener.com/latest/dex/search?q=LCAI');
+    const token = '0x9cA8530CA349c966Fe9ef903Df17a75B8A778927';
+    const r = await fetch('https://api.dexscreener.com/latest/dex/tokens/' + token);
     const d = await r.json();
     for (const pair of (d.pairs||[])) {
-      if ((pair.baseToken?.symbol||'').toUpperCase()==='LCAI') {
-        const p = parseFloat(pair.priceUsd||0);
-        if (p > 0) { _lcaiPrice = p; _lcaiPriceTs = Date.now(); return p; }
-      }
+      if (String(pair.baseToken?.address||'').toLowerCase() !== token.toLowerCase()) continue;
+      const p = parseFloat(pair.priceUsd||0);
+      if (Number.isFinite(p) && p > 0) { _lcaiPrice = p; _lcaiPriceTs = Date.now(); return p; }
     }
   } catch(e) {}
-  return _lcaiPrice || 0.004;
+  return (_lcaiPrice && Number.isFinite(_lcaiPrice) && _lcaiPrice > 0) ? _lcaiPrice : null;
 }
 
 // ── PAYMENT MODAL ────────────────────────────────────────────────

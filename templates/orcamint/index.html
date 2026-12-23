@@ -1322,39 +1322,78 @@ function formatLcaiAmount(n) {
 }
 
 // ── USD PRICING ──
-let LCAI_USD_PRICE = 0.004; // fallback, refreshed on load
+let LCAI_USD_PRICE = null;
+let _lcaiPriceTs = 0;
 const MINT_FEE_USD = 0.50;     // live peg via /api/orcamint/fee (off-contract)
 const COLLECTION_FEE_USD = 1.00; // $1.00 USD
 
+function _finiteUsd(n) {
+  const p = Number(n);
+  return Number.isFinite(p) && p > 0 ? p : null;
+}
+
 async function fetchLcaiPrice() {
-  try {
-    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=lightchain-ai&vs_currencies=usd');
-    const d = await r.json();
-    if (d['lightchain-ai']?.usd > 0) LCAI_USD_PRICE = d['lightchain-ai'].usd;
-  } catch(e) { /* use fallback */ }
+  const age = Date.now() - _lcaiPriceTs;
+  if (_finiteUsd(LCAI_USD_PRICE) && age < 300000) {
+    updateFeeDisplays();
+    return LCAI_USD_PRICE;
+  }
+  let price = null;
+  for (const id of ['lightchain-ai', 'lightchain']) {
+    try {
+      const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=' + id + '&vs_currencies=usd');
+      const d = await r.json();
+      price = _finiteUsd(d[id] && d[id].usd);
+      if (price) break;
+    } catch (e) {}
+  }
+  if (!price) {
+    try {
+      const token = '0x9cA8530CA349c966Fe9ef903Df17a75B8A778927';
+      const r = await fetch('https://api.dexscreener.com/latest/dex/tokens/' + token);
+      const d = await r.json();
+      for (const pair of (d.pairs || [])) {
+        const addr = String(pair.baseToken && pair.baseToken.address || '');
+        if (addr.toLowerCase() !== token.toLowerCase()) continue;
+        price = _finiteUsd(pair.priceUsd);
+        if (price) break;
+      }
+    } catch (e) {}
+  }
+  if (price) {
+    LCAI_USD_PRICE = price;
+    _lcaiPriceTs = Date.now();
+  } else if (!(_finiteUsd(LCAI_USD_PRICE) && age < 3600000)) {
+    LCAI_USD_PRICE = null;
+  }
   updateFeeDisplays();
-  return LCAI_USD_PRICE;
+  return _finiteUsd(LCAI_USD_PRICE);
 }
 
 function usdToLcaiStr(usd) {
-  if (!usd || usd <= 0) return '0';
+  if (!usd || usd <= 0 || !_finiteUsd(LCAI_USD_PRICE)) return '';
   return (usd / LCAI_USD_PRICE).toFixed(4);
 }
 
 function updateFeeDisplays() {
   const lcaiStr = usdToLcaiStr(COLLECTION_FEE_USD);
+  const text = lcaiStr ? ('$1.00 (~' + lcaiStr + ' LCAI)') : 'price not available, try again';
   const el1 = document.getElementById('colFeeDisplay');
   const el2 = document.getElementById('colFeeTotal');
   const el3 = document.getElementById('settingsColFee');
-  if (el1) el1.textContent = '$1.00 (~' + lcaiStr + ' LCAI)';
-  if (el2) el2.textContent = '$1.00 (~' + lcaiStr + ' LCAI)';
-  if (el3) el3.textContent = '$1.00 (~' + lcaiStr + ' LCAI)';
+  if (el1) el1.textContent = text;
+  if (el2) el2.textContent = text;
+  if (el3) el3.textContent = text;
   refreshOmFee();
 }
 
 async function fetchOmFee() {
   const res = await fetch(RELAY_SERVER + '/api/orcamint/fee');
-  if (!res.ok) throw new Error('Fee service unavailable');
+  if (!res.ok) {
+    let msg = 'price not available, try again';
+    try { const body = await res.json(); if (body && body.error) msg = body.error; } catch (e) {}
+    throw new Error(msg);
+  }
   const data = await res.json();
   if (typeof data.fee_lcai !== 'number') throw new Error('Fee not configured on server');
   if (data.fee_lcai > 0 && !data.fee_wallet) throw new Error('Fee not configured on server');
@@ -1383,9 +1422,10 @@ async function refreshOmFee() {
     const el1 = document.getElementById('fpMintFee');
     const el2 = document.getElementById('fpTotal');
     const el3 = document.getElementById('settingsMintFee');
-    if (el1) el1.textContent = 'Unable to load fee';
-    if (el2) el2.textContent = '—';
-    if (el3) el3.textContent = 'Unable to load fee';
+    const msg = (e && e.message) || 'price not available, try again';
+    if (el1) el1.textContent = msg;
+    if (el2) el2.textContent = msg;
+    if (el3) el3.textContent = msg;
   }
 }
 
@@ -2980,6 +3020,7 @@ async function createCollection() {
   const mintPriceWei = mintPrice > 0 ? (lcaiToWei(String(mintPrice)) || '0') : '0';
   await fetchLcaiPrice();
   const colFeeEth = usdToLcaiStr(COLLECTION_FEE_USD);
+  if (!colFeeEth) { toast('price not available, try again', 'err'); return; }
   await sendTx('createCollection', [name, desc, imageURI, maxSupply, mintPriceWei, launchTs], colFeeEth);
   if (CONTRACT_ADDR === 'DEPLOY_ME') return;
   toast('Collection deployed!', 'ok', 5000);

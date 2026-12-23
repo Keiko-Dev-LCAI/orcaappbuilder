@@ -746,6 +746,11 @@ async function pay(currency){
   if(!signer){ await connect(); if(!signer) return; }
   // use the price the server locked onto this job, so it always matches unlock
   const p = (JOB && JOB.price) ? JOB.price : tierPrice(MOD, TIER);
+  const amtN = Number(p && p.lcai);
+  if(!Number.isFinite(amtN) || amtN <= 0){
+    setStatus("price not available, try again","err");
+    return;
+  }
   try{
     setStatus(`<span class="spinner"></span>Confirm the ${currency.toUpperCase()} payment in your wallet…`);
     const tx = await signer.sendTransaction({to:CFG.owner_wallet, value:ethers.parseEther(String(p.lcai))});
@@ -890,6 +895,11 @@ async function songPay(currency){
   const s = (CFG && CFG.song && CFG.song.enabled) ? CFG.song : null;
   if(!s){ setSongStatus("Song rendering isn't enabled yet.","err"); return; }
   if(!signer){ await connect(); if(!signer) return; }
+  const songAmt = Number(s && s.lcai);
+  if(!Number.isFinite(songAmt) || songAmt <= 0){
+    setSongStatus("price not available, try again","err");
+    return;
+  }
   try{
     setSongStatus(`<span class="spinner"></span>Confirm the ${currency.toUpperCase()} payment in your wallet…`);
     const tx = await signer.sendTransaction({to:CFG.owner_wallet, value:ethers.parseEther(String(s.lcai))});

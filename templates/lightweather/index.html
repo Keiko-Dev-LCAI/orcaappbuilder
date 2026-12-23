@@ -839,8 +839,13 @@ async function sendPremiumPayment() {
   var errEl = document.getElementById('premium-error');
   btn.textContent = 'Confirm in wallet…'; btn.disabled = true;
   errEl.textContent = '';
+  var need = Number(window._premiumPrice && window._premiumPrice.required_lcai);
+  if (!Number.isFinite(need) || need <= 0) {
+    document.getElementById('premium-error').textContent = 'price not available, try again';
+    return;
+  }
   try {
-    var wei = BigInt(Math.round(window._premiumPrice.required_lcai * 1e18));
+    var wei = BigInt(Math.round(need * 1e18));
     var txHash = await window.ethereum.request({
       method: 'eth_sendTransaction',
       params: [{
@@ -953,6 +958,11 @@ async function showPremiumModal() {
   try {
     var r = await fetch(BACKEND + '/api/lw/price');
     var p = await r.json();
+    if (!r.ok || !Number.isFinite(Number(p.required_lcai)) || Number(p.required_lcai) <= 0) {
+      window._premiumPrice = null;
+      priceEl.textContent = (p && p.error) || 'price not available, try again';
+      return;
+    }
     window._premiumPrice = p;
     var ownerEl = document.getElementById('premium-owner-addr');
     if (ownerEl) ownerEl.textContent = p.owner_wallet;
@@ -962,7 +972,8 @@ async function showPremiumModal() {
       '<span style="color:var(--text2);font-size:32px">Based on current LCAI price of $' + p.lcai_price_usd.toFixed(6) + '</span><br>' +
       '<span style="color:var(--text2);font-size:30px">Price updates in real-time — amount may vary slightly</span>';
   } catch(e) {
-    priceEl.textContent = 'Could not load current price. Please try again.';
+    window._premiumPrice = null;
+    priceEl.textContent = 'price not available, try again';
   }
 }
 

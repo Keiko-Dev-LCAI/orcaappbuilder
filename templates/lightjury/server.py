@@ -18,6 +18,7 @@ Wallet-only, no account, no email.
 """
 
 import json
+import math
 import os
 import threading
 import time
@@ -74,37 +75,72 @@ def norm_wallet(w):
     return (w or "").strip().lower()
 
 
-# ── LCAI price (reused portfolio pattern) ─────────────────────────────────────
-_lcai_price_cache = {"price": 0.004, "ts": 0}
+# Public token. A pair counts only when this address is the base.
+_LCAI_PRICE_TOKEN = "0x9ca8530ca349c966fe9ef903df17a75b8a778927"
+_lcai_price_cache = {"price": None, "ts": 0}
+
+
+def _finite_usd(value):
+    try:
+        price = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(price) or price <= 0:
+        return None
+    return price
 
 
 def get_lcai_price():
-    global _lcai_price_cache
     now = time.time()
-    if now - _lcai_price_cache["ts"] < 300:
-        return _lcai_price_cache["price"]
-    try:
-        req = urllib.request.Request(
-            "https://api.dexscreener.com/latest/dex/search?q=LCAI",
-            headers={"User-Agent": "lightjury"},
-        )
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.load(resp)
-        for p in data.get("pairs") or []:
-            base = (p.get("baseToken") or {}).get("symbol", "").upper()
-            price = p.get("priceUsd")
-            if base == "LCAI" and price:
-                _lcai_price_cache = {"price": float(price), "ts": now}
-                return _lcai_price_cache["price"]
-    except Exception:
-        pass
-    _lcai_price_cache["ts"] = now
-    return _lcai_price_cache["price"]
+    cached = _finite_usd(_lcai_price_cache.get("price"))
+    age = now - float(_lcai_price_cache.get("ts") or 0)
+    if cached and age < 300:
+        return cached
+    price = None
+    for cg_id in ("lightchain-ai", "lightchain"):
+        try:
+            req = urllib.request.Request(
+                "https://api.coingecko.com/api/v3/simple/price?ids=%s&vs_currencies=usd" % cg_id,
+                headers={"Accept": "application/json", "User-Agent": "lightjury"},
+            )
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                data = json.load(resp)
+            price = _finite_usd((data.get(cg_id) or {}).get("usd"))
+            if price:
+                break
+        except Exception:
+            price = None
+    if not price:
+        try:
+            req = urllib.request.Request(
+                "https://api.dexscreener.com/latest/dex/tokens/" + _LCAI_PRICE_TOKEN,
+                headers={"Accept": "application/json", "User-Agent": "lightjury"},
+            )
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                data = json.load(resp)
+            for pair in data.get("pairs") or []:
+                base = str(((pair or {}).get("baseToken") or {}).get("address") or "")
+                if base.lower() != _LCAI_PRICE_TOKEN.lower():
+                    continue
+                price = _finite_usd((pair or {}).get("priceUsd"))
+                if price:
+                    break
+        except Exception:
+            price = None
+    if price:
+        _lcai_price_cache["price"] = price
+        _lcai_price_cache["ts"] = now
+        return price
+    if cached and age < 3600:
+        return cached
+    return None
 
 
 def lcai_from_usd(usd):
     price = get_lcai_price()
-    return round(usd / price, 2) if price else 0.0
+    if not price:
+        return None
+    return round(usd / price, 2)
 
 
 def lightchain_rpc(method, params, timeout=15):
@@ -138,6 +174,8 @@ def _verify_payment(currency, wallet, tx_hash):
             return False, "Payment not sent to the LightJury wallet"
         value_lcai = int(tx.get("value", "0x0"), 16) / 1e18
         required = lcai_from_usd(VERDICT_USD)
+        if required is None:
+            return False, "price not available, try again"
         if value_lcai < required * 0.9:
             return False, f"Insufficient LCAI. Need ~{required}, got {value_lcai:.2f}"
     except Exception as e:
@@ -252,7 +290,8 @@ def api_dispute():
 
     ok, err = _verify_payment(currency, wallet, tx_hash)
     if not ok:
-        return jsonify({"error": err or "Payment could not be verified"}), 400
+        code = 503 if err == "price not available, try again" else 400
+        return jsonify({"error": err or "Payment could not be verified"}), code
 
     job_id = uuid.uuid4().hex
     with _jobs_lock:

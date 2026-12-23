@@ -895,19 +895,21 @@ async function getLCAIPrice(){
     }catch{}
   }
   try{
-    const r=await fetch('https://api.dexscreener.com/latest/dex/search?q=LCAI');
+    const token='0x9cA8530CA349c966Fe9ef903Df17a75B8A778927';
+    const r=await fetch('https://api.dexscreener.com/latest/dex/tokens/'+token);
     const d=await r.json();
     for(const pair of(d.pairs||[])){
-      if(pair.baseToken?.symbol?.toUpperCase()==='LCAI'){
-        const p=parseFloat(pair.priceUsd||0);
-        if(p>0){_lcaiPrice=p;_lcaiPriceTs=Date.now();return p;}
-      }
+      const base=String(pair.baseToken?.address||'').toLowerCase();
+      if(base!==token.toLowerCase()) continue;
+      const p=parseFloat(pair.priceUsd||0);
+      if(Number.isFinite(p)&&p>0){_lcaiPrice=p;_lcaiPriceTs=Date.now();return p;}
     }
   }catch{}
-  return _lcaiPrice||0.004;
+  return (_lcaiPrice&&Number.isFinite(_lcaiPrice)&&_lcaiPrice>0)?_lcaiPrice:null;
 }
 async function getRequiredLCAIWei(){
   const price=await getLCAIPrice();
+  if(!Number.isFinite(price)||price<=0) return 0n;
   const lcai=SUB_USD/price;
   return BigInt(Math.round(lcai*1e18));
 }

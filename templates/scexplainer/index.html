@@ -900,14 +900,17 @@ async function fetchLCAIPrice() {
   try {
     const resp = await fetch(API_BASE + '/api/lcai-price');
     const data = await resp.json();
-    if (data.price_usd && data.price_usd > 0) {
-      lcaiPriceUSD = data.price_usd;
-      const lcaiAmt = Math.ceil(TARGET_USD_PRICE / lcaiPriceUSD);
-      const el = document.getElementById('lcaiEquiv');
-      if (el) el.textContent = '~' + lcaiAmt.toLocaleString() + ' LCAI';
+    const p = Number(data && data.price_usd);
+    if (!resp.ok || !Number.isFinite(p) || p <= 0) {
+      lcaiPriceUSD = null;
+      return;
     }
+    lcaiPriceUSD = p;
+    const lcaiAmt = Math.ceil(TARGET_USD_PRICE / lcaiPriceUSD);
+    const el = document.getElementById('lcaiEquiv');
+    if (el) el.textContent = '~' + lcaiAmt.toLocaleString() + ' LCAI';
   } catch (e) {
-    console.warn('fetchLCAIPrice failed:', e);
+    lcaiPriceUSD = null;
   }
 }
 fetchLCAIPrice();
@@ -1841,7 +1844,11 @@ async function purchaseAccess() {
   try {
     // ── Get live price ─────────────────────────────────────────────────
     await fetchLCAIPrice();
-    const price = lcaiPriceUSD || 0.004;   // fallback if fetch failed
+    if (!Number.isFinite(lcaiPriceUSD) || lcaiPriceUSD <= 0) {
+      setPaymentStatus('price not available, try again');
+      return;
+    }
+    const price = lcaiPriceUSD;
     const lcaiAmount = Math.ceil(TARGET_USD_PRICE / price);
     const lcaiBigInt = BigInt(lcaiAmount) * 10n ** 18n;
     const priceHex   = '0x' + lcaiBigInt.toString(16);

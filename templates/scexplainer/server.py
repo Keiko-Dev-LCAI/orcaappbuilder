@@ -10,6 +10,7 @@ Set LIGHTCHAIN_PRIVATE_KEY (wallet on chain 9200 with LCAI). ~0.022 LCAI/query.
   python3 server.py
 """
 
+import math
 import os
 import sys
 
@@ -639,57 +640,64 @@ class AIVMClient:
         raise RuntimeError(f"Timeout after {timeout_secs}s waiting for sortition answer")
 
 
-# ── LCAI price feed (cached 5 min) ──────────────────────────────────────
+# Public token. A pair counts only when this address is the base.
+_LCAI_PRICE_TOKEN = '0x9ca8530ca349c966fe9ef903df17a75b8a778927'
 _lcai_price_cache = {'price': None, 'ts': 0}
 
-def _get_lcai_price_usd():
-    """Fetch LCAI/USD price. Tries CoinGecko then DexScreener; caches 5 min."""
-    global _lcai_price_cache
-    if time.time() - _lcai_price_cache['ts'] < 300 and _lcai_price_cache['price']:
-        return _lcai_price_cache['price']
+def _finite_usd(value):
+    try:
+        price = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(price) or price <= 0:
+        return None
+    return price
 
-    # ── 1. CoinGecko ──────────────────────────────────────────────────────
+def _get_lcai_price_usd():
+    """CoinGecko, then DexScreener for the known token. No made-up price."""
+    now = time.time()
+    cached = _finite_usd(_lcai_price_cache.get('price'))
+    age = now - float(_lcai_price_cache.get('ts') or 0)
+    if cached and age < 300:
+        return cached
+    price = None
     for cg_id in ('lightchain-ai', 'lightchain'):
         try:
             req = urllib.request.Request(
-                f'https://api.coingecko.com/api/v3/simple/price?ids={cg_id}&vs_currencies=usd',
+                'https://api.coingecko.com/api/v3/simple/price?ids=%s&vs_currencies=usd' % cg_id,
                 headers={'Accept': 'application/json', 'User-Agent': 'SmartContractExplainer/1.0'},
             )
             with urllib.request.urlopen(req, timeout=8) as r:
                 data = json.loads(r.read())
-            price = data.get(cg_id, {}).get('usd')
-            if price and float(price) > 0:
-                _lcai_price_cache = {'price': float(price), 'ts': time.time()}
-                print(f'  [price] CoinGecko ({cg_id}): ${price}')
-                return float(price)
-        except Exception as e:
-            print(f'  [price] CoinGecko ({cg_id}) failed: {e}')
-
-    # ── 2. DexScreener ────────────────────────────────────────────────────
-    try:
-        req = urllib.request.Request(
-            'https://api.dexscreener.com/latest/dex/search?q=LCAI',
-            headers={'Accept': 'application/json', 'User-Agent': 'SmartContractExplainer/1.0'},
-        )
-        with urllib.request.urlopen(req, timeout=8) as r:
-            data = json.loads(r.read())
-        for pair in data.get('pairs', []):
-            if pair.get('baseToken', {}).get('symbol', '').upper() == 'LCAI':
-                price = float(pair.get('priceUsd', 0))
-                if price > 0:
-                    _lcai_price_cache = {'price': price, 'ts': time.time()}
-                    print(f'  [price] DexScreener: ${price}')
-                    return price
-    except Exception as e:
-        print(f'  [price] DexScreener failed: {e}')
-
-    # ── 3. Fallback (stale cache or last known) ───────────────────────────
-    if _lcai_price_cache['price']:
-        print(f'  [price] Using stale cache: ${_lcai_price_cache["price"]}')
-        return _lcai_price_cache['price']
-
-    print('  [price] All sources failed, returning 0.004 fallback')
-    return 0.004   # last-resort fallback
+            price = _finite_usd((data.get(cg_id) or {}).get('usd'))
+            if price:
+                break
+        except Exception:
+            price = None
+    if not price:
+        try:
+            req = urllib.request.Request(
+                'https://api.dexscreener.com/latest/dex/tokens/' + _LCAI_PRICE_TOKEN,
+                headers={'Accept': 'application/json', 'User-Agent': 'SmartContractExplainer/1.0'},
+            )
+            with urllib.request.urlopen(req, timeout=8) as r:
+                data = json.loads(r.read())
+            for pair in data.get('pairs') or []:
+                base = str(((pair or {}).get('baseToken') or {}).get('address') or '')
+                if base.lower() != _LCAI_PRICE_TOKEN.lower():
+                    continue
+                price = _finite_usd((pair or {}).get('priceUsd'))
+                if price:
+                    break
+        except Exception:
+            price = None
+    if price:
+        _lcai_price_cache['price'] = price
+        _lcai_price_cache['ts'] = now
+        return price
+    if cached and age < 3600:
+        return cached
+    return None
 
 # ── On-chain paid-access check ──────────────────────────────────────────
 ACCESS_CONTRACT = os.environ.get('ACCESS_CONTRACT', 'YOUR_SCE_CONTRACT')
@@ -1356,6 +1364,9 @@ Infrastructure (routers/factories/multicall) is different from holdable tokens �
         # ── API: LCAI price in USD ──────────────────────────────────────
         if parsed.path == '/api/lcai-price':
             price = _get_lcai_price_usd()
+            if not price:
+                self.send_json(503, {'error': 'price not available, try again', 'price_usd': None})
+                return
             self.send_json(200, {'price_usd': price})
             return
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Binai — Personal AI assistant backend. Memory + AIVM + subscriptions."""
 
+import math
 import os
 import re
 import time
@@ -496,43 +497,65 @@ init_db()
 
 # ── HELPERS ──────────────────────────────────────────────────────────────────
 
-_lcai_price_cache = {"price": 0.004, "ts": 0}
+# Public token. A pair counts only when this address is the base.
+_LCAI_PRICE_TOKEN = "0x9ca8530ca349c966fe9ef903df17a75b8a778927"
+_lcai_price_cache = {"price": None, "ts": 0}
+
+
+def _finite_usd(value):
+    try:
+        price = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(price) or price <= 0:
+        return None
+    return price
 
 
 def get_lcai_price():
-    global _lcai_price_cache
     now = time.time()
-    if now - _lcai_price_cache["ts"] < 300:
-        return _lcai_price_cache["price"]
-    try:
-        req = urllib_req.Request(
-            "https://api.coingecko.com/api/v3/simple/price?ids=lightchain-ai&vs_currencies=usd",
-            headers={"User-Agent": "Binai/1.0"},
-        )
-        with urllib_req.urlopen(req, timeout=8) as r:
-            data = json.loads(r.read())
-            price = (data.get("lightchain-ai") or {}).get("usd")
-            if price and float(price) > 0:
-                _lcai_price_cache = {"price": float(price), "ts": now}
-                return float(price)
-    except Exception:
-        pass
-    try:
-        req = urllib_req.Request(
-            "https://api.dexscreener.com/latest/dex/search?q=LCAI",
-            headers={"User-Agent": "Binai/1.0"},
-        )
-        with urllib_req.urlopen(req, timeout=8) as r:
-            data = json.loads(r.read())
+    cached = _finite_usd(_lcai_price_cache.get("price"))
+    age = now - float(_lcai_price_cache.get("ts") or 0)
+    if cached and age < 300:
+        return cached
+    price = None
+    for cg_id in ("lightchain-ai", "lightchain"):
+        try:
+            req = urllib_req.Request(
+                "https://api.coingecko.com/api/v3/simple/price?ids=%s&vs_currencies=usd" % cg_id,
+                headers={"Accept": "application/json", "User-Agent": "Binai/1.0"},
+            )
+            with urllib_req.urlopen(req, timeout=8) as r:
+                data = json.loads(r.read())
+            price = _finite_usd((data.get(cg_id) or {}).get("usd"))
+            if price:
+                break
+        except Exception:
+            price = None
+    if not price:
+        try:
+            req = urllib_req.Request(
+                "https://api.dexscreener.com/latest/dex/tokens/" + _LCAI_PRICE_TOKEN,
+                headers={"Accept": "application/json", "User-Agent": "Binai/1.0"},
+            )
+            with urllib_req.urlopen(req, timeout=8) as r:
+                data = json.loads(r.read())
             for pair in data.get("pairs") or []:
-                price = float(pair.get("priceUsd") or 0)
-                if price > 0:
-                    _lcai_price_cache = {"price": price, "ts": now}
-                    return price
-    except Exception:
-        pass
-    _lcai_price_cache["ts"] = now
-    return _lcai_price_cache["price"]
+                base = str(((pair or {}).get("baseToken") or {}).get("address") or "")
+                if base.lower() != _LCAI_PRICE_TOKEN.lower():
+                    continue
+                price = _finite_usd((pair or {}).get("priceUsd"))
+                if price:
+                    break
+        except Exception:
+            price = None
+    if price:
+        _lcai_price_cache["price"] = price
+        _lcai_price_cache["ts"] = now
+        return price
+    if cached and age < 3600:
+        return cached
+    return None
 
 
 def norm_wallet(w):
@@ -1285,7 +1308,9 @@ def health():
 @app.route("/api/price")
 def api_price():
     price = get_lcai_price()
-    required = MONTHLY_PRICE_USD / price if price else 0
+    if not price:
+        return jsonify({"error": "price not available, try again"}), 503
+    required = MONTHLY_PRICE_USD / price
     return jsonify(
         {
             "usd": MONTHLY_PRICE_USD,
@@ -1316,6 +1341,8 @@ def verify_subscription():
     tx_hash = (data.get("tx_hash") or "").strip()
     if not wallet or not tx_hash:
         return jsonify({"error": "wallet and tx_hash required"}), 400
+    if not get_lcai_price():
+        return jsonify({"error": "price not available, try again"}), 503
     try:
         tx = lightchain_rpc("eth_getTransactionByHash", [tx_hash])
         if not tx or not tx.get("to"):
@@ -1327,7 +1354,9 @@ def verify_subscription():
         value_wei = int(tx.get("value", "0x0"), 16)
         value_lcai = value_wei / 1e18
         price = get_lcai_price()
-        required = MONTHLY_PRICE_USD / price if price else 999999
+        if not price:
+            return jsonify({"error": "price not available, try again"}), 503
+        required = MONTHLY_PRICE_USD / price
         if value_lcai < required * 0.9:
             return jsonify(
                 {

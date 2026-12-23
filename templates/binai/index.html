@@ -5184,9 +5184,19 @@ async function subscribe() {
  subscribing = true;
  if (subBtn) subBtn.disabled = true;
  try {
- const pr = await fetch(API + '/api/price');
- const price = await pr.json();
- const lcai = price.required_lcai;
+ let pr, price;
+ try {
+  pr = await fetch(API + '/api/price');
+  price = await pr.json();
+ } catch (e) {
+  errEl.textContent = 'price not available, try again';
+  return;
+ }
+ const lcai = Number(price && price.required_lcai);
+ if (!pr.ok || !Number.isFinite(lcai) || lcai <= 0) {
+  errEl.textContent = (price && price.error) || 'price not available, try again';
+  return;
+ }
  const owner = price.owner_wallet;
  const wei = '0x' + BigInt(Math.ceil(lcai * 1e18)).toString(16);
  const txParams = await buildPaymentTx(wallet, owner, wei);

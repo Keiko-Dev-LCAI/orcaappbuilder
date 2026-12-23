@@ -501,7 +501,11 @@ async function loadConfig(){
     CONFIG = await r.json();
     const v = CONFIG.verdict || {};
     if(v.lcai) $("#lcaiAmt").textContent = "~" + v.lcai + " LCAI";
-  }catch(e){ /* preview mode: leave defaults, pipeline will error clearly on submit */ }
+    else { const amtEl = $("#lcaiAmt"); if(amtEl) amtEl.textContent = "price not available, try again"; }
+  }catch(e){
+    const amtEl = $("#lcaiAmt");
+    if(amtEl) amtEl.textContent = "price not available, try again";
+  }
 }
 loadConfig();
 
@@ -536,7 +540,9 @@ async function payOneDollar(){
   const v = (CONFIG && CONFIG.verdict) || {};
   const to = CONFIG && CONFIG.owner_wallet;
   if(!to) throw new Error("LCAI payments aren't configured on the server yet.");
-  const amt = ethers.parseEther(String(v.lcai || "0"));
+  const amtN = Number(v.lcai);
+  if(!Number.isFinite(amtN) || amtN <= 0) throw new Error("price not available, try again");
+  const amt = ethers.parseEther(String(v.lcai));
   const tx = await signer.sendTransaction({to, value: amt});
   await tx.wait();
   return tx.hash;

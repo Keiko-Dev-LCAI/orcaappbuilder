@@ -1081,9 +1081,15 @@ async function fetchLcaiUsdPrice(){
   }catch(e){}
   if(!(lcaiPrice>0)){
     try{
-      const ds=await fetch('https://api.dexscreener.com/latest/dex/tokens/0x8E1De5F57e0F4DACE0bc32fEe4a9FbCe7DcF7ad1');
+      const token='0x9cA8530CA349c966Fe9ef903Df17a75B8A778927';
+      const ds=await fetch('https://api.dexscreener.com/latest/dex/tokens/'+token);
       const dj=await ds.json();
-      lcaiPrice=parseFloat(dj.pairs?.[0]?.priceUsd||'0');
+      const hit=(dj.pairs||[]).find(function(p){
+        const addr=p&&p.baseToken&&String(p.baseToken.address||'');
+        const n=Number(p&&p.priceUsd);
+        return addr.toLowerCase()===token.toLowerCase()&&Number.isFinite(n)&&n>0;
+      });
+      lcaiPrice=hit?Number(hit.priceUsd):0;
     }catch(e2){}
   }
   return lcaiPrice>0?lcaiPrice:null;
