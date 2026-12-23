@@ -8,7 +8,7 @@
 <meta name="description" content="Type your idea in everyday words. Get a free step-by-step plan, or start from a ready-made app and make it yours. Built on Lightchain.">
 <meta name="theme-color" content="#14152C">
 <link rel="canonical" href="https://orcaappbuilder.win/">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <meta property="og:title" content="Turn your idea into an app">
 <meta property="og:description" content="Type your idea in everyday words. Get a free step-by-step plan, or start from a ready-made app and make it yours. Built on Lightchain.">
 <meta property="og:url" content="https://orcaappbuilder.win/">
-<meta property="og:image" content="https://orcaappbuilder.win/og-image.png">
+<meta property="og:image" content="https://orcaappbuilder.win/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OrcaAppBuilder. Turn your idea into an app. Built on Lightchain.">
@@ -41,6 +41,7 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;ba
 .header{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;gap:12px;height:68px;position:fixed;top:0;left:0;right:0;z-index:100;}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;}
 .logo-icon{font-size:30px;line-height:1;}
+.orca-mark{display:block;flex:none;border-radius:50%}
 .logo-text{font-size:24px;font-weight:800;color:var(--text);}
 .logo-text span{color:var(--cyan);}
 .header-tag{display:none;background:rgba(var(--brand-rgb),0.1);border:1px solid rgba(var(--brand-rgb),0.25);color:var(--cyan);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700;letter-spacing:.5px;}
@@ -800,7 +801,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 </style>
 <script src="orca-integrations.js"></script>
 <script src="orca-sentry.js" defer></script>
-<script src="orca-sw-register.js?v=12" defer></script>
+<script src="orca-sw-register.js?v=13" defer></script>
 <script src="getlcai/jszip-3.10.1.min.js"></script>
 </head>
 <body>
@@ -883,7 +884,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 <!-- ═══ HEADER ═══ -->
 <header class="header">
   <a href="#" class="logo" onclick="showSection('home');return false;">
-    <span class="logo-icon">🐬</span>
+    <img class="orca-mark" src="brand/orca-mark.png" alt="" width="40" height="40">
     <span class="logo-text">OrcaApp<span>Builder</span></span>
   </a>
   <div class="header-right"><span class="built"><span id="header-built">Built on</span> <img src="brand/lightchain-logo-on-dark.svg" alt="Lightchain"></span>
@@ -1077,7 +1078,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
         </div>
 
         <div class="callout tip">
-          <span class="callout-icon">🐬</span>
+          <img class="orca-mark" src="brand/orca-mark.png" alt="" width="30" height="30">
           <div class="callout-body">
             <strong>Real-World Example</strong>
             OrcaMail is a demo with sample messages. It is not a live mail service. A mail app you build can give 5 free sends, then about $0.50 a month.
@@ -1995,7 +1996,7 @@ git push https://yourusername:YOUR_GITHUB_TOKEN@github.com/yourusername/yourrepo
         </div>
 
         <div class="callout success">
-          <span class="callout-icon">🐬</span>
+          <img class="orca-mark" src="brand/orca-mark.png" alt="" width="30" height="30">
           <div class="callout-body">
             <strong>You Did It!</strong>
             You've gone from zero to a live Lightchain app. Share your link with friends, or submit to the dApp Hub when you're ready for a wider audience. Welcome to the builder community — announce with #BuildOnLightchain on Discord (discord.gg/lightchain) if you like.
@@ -2747,7 +2748,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
 
 <div class="bottom-chrome" id="bottom-chrome">
 <button class="ai-fab" id="ai-fab" type="button" onclick="toggleAiPanel()">
-  <span style="font-size:22px;">🐬</span>
+  <img class="orca-mark" src="brand/orca-mark.png" alt="" width="30" height="30">
   <span class="ai-fab-text" id="ai-fab-text">Ask OrcaAppBuilder AI</span>
 </button>
 <nav class="mobile-nav">
@@ -2772,7 +2773,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
   <!-- Resize handle — drag upper-left corner to resize -->
   <div class="ai-resize-handle" id="ai-resize-handle" title="Drag to resize">⤡</div>
   <div class="ai-panel-header" id="ai-panel-header">
-    <span style="font-size:20px;">🐬</span>
+    <img class="orca-mark" src="brand/orca-mark.png" alt="" width="30" height="30">
     <div>
       <div class="ai-panel-title" id="ai-panel-title">OrcaAppBuilder AI</div>
       <div id="ai-panel-powered" style="font-size:12px;color:var(--muted);">Asking here is free.</div>
@@ -3755,7 +3756,7 @@ After the 3 ideas, recommend which one you think is the best fit for a first-tim
         <button class="pick-option-btn" onclick="pickBrainstormOption(2)">→ Build Option 2</button>
         <button class="pick-option-btn" onclick="pickBrainstormOption(3)">→ Build Option 3</button>
       </div>`;
-    placeAnswer(document.getElementById('bwiz-answer-slot'), '🐬 OrcaAppBuilder AI Suggestions', reply);
+    placeAnswer(document.getElementById('bwiz-answer-slot'), 'OrcaAppBuilder AI Suggestions', reply);
     actionsEl.style.display = '';
   }).catch(err => {
     resultEl.innerHTML = `<div class="callout danger"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>No ideas yet</strong> ${escapeHtml(aiErrorText(err))}</div></div>`;
@@ -4801,13 +4802,13 @@ async function runLaunchCheck() {
   scanEl.innerHTML = renderLaunchFindings(scan);
   if (rerunBtn) rerunBtn.style.display = 'inline-block';
 
-  aiEl.innerHTML = '<details class="lc-ai-details"><summary>🐬 AI coach loading…</summary><div class="ai-thinking" style="padding:12px;"><span class="ai-wait-label">Working…</span></div></details>';
+  aiEl.innerHTML = '<details class="lc-ai-details"><summary>AI coach loading…</summary><div class="ai-thinking" style="padding:12px;"><span class="ai-wait-label">Working…</span></div></details>';
   try {
     const reply = await callAI(buildLaunchCheckPrompt(scan), 'launchcheck');
-    aiEl.innerHTML = '<details class="lc-ai-details"><summary>🐬 AI coach — tap to read full walkthrough</summary><div class="ai-response-box"><div class="ai-response-body"></div></div></details>';
+    aiEl.innerHTML = '<details class="lc-ai-details"><summary>AI coach — tap to read full walkthrough</summary><div class="ai-response-box"><div class="ai-response-body"></div></div></details>';
     fillAnswer(aiEl.querySelector('.ai-response-body'), reply);
   } catch (e) {
-    aiEl.innerHTML = `<details class="lc-ai-details"><summary>🐬 AI coach offline — use Help on each step</summary><p style="padding:12px;font-size:12px;color:var(--muted);">Fix plan above still works.</p></details>`;
+    aiEl.innerHTML = `<details class="lc-ai-details"><summary>AI coach offline — use Help on each step</summary><p style="padding:12px;font-size:12px;color:var(--muted);">Fix plan above still works.</p></details>`;
   }
 }
 
@@ -5859,7 +5860,7 @@ function openProject(id) {
       ${p.importedErrors ? `<details><summary style="cursor:pointer;font-size:13px;color:var(--muted);font-weight:700;">⚠️ View Error Messages</summary><pre style="font-size:12px;color:var(--red);white-space:pre-wrap;margin-top:10px;padding:12px;background:rgba(255,82,82,.05);border-radius:8px;">${escHtml(p.importedErrors)}</pre></details>` : ''}
       <div id="script-check-${escHtml(id)}" style="margin-top:14px;">${scriptProblemHtml(p.importedCode || '')}</div>
       <div id="ai-review-result-${escHtml(id)}" style="margin-top:14px;">
-        ${p.aiReview ? `<div class="ai-response-box"><div class="ai-response-header">🐬 AI Review (saved)</div><div class="ai-response-body" data-fill="review"></div></div>` : ''}
+        ${p.aiReview ? `<div class="ai-response-box"><div class="ai-response-header">AI Review (saved)</div><div class="ai-response-body" data-fill="review"></div></div>` : ''}
       </div>
     </div>` : '';
 
