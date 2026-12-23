@@ -196,6 +196,13 @@ const kit = (function () {
   }
 
   // A live request that failed says why, even when the app's own script did not look for it.
+  // step="0.1" with min="0.01" makes a browser refuse 2.5. Parts of a whole are always allowed when either one has a part.
+  const anyPart = function () {
+    document.querySelectorAll('input[type=number]').forEach(function (n) {
+      if (n.step !== 'any' && [n.step, n.min].some(function (v) { return v !== '' && !Number.isInteger(Number(v)); })) n.step = 'any';
+    });
+  };
+  ['focusin', 'click', 'keydown'].forEach(function (name) { document.addEventListener(name, anyPart, true); });
   addEventListener('unhandledrejection', function (event) {
     if (event.reason instanceof Plain) { event.preventDefault(); say(event.reason.message); }
   });

@@ -90,12 +90,14 @@ const AppMaker = (function () {
       key: function (i) { return Object.keys(store)[i] || null; }, get length() { return Object.keys(store).length; },
     };
     ['localStorage', 'sessionStorage'].forEach(function (n) { Object.defineProperty(window, n, { value: bag }); });
-    const out = { errors: [], blocked: [], popups: [], wide: [], dead: [], pressed: 0, typed: false, markup: false, empty: false, unnamed: 0, lives: 0, guessed: [] };
+    const out = { errors: [], blocked: [], popups: [], wide: [], dead: [], pressed: 0, typed: false, markup: false, empty: false, unnamed: 0, lives: 0, guessed: [], refused: [], once: [] };
     const note = function (list, text) { if (list.length < 6 && !list.includes(text)) list.push(text); };
     let doing = 'opening the page';
     addEventListener('error', function (e) { note(out.errors, (e.message || 'error') + ' while ' + doing); });
     addEventListener('unhandledrejection', function (e) { setTimeout(function () { if (!e.defaultPrevented) note(out.errors, String((e.reason && e.reason.message) || e.reason) + ' while ' + doing); }); });
     addEventListener('securitypolicyviolation', function (e) { note(out.blocked, e.blockedURI + ' (' + e.effectiveDirective + ')'); });
+    // The browser itself refuses 2.5 when a box has step 0.1 but starts at 0.01. The person only sees that nothing is added.
+    addEventListener('invalid', function (e) { if (e.target.validity.stepMismatch) note(out.refused, e.target.value); }, true);
     // Things a button can do that do not change the page: a message, printing, a download, a file picker, a copy.
     let acted = false;
     const act = function (value) { return function () { acted = true; return value; }; };
@@ -149,7 +151,7 @@ const AppMaker = (function () {
       const set = function (v) { n.value = v; };
       if (n.type === 'checkbox' || n.type === 'radio') return;
       if (n.tagName === 'SELECT') { if (n.options.length > 1) n.selectedIndex = 1 + (count % (n.options.length - 1)); }
-      else if (n.type === 'number' || n.type === 'range') { const low = n.min === '' ? 1 : Number(n.min); const high = n.max === '' ? low + 11 : Number(n.max); set(String(Math.min(high, low + 2 + (count % 3)))); }
+      else if (n.type === 'number' || n.type === 'range') { const low = n.min === '' ? 1 : Number(n.min); const high = n.max === '' ? low + 11 : Number(n.max); const part = [n.step, n.min].some(function (v) { return v !== '' && !Number.isInteger(Number(v)); }); set(String(Math.min(high, Math.floor(low) + 2 + (count % 3) + (part ? 0.5 : 0)))); }
       else if (n.type === 'date') set(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10));
       else if (n.type === 'time') set('08:30');
       else if (n.type === 'month') set('2027-03');
@@ -222,6 +224,21 @@ const AppMaker = (function () {
         const again = buttons().find(function (x) { return name(x) === quiet; });
         if (again && await press(again)) works.set(quiet, true);
       }
+      // The same press twice, with the same things typed in. When only the first one counts, that is worth knowing.
+      for (const label of Array.from(growers).slice(0, 4)) {
+        const find = function () { return buttons().find(function (x) { return name(x) === label; }); };
+        if (!find()) continue;
+        fields().forEach(fill);
+        const typed = fields().map(function (n) { return [n, n.value]; });
+        await press(find());
+        typed.forEach(function (t) { t[0].value = t[1]; t[0].dispatchEvent(new Event('input', { bubbles: true })); });
+        document.querySelectorAll('.kit-say').forEach(function (n) { n.textContent = ''; });
+        const kept = JSON.stringify(store);
+        if (!find()) continue;
+        await press(find());
+        const said = Array.from(document.querySelectorAll('.kit-say')).map(function (n) { return n.textContent.trim(); }).join(' ');
+        if (said && kept === JSON.stringify(store)) note(out.once, 'Pressing "' + label + '" a second time with the same entry adds nothing. The app says: "' + said.replace(/<\/?i[^>]*>/g, '').slice(0, 160) + '"');
+      }
       out.dead = Array.from(works).filter(function (w) { return !w[1]; }).map(function (w) { return w[0]; }).slice(0, 6);
       out.kept = JSON.parse(best);
     }
@@ -283,6 +300,7 @@ const AppMaker = (function () {
     one.errors.forEach(function (x) { (outside.length ? unsure : found).push('A script stopped with a mistake: ' + x + '.'); });
     if (one.wide.length) (outside.length ? unsure : found).push('It is too wide for a small phone. People have to slide sideways to see: ' + one.wide.join(', ') + '.');
     if (one.dead.length) (outside.length ? unsure : found).push('Nothing happens after pressing: ' + one.dead.join(', ') + '.');
+    if (one.refused.length) found.push('A number box does not take ' + one.refused.join(' or ') + ', though it takes parts of a number. Write step="any" in that box.');
     if (one.markup) found.push('What a visitor types is treated as page code. If other people see it, a stranger could run a script on their screen. In the script, put typed words in with textContent, not innerHTML.');
     if (one.unnamed) found.push((one.unnamed === 1 ? 'One box has' : one.unnamed + ' boxes have') + ' no label. People who listen to the page cannot tell what to type there.');
     if (Object.keys(one.kept || {}).length) {
@@ -314,11 +332,13 @@ const AppMaker = (function () {
     if (one.empty) faults.push('The page opens almost empty. Say what the app does and what to do first.');
     if (one.wide.length) faults.push('Too wide for a phone: ' + one.wide.join(', ') + '. Use class row or grid, or put a table inside a div with class table.');
     if (one.dead.length) faults.push('Nothing happens after pressing: ' + one.dead.join(', ') + '.');
+    if (one.refused.length) faults.push('A number box does not take ' + one.refused.join(' or ') + '. Use step="any".');
     if (one.markup) faults.push('What a person types is read as page code. Use kit.make or textContent.');
     one.guessed.filter(function (x) { return !String(idea || '').toLowerCase().includes(x.toLowerCase().split(/[\s,_]/)[0]); }).forEach(function (x) {
       faults.push('It looks up "' + x + '" before the person typed anything. Only the person knows what to look up. Let them type it, keep it with kit.save, and look up nothing until then.');
     });
     if (one.unnamed) faults.push(one.unnamed + ' input(s) have no label.');
+    parts.once = one.once;
     if (!faults.length && Object.keys(one.kept || {}).length) {
       const two = await runOnce(parts, files, one.kept, false);
       if (!two) return ['The page froze when it was opened again with saved entries.'];
@@ -382,7 +402,7 @@ const AppMaker = (function () {
         if (!last.faults.length && left > 0) {
           step('compare');
           left--;
-          last.asked = readReview(await ask('THE REQUEST:\n' + idea + '\n\nTHE CODE:\n' + source(parts), 'makecheck'), parts);
+          last.asked = readReview(await ask('THE REQUEST:\n' + idea + '\n\nTHE CODE:\n' + source(parts) + ((parts.once || []).length ? '\n\nWHAT HAPPENED WHEN THE PAGE WAS USED:\n' + parts.once.join('\n') : ''), 'makecheck'), parts);
         }
       } catch (e) {
         if (best && !best.faults.length) return best;

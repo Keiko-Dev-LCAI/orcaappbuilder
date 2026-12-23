@@ -783,7 +783,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 </style>
 <script src="orca-integrations.js"></script>
 <script src="orca-sentry.js" defer></script>
-<script src="orca-sw-register.js?v=17" defer></script>
+<script src="orca-sw-register.js?v=18" defer></script>
 </head>
 <body>
 <svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" />
@@ -5224,7 +5224,7 @@ async function showMade(made) {
     + '<div class="maker-row"><button type="button" class="btn btn-primary" onclick="downloadMade()">Download my app</button><button type="button" class="btn btn-ghost" onclick="showSection(\'learn\');showLearnStep(3)">How to put it online, free</button><button type="button" class="btn btn-ghost" onclick="makeAgain(this)">Make it again</button></div>'
     + '<p class="maker-soft">The download is one file called index.html. Double-click it on a computer to open your app.</p>'
     + (list ? '<div class="maker-title">What you asked for</div><ul class="maker-list">' + list + '</ul>' : '<p class="maker-soft">We could not compare this one with your idea, so check each thing you asked for.</p>')
-    + '<div class="maker-title">What we tried</div><ul class="maker-list"><li>✓ It opens and fits a small phone.</li><li>✓ Every button was pressed, with and without anything typed in.</li><li>✓ It opens again with its saved entries.</li></ul>'
+    + '<div class="maker-title">What we tried</div><ul class="maker-list"><li>✓ It opens and fits a small phone.</li><li>✓ Every button was pressed, with and without anything typed in.</li><li>✓ It opens again with its saved entries.</li>' + ((made.parts && made.parts.once) || []).map(function (x) { return '<li><strong>Good to know:</strong> ' + escapeHtml(x) + '</li>'; }).join('') + '</ul>'
     + '<p class="maker-soft"><strong>An AI wrote this, and we did not check that its answers are right.</strong> Before you count on it, try it with numbers you already know. Do not use it for medicine, legal or money decisions.</p>';
   const frame = box.querySelector('iframe');
   try { frame.srcdoc = await AppMaker.preview(made.parts, made.id); } catch (e) { frame.replaceWith(document.createTextNode('The preview did not load. The download still works.')); }
