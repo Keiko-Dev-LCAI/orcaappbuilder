@@ -667,11 +667,9 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   body:has(#section-home.active) .ai-fab{height:42px;bottom:7px}
   body:has(#section-home.active):has(#orca-terms-banner.open) .ai-fab{bottom:calc(var(--terms-h,56px) + 7px)}
   body:not(.build-results-open) #section-build.section.active:has(#bld-1.active)::after{height:0}
-  .wizard-body .wizard-step.active#bld-1{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;grid-auto-rows:max-content;overflow:visible}
+  .wizard-body .wizard-step.active#bld-1{display:grid;gap:10px;align-content:start;grid-auto-rows:max-content;overflow:visible}
   .wizard-body .wizard-step.active#bld-1>*{grid-column:1/-1;margin:0}
-  .wizard-body .wizard-step.active#bld-1>#bld-kind-card{grid-column:1;grid-row:1}
-  .wizard-body .wizard-step.active#bld-1>.card:has(#bld-situation-grid){grid-column:2;grid-row:1;display:flex;flex-direction:column}
-  #bld-situation-grid{flex:1;margin-bottom:0;max-width:none}
+  #bld-situation-grid{margin-bottom:0;max-width:none}
   #section-build .page-title{font-size:26px}
   #section-build .card{padding:12px 16px}
 }
@@ -877,7 +875,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
       <div><span class="nav-label" id="nav-home-label">Home</span><span class="nav-sub" id="nav-home-sub">Pick your starting point</span></div>
     </div>
 
-    <div class="nav-section" id="nav-section-build">Build Your App or Agent</div>
+    <div class="nav-section" id="nav-section-build">Build Your App</div>
     <div class="nav-item" onclick="showSection('learn')" id="nav-learn">
       <span class="nav-icon"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg></span>
       <div><span class="nav-label" id="nav-learn-label">Learn</span><span class="nav-sub" id="nav-learn-sub">How it works, in plain words</span></div>
@@ -956,12 +954,12 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
           <div class="mode-card brainstorm" onclick="showSection('brainstorm')">
             <div class="mode-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></div>
             <div class="mode-card-title" id="mode-brainstorm-title">Brainstorm an Idea</div>
-            <div class="mode-card-desc" id="mode-brainstorm-desc">Tell the AI what interests you — get 3 realistic app or agent ideas.</div>
+            <div class="mode-card-desc" id="mode-brainstorm-desc">Tell the AI what interests you — get 3 realistic app ideas.</div>
           </div>
           <div class="mode-card build" onclick="showSection('build')">
             <div class="mode-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-hammer"></use></svg></div>
-            <div class="mode-card-title" id="mode-build-title">Build App or Agent</div>
-            <div class="mode-card-desc" id="mode-build-desc">Describe your idea and get a complete step-by-step build plan — for an app or an AI agent.</div>
+            <div class="mode-card-title" id="mode-build-title">Build Your App</div>
+            <div class="mode-card-desc" id="mode-build-desc">Describe your idea. Get a plan and a starter app that uses Lightchain's AI.</div>
           </div>
           <div class="mode-card launch" onclick="showSection('launchcheck')">
             <div class="mode-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-rocket"></use></svg></div>
@@ -2064,7 +2062,7 @@ git push origin main</pre></div>
     <section id="section-build" class="section">
       <div class="page-header compact-head">
         <div class="page-badge green" id="build-badge">🔨 Build wizard</div>
-        <h1 class="page-title" id="build-title">Build Your App or Agent</h1>
+        <h1 class="page-title" id="build-title">Build Your App</h1>
         <p class="page-sub" id="build-sub">Describe your idea in plain English. The AI writes a step-by-step plan and guides you through it.</p>
         <div id="bld-escape-bar" class="bld-escape-bar">
           <button type="button" class="btn btn-ghost" id="bld-start-over-btn" onclick="startOver()">← Scratch or Already started</button>
@@ -2085,49 +2083,6 @@ git push origin main</pre></div>
 
       <!-- BUILD STEP 1: What kind? -->
       <div class="wizard-step active" id="bld-1">
-        <!-- APP or AGENT -->
-        <div class="card" id="bld-kind-card">
-          <div class="card-title" id="bld-kind-title">What are you making?</div>
-          <div class="field-sub" id="bld-kind-sub" style="margin-bottom:12px;">An <strong>app</strong> is a page people open and use. An <strong>AI agent</strong> uses AI to answer people or do a job. It costs more, because it needs a server (a computer that is always on) and each AI answer costs a little. Not sure? Pick an app.</div>
-          <div class="choice-grid" style="grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:0;">
-            <div class="choice-card selected-green" data-field="bld-kind" data-value="app" onclick="selectKind(this,'app')">
-              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-smartphone"></use></svg></div>
-              <div class="choice-label" id="bld-kind-app-label">An app</div>
-              <div class="choice-sub" id="bld-kind-app-sub">A page people open and use</div>
-            </div>
-            <div class="choice-card" data-field="bld-kind" data-value="agent" onclick="selectKind(this,'agent')">
-              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-bot"></use></svg></div>
-              <div class="choice-label" id="bld-kind-agent-label">An AI agent</div>
-              <div class="choice-sub" id="bld-kind-agent-sub">Uses AI to answer people or do a job</div>
-            </div>
-          </div>
-          <input type="hidden" id="bld-kind" value="app">
-        </div>
-
-        <!-- AGENT SHAPE (only shown when agent) -->
-        <div class="card" id="bld-agent-card" style="display:none;">
-          <div class="card-title" id="bld-agent-title">What should your agent do?</div>
-          <div class="field-sub" id="bld-agent-sub" style="margin-bottom:12px;">Pick the closest one. You can change it later. The first one costs the least, because you pay only when someone asks.</div>
-          <div class="choice-grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:0;">
-            <div class="choice-card selected-green" data-field="bld-agent-shape" data-value="answer" onclick="selectAgentShape(this,'answer')">
-              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"></use></svg></div>
-              <div class="choice-label">Answer agent</div>
-              <div class="choice-sub">A question box. Someone asks, it answers. Each answer costs you a little LCAI, which is Lightchain's money. Best place to start.</div>
-            </div>
-            <div class="choice-card" data-field="bld-agent-shape" data-value="idea" onclick="selectAgentShape(this,'idea')">
-              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-repeat"></use></svg></div>
-              <div class="choice-label">Idea agent</div>
-              <div class="choice-sub">Works on its own and keeps making new ideas. It costs LCAI the whole time, even when nobody is looking.</div>
-            </div>
-            <div class="choice-card" data-field="bld-agent-shape" data-value="watcher" onclick="selectAgentShape(this,'watcher')">
-              <div class="choice-icon"><svg class="ico" aria-hidden="true"><use href="#i-eye"></use></svg></div>
-              <div class="choice-label">Watcher agent</div>
-              <div class="choice-sub">Looks at something again and again, like a price or a page, and tells you when it changes. You pay only when it asks the AI about what it found.</div>
-            </div>
-          </div>
-          <input type="hidden" id="bld-agent-shape" value="answer">
-        </div>
-
         <div class="card">
           <div class="card-title" id="bld-s1-title">Have you started already?</div>
           <div class="choice-grid" id="bld-situation-grid">
@@ -2772,10 +2727,10 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
   </div>
 </div>
 
-<script src="words.js?v=24543fed7a"></script>
+<script src="words.js?v=c031cf263c"></script>
 <script src="app-maker.js?v=5b3c89007c"></script>
 <script src="starter.js?v=3bb9614a49"></script>
-<script src="i18n-ui.js?v=28448a9f7b"></script>
+<script src="i18n-ui.js?v=fc6fd84fae"></script>
 
 <!-- ═══ JAVASCRIPT ═══ -->
 <script>
@@ -3051,69 +3006,6 @@ function updateBldNextState() {
   nextBtn.disabled = !(mode && audience);
 }
 
-// ─── APP or AGENT ───────────────────────────────────────────────
-// An agent = one page with a question box + a small server that calls the
-// AIVM and pays per answer. It gets the same kind of plan an app gets, with
-// the agent's shape added. Default shape = "answer" (one question, one paid answer).
-function selectKind(el, kind) {
-  const grid = el.closest('.choice-grid');
-  if (grid) grid.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected','selected-purple','selected-green'));
-  el.classList.add('selected-green');
-  const input = document.getElementById('bld-kind');
-  if (input) input.value = kind;
-  setTimeout(syncMaker);
-  const isAgent = kind === 'agent';
-
-  const agentCard = document.getElementById('bld-agent-card');
-  if (agentCard) agentCard.style.display = isAgent ? '' : 'none';
-
-  const audTitle = document.getElementById('bld-audience-title');
-  if (audTitle) audTitle.textContent = isAgent ? 'Who is this agent for?' : 'Who is this app for?';
-  const descTitle = document.getElementById('bld-desc-title');
-  if (descTitle) descTitle.textContent = isAgent ? 'Describe your agent idea' : 'Describe your app idea';
-  const descLabel = document.getElementById('bld-desc-label');
-  if (descLabel) descLabel.textContent = isAgent ? 'What is your agent? What should it answer or do?' : 'What is your app? What does it do?';
-
-  if (typeof persistBuildDraft === 'function') persistBuildDraft();
-}
-
-function selectAgentShape(el, shape) {
-  const grid = el.closest('.choice-grid');
-  if (grid) grid.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected','selected-purple','selected-green'));
-  el.classList.add('selected-green');
-  const input = document.getElementById('bld-agent-shape');
-  if (input) input.value = shape;
-  if (typeof persistBuildDraft === 'function') persistBuildDraft();
-}
-
-const AGENT_SHAPES = {
-  answer: { name: 'Answer agent',
-    spec: `This is an ANSWER AGENT — the default, cheapest shape. A person asks, Lightchain's AI answers once, and that answer costs 0.02 to 0.2 LCAI. It does nothing when nobody is asking.` },
-  idea: { name: 'Idea agent',
-    spec: `This is an IDEA AGENT. It runs on its own in the background — generating ideas, or two AI voices talking to each other — without waiting for a person. IMPORTANT: it calls the AIVM on every turn, so it costs 0.02 to 0.2 LCAI PER TURN (it depends on the AI model) whether or not anyone is watching. The plan must state this running cost plainly.` },
-  watcher: { name: 'Watcher agent',
-    spec: `This is a WATCHER AGENT. It checks something on a schedule — a web page, a price, a feed — and reports changes. Plain watching (fetching and comparing) is FREE. It only calls the AIVM (and pays (0.02 to 0.2 LCAI, depending on the AI model)) when it needs the AI to judge, summarize, or decide something about what it found. The plan must make clear which steps are free vs paid.` }
-};
-
-function buildAgentPrompt(shapeKey, description, users, audiencePrompt, isExisting, material) {
-  const shape = AGENT_SHAPES[shapeKey] || AGENT_SHAPES.answer;
-  const matBlock = (isExisting && material && material.hasMaterial)
-    ? `\n\n=== MY EXISTING MATERIALS (starting point — use these; do not ignore) ===\n${material.fileBlocks ? material.fileBlocks + '\n\n' : ''}${material.pasted ? '--- PASTED CODE ---\n' + material.pasted + '\n\n' : ''}${material.errors ? '--- ERRORS / LOGS ---\n' + material.errors + '\n\n' : ''}=== END MATERIALS ===\n`
-    : '';
-  return `I want to build an AI AGENT on Lightchain: something that uses AI to answer people or do a job.
-
-${shape.spec}
-
-What my agent should do:
-${description || '(see materials below)'}
-${users ? 'Who it is for: ' + users : ''}
-
-${audiencePrompt}${matBlock}
-
-The first version is always the starter app below: a page where people ask and the agent answers. If my agent should work by itself while nobody is there, list that under what the first version leaves out, say what it would cost to run, and say that this part needs someone who writes code.
-Write this for someone who has never coded before.${BUILD_PLAN_RULES}`;
-}
-
 const DEMO_APPS = [
   {id:'lightweather', name:'LightWeather'},
   {id:'scexplainer', name:'Smart Contract Explainer'},
@@ -3309,6 +3201,7 @@ It cannot share one person's list with others, send reminders, take payments, sh
 WRITE THE PLAN with these headings, in plain words, 350 words at most in all:
 ## What you are building
 A name (if I did not give one) and what the first version does, using only what the starter app can do.
+If I ask for something that does jobs by itself while nobody has the page open (watch, reply, buy, post, work on a timer), that is an AI agent. Then begin this part with a kind sentence that says so: Orca App Builder makes apps that people open and use, and PurpleAgent is the place for AI agents. Then plan the part of my idea that does work as an app, and do not repeat this below. An app where people ask and get an answer is not an agent, so say nothing about agents then.
 ## What Lightchain's AI does in it
 The one or two jobs that help most in THIS app, with two questions a person would really ask and what a good answer tells them. Say honestly what the AI cannot do there. The AI can be wrong. If a wrong answer could hurt somebody (medicine, health, safety, large sums), say that in bold, say what to check instead (the pill box, the doctor's list, the bill itself), and give the AI only jobs where a mistake does no harm, also in the questions and the ai job below.
 ## What the first version leaves out
@@ -3471,8 +3364,6 @@ function collectBuildDraftFromDom() {
   const generating = resultHtml.includes('ai-thinking');
   return {
     step: bldCurrentStep,
-    kind: document.getElementById('bld-kind')?.value || 'app',
-    shape: document.getElementById('bld-agent-shape')?.value || 'answer',
     mode: document.getElementById('bld-mode')?.value || '',
     audience: document.getElementById('bld-audience')?.value || '',
     description: document.getElementById('bld-description')?.value || '',
@@ -3622,8 +3513,6 @@ function restoreBuildSessionOnLoad() {
   showSection('build');
 
   // Put back every choice first. Pressing a card saves the draft, so work from the copy read above.
-  if (draft.kind) pickCard('bld-kind', draft.kind);
-  if (draft.kind === 'agent' && draft.shape) pickCard('bld-agent-shape', draft.shape);
   if (draft.mode) pickCard('bld-mode', draft.mode);
   if (draft.audience) pickCard('bld-audience', draft.audience);
   updateBldNextState();
@@ -3937,8 +3826,6 @@ function resetBuildWizard() {
   }
   syncBldExistingUI('');
   updateBldNextState();
-  pickCard('bld-agent-shape', 'answer');
-  pickCard('bld-kind', 'app');
   clearBuildDraftStorage();
   persistBuildDraft({
     step: 1,
@@ -3990,14 +3877,7 @@ function bldGenerate() {
   const audience = getBuildAudience();
   const audiencePrompt = getBuildAudiencePrompt(audience);
   const helpLabel = { finish: 'finish / complete what I started', fix: 'fix what is broken', review: 'review for issues' }[(material && material.help) || 'finish'];
-  const kind = document.getElementById('bld-kind')?.value || 'app';
-  const isAgent = kind === 'agent';
-  let prompt;
-  if (isAgent) {
-    const shapeKey = document.getElementById('bld-agent-shape')?.value || 'answer';
-    prompt = buildAgentPrompt(shapeKey, description, users, audiencePrompt, isExisting, material);
-  } else {
-  prompt = isExisting
+  const prompt = isExisting
     ? `I have already started building an app and want it connected to Lightchain's AI. I uploaded and/or pasted my existing work as the starting point. Help type: ${helpLabel}.
 
 What the app is supposed to do:
@@ -4019,7 +3899,6 @@ ${users ? 'Target users: ' + users : ''}
 ${audiencePrompt}
 
 Write this for someone who has never coded before.${BUILD_PLAN_RULES}`;
-  }
 
   const most = AI_MAX_CHARS - (isExisting && material.hasMaterial ? TRIED_ROOM : 0);
   if (prompt.length > most) {
@@ -5079,7 +4958,7 @@ function makerFrom(health) {
 }
 function syncMaker() {
   const card = document.getElementById('maker-card');
-  const fits = document.getElementById('bld-kind').value === 'app' && document.getElementById('bld-mode').value !== 'existing';
+  const fits = document.getElementById('bld-mode').value !== 'existing';
   card.style.display = _makerOn && fits ? '' : 'none';
   if (_making) return;
   const made = getMade();

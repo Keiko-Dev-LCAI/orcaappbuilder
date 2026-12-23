@@ -14,7 +14,7 @@ window.ORCAAPP_WORDS = {
     ["ABI", "Application binary interface. A list of what a smart contract can do, so an app knows how to talk to it.", ["ABI"], 0],
     ["Access token", "A pass a website gives a program after sign-in. It works like a password for a while, so keep it secret.", ["access token", "access tokens", "bearer token"], 0],
     ["AI", "A program that answers questions and writes text. It can be wrong, so check what matters.", [], 3],
-    ["AI agent", "An app that uses AI to answer people or do a job.", ["AI agent", "AI agents"], 3],
+    ["AI agent", "An AI that does a job for you by itself, also while you are away. An app is different: people open it and use it.", ["AI agent", "AI agents"], 3],
     ["AI model", "The brain behind the answers. There are many. Bigger ones often answer better and cost more.", ["AI model", "AI models", "model", "models"], 3],
     ["Airdrop", "Free coins sent to many wallets. Scammers use fake ones to get people to connect a wallet.", ["airdrop", "airdrops"], 0],
     ["AIVM", "The part of Lightchain that answers AI questions.", ["AIVM"], 3],
