@@ -45,4 +45,4 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left}
 .kit-veil>.card{max-width:440px;margin:0}
 .kit-foot{color:var(--soft);font-size:16px}
 .kit-foot a{color:inherit}
-@media print{.kit-foot,.kit-say,.no-print,button{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}.new-page{break-before:page}h1.new-page,.new-page:first-child{break-before:auto}.grid:has(>.new-page),.row:has(>.new-page){display:block}.new-page table{font-size:20px;table-layout:fixed}.new-page td{padding:18px 8px}}
+@media print{.kit-foot,.kit-say,.no-print,button{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}.new-page{break-before:page}h1.new-page,.new-page:first-child{break-before:auto}.grid:has(>.new-page),.row:has(>.new-page){display:block}.grid>.new-page table{font-size:20px;table-layout:fixed}.grid>.new-page td{padding:18px 8px}}

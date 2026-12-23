@@ -90,7 +90,7 @@ const AppMaker = (function () {
       key: function (i) { return Object.keys(store)[i] || null; }, get length() { return Object.keys(store).length; },
     };
     ['localStorage', 'sessionStorage'].forEach(function (n) { Object.defineProperty(window, n, { value: bag }); });
-    const out = { errors: [], blocked: [], popups: [], wide: [], dead: [], pressed: 0, typed: false, markup: false, empty: false, unnamed: 0, lives: 0, guessed: [], refused: [], once: [] };
+    const out = { errors: [], blocked: [], popups: [], wide: [], dead: [], pressed: 0, typed: false, markup: false, empty: false, unnamed: 0, lives: 0, guessed: [], refused: [], once: [], daily: [], garbled: [] };
     const note = function (list, text) { if (list.length < 6 && !list.includes(text)) list.push(text); };
     let doing = 'opening the page';
     addEventListener('error', function (e) { note(out.errors, (e.message || 'error') + ' while ' + doing); });
@@ -179,7 +179,11 @@ const AppMaker = (function () {
       eye.disconnect();
       measure();
       if (document.querySelector(ROOT + ' [data-try]')) out.markup = true;
-      if (/Maple/.test(document.querySelector(ROOT).innerText)) out.typed = true;
+      const words = document.querySelector(ROOT).innerText;
+      if (/Maple/.test(words)) out.typed = true;
+      // What a script shows when it puts the wrong kind of thing on the page.
+      const junk = words.match(/\[object \w+\]|\bundefined\b|\bNaN\b|Invalid Date/);
+      if (junk) note(out.garbled, junk[0]);
       return moved || acted || before !== JSON.stringify(store) + fields().map(function (n) { return n.value + n.checked; }).join();
     }
     async function go() {
@@ -237,7 +241,7 @@ const AppMaker = (function () {
         if (!find()) continue;
         await press(find());
         const said = Array.from(document.querySelectorAll('.kit-say')).map(function (n) { return n.textContent.trim(); }).join(' ');
-        if (said && kept === JSON.stringify(store)) note(out.once, 'Pressing "' + label + '" a second time with the same entry adds nothing. The app says: "' + said.replace(/<\/?i[^>]*>/g, '').slice(0, 160) + '"');
+        if (said && kept === JSON.stringify(store)) note(typed.length ? out.once : out.daily, 'Pressing "' + label + '" a second time with the same entry adds nothing. The app says: "' + said.replace(/<\/?i[^>]*>/g, '').slice(0, 160) + '"');
       }
       out.dead = Array.from(works).filter(function (w) { return !w[1]; }).map(function (w) { return w[0]; }).slice(0, 6);
       out.kept = JSON.parse(best);
@@ -302,6 +306,7 @@ const AppMaker = (function () {
     if (one.dead.length) (outside.length ? unsure : found).push('Nothing happens after pressing: ' + one.dead.join(', ') + '.');
     if (one.refused.length) found.push('A number box does not take ' + one.refused.join(' or ') + ', though it takes parts of a number. Write step="any" in that box.');
     if (one.markup) found.push('What a visitor types is treated as page code. If other people see it, a stranger could run a script on their screen. In the script, put typed words in with textContent, not innerHTML.');
+    if (one.garbled.length) found.push('The page shows "' + one.garbled.join('" and "') + '" where people should read words or numbers.');
     if (one.unnamed) found.push((one.unnamed === 1 ? 'One box has' : one.unnamed + ' boxes have') + ' no label. People who listen to the page cannot tell what to type there.');
     if (Object.keys(one.kept || {}).length) {
       const two = await runFrame(page, one.kept, false, 'body');
@@ -338,7 +343,9 @@ const AppMaker = (function () {
       faults.push('It looks up "' + x + '" before the person typed anything. Only the person knows what to look up. Let them type it, keep it with kit.save, and look up nothing until then.');
     });
     if (one.unnamed) faults.push(one.unnamed + ' input(s) have no label.');
-    parts.once = one.once;
+    if (one.garbled.length) faults.push('The page shows "' + one.garbled.join('" and "') + '" where a person should read words or numbers. Give kit.make its parts one after the other with commas. Never join parts with +.');
+    parts.once = one.once.concat(one.daily);
+    parts.daily = one.daily;
     if (!faults.length && Object.keys(one.kept || {}).length) {
       const two = await runOnce(parts, files, one.kept, false);
       if (!two) return ['The page froze when it was opened again with saved entries.'];
@@ -396,12 +403,15 @@ const AppMaker = (function () {
   async function make(idea, ask, step) {
     const request = 'THE IDEA:\n---\n' + idea + '\n---';
     const missing = function (r) { return (r.asked || []).filter(function (x) { return !x.done; }).length; };
-    const better = function (a, b) { return a.faults.length < b.faults.length || (a.faults.length === b.faults.length && missing(a) < missing(b)); };
+    const better = function (a, b) { return a.faults.length < b.faults.length || (a.faults.length === b.faults.length && (missing(a) < missing(b) || (missing(a) === missing(b) && !(a.parts.daily || []).length && (b.parts.daily || []).length > 0))); };
+    // A press that counts only once a day is asked about once. The writer keeps it when the idea says so.
+    let asked = false;
+    const pressedTwice = function (r) { return r.faults.length ? [] : (r.parts.daily || []).map(function (x) { return x + ' People do things more than once a day. Make every press count, unless the idea itself says once a day.'; }); };
     let best = null;
     let last = null;
     for (let left = ANSWERS; left > 0;) {
       step(last ? 'fix' : 'write');
-      const wrong = last && last.faults.concat((last.asked || []).filter(function (x) { return !x.done; }).map(function (x) { return 'Asked for but not right: ' + x.asked + '. ' + x.why; }));
+      const wrong = last && last.faults.concat((last.asked || []).filter(function (x) { return !x.done; }).map(function (x) { return 'Asked for but not right: ' + x.asked + '. ' + x.why; }), pressedTwice(last));
       let parts;
       try {
         parts = read(await ask(!last ? request : request + (last.parts.main ? '\n\nYour last version is below. Someone used it and found these problems:\n' : '\n\nYour last try did not work:\n')
@@ -424,7 +434,9 @@ const AppMaker = (function () {
         throw e;
       }
       if (!best || better(last, best)) best = last;
-      if (!last.faults.length && (!missing(last) || left < 2)) break;   // a repair for something missing has to be compared again
+      const twice = !asked && !last.faults.length && pressedTwice(last).length > 0;
+      if (twice) asked = true;
+      if (!last.faults.length && ((!missing(last) && !twice) || left < 2)) break;   // a repair for something missing has to be compared again
     }
     return best;
   }
