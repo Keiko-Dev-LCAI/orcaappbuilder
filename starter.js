@@ -126,6 +126,8 @@ async function downloadStarter() {
   if (onPhone()) { note.textContent = PHONE_NOTE; return; }
   const words = starterFromForm();
   if (!words.name) { note.textContent = 'Give your app a name first.'; document.getElementById('starter-name').focus(); return; }
+  // The AI makes up examples for the owner's facts. Everyone would read them, so they are changed or cleared first.
+  if (words.shown.some(s => /^example:/i.test(s))) { note.textContent = 'Some facts still start with "Example:". They are made up. Write your own, or clear the box, then press Download again.'; document.getElementById('starter-shown').focus(); return; }
   if (words.link && !/^https:\/\/\S+\.\S+/.test(words.link)) { note.textContent = 'The extra button needs a full web address that starts with https://'; document.getElementById('starter-link').focus(); return; }
   try {
     const res = await fetch('starter/main.py?v=' + document.getElementById('starter-card').dataset.file, { signal: AbortSignal.timeout(20000) });
@@ -148,5 +150,9 @@ function onPhone() {
   const nav = navigator;
   return !!(nav.userAgentData && nav.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(nav.userAgent)
     || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1);
+}
+// A button and not a link: Cloudflare rewrites mail links that stand in the page.
+function emailLink() {
+  location.href = 'mailto:?subject=' + encodeURIComponent('Build my app') + '&body=' + encodeURIComponent('Open this on my Windows PC: https://orcaappbuilder.win');
 }
 if (onPhone()) document.documentElement.classList.add('on-phone');

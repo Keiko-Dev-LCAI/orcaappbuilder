@@ -128,7 +128,6 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;ba
 .phone-only{display:none}
 .on-phone .phone-only{display:block}
 .on-phone .pc-only{display:none!important}
-.phone-card a.btn{justify-content:center;text-align:center;text-decoration:none}
 .phone-card p{margin:0 0 12px;line-height:1.5}
 
 #section-home.section.active{height:100%;}
@@ -938,7 +937,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
   <div class="h2-r phone-only phone-card">
    <p><strong>Building is done on a Windows PC.</strong></p>
    <p>On your phone you can read everything here: how it works, the glossary and all the lessons. When you are at your PC, open orcaappbuilder.win and type your idea.</p>
-   <div class="h2-act"><button class="btn cta" type="button" onclick="showSection('learn')">See how it works</button><a class="btn btn-ghost" href="mailto:?subject=Build%20my%20app&amp;body=Open%20this%20on%20my%20Windows%20PC%3A%20https%3A%2F%2Forcaappbuilder.win">Email the link to myself</a></div>
+   <div class="h2-act"><button class="btn cta" type="button" onclick="showSection('learn')">See how it works</button><button class="btn btn-ghost" type="button" onclick="emailLink()">Email the link to myself</button></div>
   </div>
   <div class="h2-r pc-only">
    <label class="h2-lab" id="idea-label" for="idea-box">What do you want to build?</label>
@@ -2259,7 +2258,7 @@ git push origin main</pre></div>
               <li><span class="start-here-num">3</span><span id="bld-start-s3">Stuck on anything? Ask in the chat — you never have to figure out code alone.</span></li>
             </ol>
           </div>
-          <div class="card" id="starter-card" data-file="43ce0ec58d" style="display:none;margin-top:16px;">
+          <div class="card" id="starter-card" data-file="2641354042" style="display:none;margin-top:16px;">
             <div class="card-title">Your starter app</div>
             <p class="starter-soft">This is a working app, already connected to Lightchain's AI. We filled it in from your idea. Change any words you like, then download it. You can come back and do it again.</p>
             <div id="starter-fields" class="starter-fields"></div>
@@ -2775,7 +2774,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
 
 <script src="words.js?v=24543fed7a"></script>
 <script src="app-maker.js?v=5b3c89007c"></script>
-<script src="starter.js?v=c1628d92e9"></script>
+<script src="starter.js?v=cd328d4978"></script>
 <script src="i18n-ui.js?v=28448a9f7b"></script>
 
 <!-- ═══ JAVASCRIPT ═══ -->
@@ -3213,26 +3212,15 @@ function pickBrainstormOption(n) {
   bldCurrentStep = 2;
   updateBldProgress();
   const audiencePrompt = getBuildAudiencePrompt(getBuildAudience());
-  const prompt = `From the brainstorm ideas below, I want to build Option ${n}. Please create a complete, detailed build plan for that specific idea.
+  const prompt = `I want to build Option ${n} from the ideas below, and connect it to Lightchain's AI. Use the name it has there, and plan only that one.
 
-The brainstorm results were:
+THE IDEAS:
 ${_lastBrainstormReply.slice(0, 6000)}
 
 ${audiencePrompt}
 
-Build plan should include:
-1. App name (use the one suggested for Option ${n})
-2. One-paragraph plain-English description of what we are building
-3. Do I need a smart contract? (Yes/No and why in one simple sentence — prefer "No" if a simpler option works)
-4. Do I need a server in the cloud? (Yes/No and why — only if the app needs AI or saved data)
-5. Tools needed: one real product by name, with its web address, for each part (no SDKs or dev packages)
-6. Step-by-step build order (5-8 numbered steps — simplest path first)
-7. Estimated time to build (in hours, for a complete beginner using AI tools)
-8. Biggest challenge to be aware of upfront
-
 Write this for someone who has never coded before.${BUILD_PLAN_RULES}`;
-
-  writePlan('Building your plan for Option ' + n, '🔨 Build Plan — Option ' + n, prompt);
+  writePlan('Building your plan for Option ' + n, '🔨 Build Plan — Option ' + n, prompt, 'Option ' + n + ' in these ideas: ' + _lastBrainstormReply);
 }
 
 let _ideasRun = 0;
@@ -3308,36 +3296,38 @@ After the 3 ideas, recommend which one you think is the best fit for a first-tim
 // ── BUILD WIZARD ──
 const BUILD_PLAN_RULES = `
 
+Today is ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}.
+
 HOW EVERY APP HERE IS MADE
 Each person gets a starter app: one ready file that already works and is already connected to Lightchain's AI. I fill it in with the words you give at the end. It can do this and nothing more:
 - show the name, one sentence, and facts from the owner that everyone with the link can read
-- keep a simple list of written lines that each person adds for themselves, on their own device
-- answer questions with Lightchain's AI, which knows today's date, the owner's facts and that person's own list
-- show one extra button that opens another web page
+- keep a simple list of written lines that each person adds for themselves. It stays on their own device, also after the page is closed, and each line shows the day and time it was written
+- answer questions with Lightchain's AI, which knows the date and time, the owner's facts and that person's own list with those times
+- show one extra button that opens another web page, one link in all
 It cannot share one person's list with others, send reminders, take payments, show pictures or have sign-in.
 
 WRITE THE PLAN with these headings, in plain words, 350 words at most in all:
 ## What you are building
 A name (if I did not give one) and what the first version does, using only what the starter app can do.
 ## What Lightchain's AI does in it
-The one or two jobs that help most in THIS app, with two questions a person would really ask and what a good answer tells them. Say honestly what the AI cannot do there.
+The one or two jobs that help most in THIS app, with two questions a person would really ask and what a good answer tells them. Say honestly what the AI cannot do there. The AI can be wrong. If a wrong answer could hurt somebody (medicine, health, safety, large sums), say that in bold, say what to check instead (the pill box, the doctor's list, the bill itself), and give the AI only jobs where a mistake does no harm, also in the questions and the ai job below.
 ## What the first version leaves out
 What I asked for that the starter app cannot do. If nothing is left out, say so.
 Then one line with only this: [STEPS]
 I put the exact building steps and the costs there myself. Do not write steps, costs, accounts, keys or hosting anywhere in your answer.
 ## When it works, make it better
-One to four next things, only for what was left out. For each, name one real product a beginner can use in a browser without code, with its web address, say what to make there, and say to paste its link into the extra button of the starter app. If a part should not be done alone by a beginner (card payments, passwords, other people's health or children's records, a phone app store), say so kindly, and say to show this plan to someone who builds apps.
+One to four next things, only for what was left out. For each, name one real product that does that whole job and that a beginner can use in a browser without code, with its web address, say what to make there, and say to paste its link into the extra button of the starter app. If a part should not be done alone by a beginner (card payments, passwords, other people's health or children's records, a phone app store), say so kindly, and say to show this plan to someone who builds apps.
 
 AFTER THE PLAN write the word STARTER on a line of its own, then these lines, each filled in for this app:
 name: the name, 4 words at most
 sentence: what a person can do here, one short sentence
 people add: what one line in the person's own list is, with "a" or "an" (a bill). Write none if visitors only read and ask
-sample: one realistic line for that list, with what the AI needs to answer, such as the amount and the date. Or none
-questions: three short questions a person would press, with | between them. The AI must be able to answer them from the list, the owner's facts and today's date
+sample: one realistic line for that list, with dates close to today. It holds everything the AI needs for the three questions below. Or none
+questions: three short questions a person would press, with | between them. Answer each one yourself from the sample line, the owner's facts and today's date. If something is missing, put it in the sample line or pick another question
 everyone sees: only if the owner has facts to share with all visitors: two or three made-up examples, each starting with "Example:", with | between them. Otherwise none
 ai job: two or three sentences that tell the AI how to help in this app
 
-RULES: no code. No jargon without a few plain words that explain it. Never say the app does something the starter app cannot do. Never promise a price or a feature you are not sure of.`;
+RULES: use only what I told you about myself and the people who will use it. No code. No jargon without a few plain words that explain it. Never say the app does something the starter app cannot do. Never promise a price or a feature you are not sure of.`;
 
 function getBuildAudience() {
   return document.getElementById('bld-audience')?.value || 'friends';
@@ -3351,7 +3341,7 @@ function getBuildAudiencePrompt(audience) {
   if (a === 'hub') {
     return `MY GOAL: I want strangers to find this app and use it. The Lightchain dApp Hub (https://hub.lightchain.ai) can list it later, when it works well.`;
   }
-  return `MY GOAL: I want to share this with friends or a small group. They open it on their phones.`;
+  return `MY GOAL: I may send the link to people I know, and they can open it on a phone.`;
 }
 
 // Every build plan comes through writePlan. Leaving the plan screen retires the running request, so a late answer

@@ -51,8 +51,9 @@ def models():
 def ask(question, items, today):
     use = models()
     about = ['You are the helper inside an app called ' + APP['name'] + '. ' + APP['intro'], APP['job'],
-             'Use short, plain sentences and no tables. Today is ' + today + '.',
-             'Use only the facts below and what the person writes. If the answer is not there, say so. Never make up a date, a price or a name.']
+             'Use short, plain sentences and no tables. It is now ' + today + '.',
+             'Use only the facts below and what the person writes. If the answer is not there, say so. Never make up a date, a price or a name.',
+             'If a wrong answer could hurt somebody, give only what is written down and tell them to check it with a person who knows.']
     if APP['shown']:
         about.append('Facts from the owner of the app:\n- ' + '\n- '.join(APP['shown']))
     if APP['item']:
@@ -124,7 +125,7 @@ h2{margin:0 0 10px;font-size:21px}p{margin:0 0 14px}.soft{color:#CCCEEF}.cols{di
 label{display:block;font-weight:700;margin-bottom:6px}input,textarea{width:100%;font:inherit;color:#fff;background:#14152C;border:2px solid #5B4BFF;border-radius:10px;padding:12px}
 textarea{min-height:92px;resize:vertical}button,.go{font:inherit;font-weight:700;color:#fff;background:#5B4BFF;border:0;border-radius:10px;padding:12px 18px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-block}
 button.quiet{background:none;border:1px solid #6d70a8;font-weight:600}button:disabled{opacity:.6;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-ul{list-style:none;margin:12px 0 0;padding:0}li{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #3A3D6B;padding:10px 0;overflow-wrap:anywhere}li span{min-width:0}
+ul{list-style:none;margin:12px 0 0;padding:0}li{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #3A3D6B;padding:10px 0;overflow-wrap:anywhere}li span{min-width:0}li small{display:block;color:#CCCEEF;font-size:14px}
 #answer{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:14px}.small{font-size:15px}[hidden]{display:none!important}a{color:#CCCEEF}
 </style></head><body><main>
 <h1 id="name"></h1><p class="soft" id="intro"></p><p id="linkline" hidden><a class="go" id="link" target="_blank" rel="noopener"></a></p>
@@ -139,7 +140,7 @@ ul{list-style:none;margin:12px 0 0;padding:0}li{display:flex;gap:12px;align-item
 const APP = /*APP*/;
 const $ = id => document.getElementById(id), KEEP = 'my-list';
 let list = [];
-try { const kept = JSON.parse(localStorage.getItem(KEEP)); if (Array.isArray(kept)) list = kept.filter(x => typeof x === 'string'); } catch (e) {}
+try { const kept = JSON.parse(localStorage.getItem(KEEP)); if (Array.isArray(kept)) list = kept.filter(x => x && typeof x.text === 'string'); } catch (e) {}
 document.title = $('name').textContent = APP.name;
 $('intro').textContent = APP.intro;
 if (/^https:\/\//.test(APP.link)) { $('linkline').hidden = false; $('link').href = APP.link; $('link').textContent = APP.linkText || 'Open'; }
@@ -149,16 +150,17 @@ $('listcard').hidden = !APP.item;
 $('listname').textContent = 'My list';
 $('entrylabel').textContent = 'Add ' + APP.item;
 $('entry').placeholder = APP.sample ? 'Example: ' + APP.sample : '';
+const now = () => new Date().toLocaleString('en-US', {weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
 function draw() {
-  $('list').replaceChildren(...(list.length ? list.map((text, at) => {
+  $('list').replaceChildren(...(list.length ? list.map(({text, when}, at) => {
     const li = document.createElement('li'), words = document.createElement('span'), out = document.createElement('button');
-    words.textContent = text; out.textContent = 'Remove'; out.type = 'button'; out.className = 'quiet'; out.setAttribute('aria-label', 'Remove ' + text);
+    words.textContent = text; words.append(Object.assign(document.createElement('small'), {textContent: when})); out.textContent = 'Remove'; out.type = 'button'; out.className = 'quiet'; out.setAttribute('aria-label', 'Remove ' + text);
     out.onclick = () => { list.splice(at, 1); keep(); };
     li.append(words, out); return li;
   }) : [Object.assign(document.createElement('li'), {textContent: 'Nothing here yet. Add the first one above.'})]));
 }
 function keep() { try { localStorage.setItem(KEEP, JSON.stringify(list)); } catch (e) { $('answer').textContent = 'This browser could not save your list.'; } draw(); }
-$('add').onsubmit = e => { e.preventDefault(); const text = $('entry').value.trim(); if (!text) { $('entry').focus(); return; } if (list.length >= 100) { $('answer').textContent = 'The list holds 100 lines. Remove one first.'; return; } list.push(text); $('entry').value = ''; $('entry').focus(); keep(); };
+$('add').onsubmit = e => { e.preventDefault(); const text = $('entry').value.trim(); if (!text) { $('entry').focus(); return; } if (list.length >= 100) { $('answer').textContent = 'The list holds 100 lines. Remove one first.'; return; } list.push({text, when: now()}); $('entry').value = ''; $('entry').focus(); keep(); };
 APP.asks.forEach(text => { const b = document.createElement('button'); b.type = 'button'; b.className = 'quiet'; b.textContent = text; b.onclick = () => { $('question').value = text; send(); }; $('asks').append(b); });
 const wait = ms => new Promise(r => setTimeout(r, ms));
 let busy = false;
@@ -170,8 +172,7 @@ async function send() {
   const began = Date.now(), tick = setInterval(() => { $('answer').textContent = 'Lightchain is working on it. This can take a minute or two. ' + Math.round((Date.now() - began) / 1000) + ' seconds.'; }, 1000);
   let said = '';
   try {
-    const today = new Date().toLocaleDateString('en-US', {weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'});
-    let got = await (await fetch('api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question, items: APP.item ? list : [], today})})).json();
+    let got = await (await fetch('api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question, items: APP.item ? list.map(x => x.text + ' (written down ' + x.when + ')') : [], today: now()})})).json();
     let lost = 0;
     while (got.number && Date.now() - began < 600000) {
       await wait(2500);
@@ -228,7 +229,7 @@ class App(BaseHTTPRequestHandler):
             size = int(self.headers.get('Content-Length') or 0)
             data = json.loads(self.rfile.read(size)) if 0 < size <= 60000 else {}
             question = str(data['question']).strip()[:1500]
-            items = [str(x)[:200] for x in list(data.get('items') or [])[:100]]
+            items = [str(x)[:260] for x in list(data.get('items') or [])[:100]]
             today = str(data.get('today') or '')[:60]
         except (ValueError, KeyError, TypeError, AttributeError):
             question = ''
