@@ -5,10 +5,25 @@
 const BUILD_STEPS = `## Build it and connect it to Lightchain
 You need a Windows PC with Chrome or Edge. Everything happens in the browser, and there is no code to write.
 1. **Get your app.** On the Build page, look at the box called **Your starter app** under your plan. Change any words you like, then press **Download my app**. You get one file, **main.py**, in your Downloads folder. If the browser asks about the file, choose Keep. If the name came out as main (1).py, rename it to main.py.
-2. **Make your AI key.** The key lets your app ask Lightchain's AI and pay for the answers with your LCAI. Open https://chat.lightchain.ai and connect the wallet that holds your LCAI. Then open its Developer page: https://chat.lightchain.ai/developer. Add a little LCAI to the balance there, 5 is plenty to start, and approve it in your wallet. Make a key and give it a spending limit. The key starts with lcai_ and is shown only once, so copy it into Notepad right away. It works like a password and goes in one place only, Railway, in step 4. Never put it in main.py, on GitHub or in a chat. (Is your LCAI still on Ethereum? Move it first with https://bridge.lightchain.ai.)
-3. **Put your file on GitHub.** GitHub is a free place to keep app files. Open https://github.com and sign in or make an account. Press **+**, then **New repository**. Type a short name with no spaces, choose **Private**, turn on **Add README** and press **Create repository**. Then press **Add file**, **Upload files**, drag main.py in, and press **Commit changes**.
-4. **Put your app online.** Railway is a company that runs apps. Open https://railway.com and sign in with GitHub. Press **New Project**, choose **Deploy from GitHub repo** and pick your repository. Open the **Variables** tab, add one called **LIGHTCHAIN_API_KEY**, paste your key as its value, and press **Deploy** so the change counts. Then open **Settings**, find **Networking** and press **Generate Domain**. That gives you a free web address that ends in up.railway.app.
-5. **Try it.** Open that address and ask the AI a question. The answer can take a minute or two. Under it you see a Lightchain job number. That is how you know your app is connected to Lightchain's AI.
+2. **Make your AI key.** The key lets your app ask Lightchain's AI and pay for the answers with your LCAI. (Is your LCAI still on Ethereum? Move it first with https://bridge.lightchain.ai.)
+   - Open https://chat.lightchain.ai and press **Connect Wallet**. Use the wallet that holds your LCAI, and sign the message it shows.
+   - Open https://chat.lightchain.ai/developer. If you land on the chat page again, you are not signed in yet.
+   - Press **Top up**, type 5, press **Deposit** and say yes in your wallet. Keep a little more than 5 in the wallet for the network fee.
+   - Look for the word **Authorized**. It means Lightchain may pay for your answers from that balance. If it says **Not authorized**, press **Top up** and then **Authorize**.
+   - Press **Create key**. Type any name, and type 5 under **Lifetime spend cap**, the most this key can ever spend. Press **Create key** again.
+   - Press **Copy key** and paste it into Notepad right away. It starts with lcai_ and is shown only once.
+   - The key works like a password. It goes in one place only, Railway, in step 4. Never put it in main.py, on GitHub or in a chat.
+3. **Put your file on GitHub.** GitHub is a free place to keep app files.
+   - Open https://github.com and sign in or make an account. If you already have one, use that. Railway, in step 4, limits some new accounts.
+   - Press **+**, then **New repository**. Type a short name with no spaces, choose **Private**, turn on **Add README** and press **Create repository**.
+   - Press **Add file**, then **Upload files**. Drag main.py in and press **Commit changes**.
+4. **Put your app online.** Railway is a company that runs apps.
+   - Open https://railway.com and sign in with GitHub.
+   - Press **New Project** and choose **GitHub repo**. If your repository is not in the list, choose **Configure GitHub App**, let Railway see that repository, and come back.
+   - Pick your repository and press **Deploy Now**. Then click the box with its name.
+   - Open **Variables** and press **New Variable**. The name is **LIGHTCHAIN_API_KEY** and the value is your key. Add it, then press **Deploy**. Without that last press the key does not count.
+   - Open **Settings**, find **Networking** and press **Generate Domain**. That gives you a free web address that ends in up.railway.app.
+5. **Try it.** Open that address and ask the AI a question. The answer can take a minute or two. Under it you see a Lightchain job number. That is how you know your app is connected to Lightchain's AI. If something is wrong, the app says what it is in plain words.
 6. **Check it and share it.** Paste the address into **Launch Check** here. Then send the link to people. They can use your app on a phone.
 7. **Your own web address, only if you want one.** The free address works for as long as you like. An address like yourname.com costs a yearly fee at a shop such as https://www.namecheap.com or https://www.cloudflare.com. To use it for this app you also need Railway's Hobby plan. In Railway open **Settings**, **Networking**, add your address as a custom domain, and copy the two records it shows you to the shop where you bought the address.`;
 
@@ -16,8 +31,9 @@ const BUILD_COSTS = `## What it costs
 - Each AI answer: 0.04 LCAI with the AI model we picked. So 5 LCAI pays for about 120 answers. Other models cost 0.02 to 0.2 LCAI.
 - GitHub and the web address: free.
 - Railway: free to start, with no credit card. You begin on a 30-day trial. **When it ends your app stops** until you open https://railway.com/workspace/plans, choose the **Free** plan and deploy the app again. The Free plan includes $5 of use a month. Your app sleeps when nobody uses it, so the first visit takes a little longer.
+- Railway checks your GitHub account by itself. A new account can end up on a **Limited Trial**, where apps cannot reach every place on the internet. If your app says it cannot reach Lightchain, open https://railway.com/verify. If Railway still says no, the Hobby plan takes that limit away.
 - An app that never sleeps, or that has your own web address, needs Railway's Hobby plan: $5 a month in December 2026. Prices change, so look at https://railway.com/pricing.
-- Your app stops at 20 answers for one visitor and 50 for everyone in a day. The count starts again when the app has been asleep, so the **spending limit on your key** is what really protects your LCAI. Nobody can spend more than you added.`;
+- Your app stops at 20 answers for one visitor and 50 for everyone in a day. The count starts again when the app has been asleep, so the **spend cap on your key** is what really protects your LCAI. Nobody can spend more than you added.`;
 
 const STARTER_FIELDS = [
   // key, name in the AI's answer, label on the page, help, most characters
@@ -25,11 +41,22 @@ const STARTER_FIELDS = [
   ['intro', 'sentence', 'One sentence under the name', '', 200],
   ['item', 'people add', 'What people add to their own list', 'For example: a bill. Leave it empty for no list.', 60],
   ['sample', 'sample', 'An example of one line in that list', '', 120],
-  ['asks', 'questions', 'Questions people can ask with one press', 'One on each line, 4 at most.', 480],
+  ['asks', 'questions', 'Questions people can ask with one press', 'One on each line, 4 at most. If your app has a list, they show up once something is on it.', 480],
   ['shown', 'everyone sees', 'Facts everyone sees, and the AI uses', 'One on each line, like dates, prices or opening hours. Everyone with the link can read them.', 3000],
   ['job', 'ai job', "What Lightchain's AI does in your app", '', 600],
   ['linkText', '', 'Words on an extra button (optional)', 'For example: Order here.', 40],
   ['link', '', 'Where that button goes (optional)', 'A web address that starts with https://, like a form or a shared sheet you made.', 300]
+];
+
+// Ready-made products a plan may name. Each address was opened and read on 23 December 2026. The AI does not know what has closed since it learned.
+const READY_PRODUCTS = [
+  ['Google Sheets', 'https://sheets.google.com', 'one list or log that several people see and change'],
+  ['Google Forms', 'https://forms.google.com', 'sign-ups, orders without payment, or messages from visitors to the owner'],
+  ['Google Calendar', 'https://calendar.google.com', 'reminders and shared dates'],
+  ['Google Drive', 'https://drive.google.com', 'photos and files'],
+  ['Calendly', 'https://calendly.com', 'visitors who book a time'],
+  ['Square Online', 'https://squareup.com/us/en/online-store', 'selling things and taking card payments'],
+  ['Bitwarden', 'https://bitwarden.com', 'passwords and codes']
 ];
 
 // Outside connections. The names are the KINDS in starter/main.py, which reads the facts. All are free and need no key.
@@ -92,11 +119,11 @@ Otherwise give me the complete new main.py as one file, with nothing left out. A
 
 // Takes the AI's answer apart: the plan people read, and the words for the starter app.
 function readStarter(reply, idea) {
-  const text = String(reply || '').replace(/\r/g, '');
+  const thoughts = readThoughts(String(reply || '').replace(/\r/g, '')), text = thoughts.rest;
   const at = text.search(/^[#*`\s]*STARTER[*:`\s]*$/m);
   const words = { name: '', intro: '', item: '', sample: '', asks: [], shown: [], job: '', link: '', linkText: '', live: '', liveAddress: '', liveAsk: '', liveAsks: [], next: [] };
   const clean = s => s.replace(/[*`]/g, '').trim();
-  const none = s => /^(none|n\/a|-|nothing|empty)\.?$/i.test(s) ? '' : s;
+  const none = s => /^(none\b.*|n\/a|-|nothing|empty)\.?$/i.test(s) ? '' : s;
   if (at >= 0) {
     text.slice(at).split('\n').forEach(function (line) {
       const cut = line.indexOf(':');
@@ -108,12 +135,17 @@ function readStarter(reply, idea) {
       if (key === 'live facts') words.live = (CONNECTIONS.find(c => c[0] && c[0] === value.toLowerCase().split(/\W/)[0]) || [''])[0];
       if (key === 'live questions') words.liveAsks = value.split('|').map(s => s.trim().slice(0, 120)).filter(Boolean).slice(0, 3);
       if (!field) return;
-      words[field[0]] = Array.isArray(words[field[0]]) ? value.split('|').map(s => s.trim()).filter(Boolean) : value.slice(0, field[4]);
+      words[field[0]] = Array.isArray(words[field[0]]) ? value.split('|').map(s => s.trim()).filter(Boolean) : (field[0] === 'sample' ? value.split('|')[0].trim() : value).slice(0, field[4]);
     });
   }
   const plan = (at >= 0 ? text.slice(0, at) : text).replace(/\n[-`\s]*$/, '').trim();
   if (!words.name) words.name = 'My App';
   if (!words.job) words.job = 'Help people with this app: ' + String(idea || '').replace(/\s+/g, ' ').slice(0, 400);
+  words.secrets = !!none(thoughts.said.secrets || '');
+  const left = key => key in thoughts.said && !none(thoughts.said[key]);
+  if (left('outside facts')) words.live = '';
+  if (left('own list')) words.item = words.sample = '';
+  if (words.live && !words.item && !words.shown.length) words.asks = [];
   if (!words.live) words.liveAsks = [];
   if (!words.asks.length && !words.liveAsks.length) words.asks = ['What can you help me with?'];
   words.asks = words.asks.slice(0, 3).map(s => s.slice(0, 120));
@@ -121,11 +153,26 @@ function readStarter(reply, idea) {
   return { plan: plan, words: words };
 }
 
+// Before the plan the AI writes down what it has to keep to. People do not see those lines, but the page keeps to them too.
+function readThoughts(text) {
+  const found = /^[#*`\s]*THINK[*:`\s]*\n([\s\S]*?)(?=^#{1,3} |^[*`\s]*(?:THE )?PLAN\b)/m.exec(text);
+  const said = {};
+  if (found) found[1].split('\n').forEach(function (line) {
+    const part = /^[-•*`\d.\s]*([a-z ]+?)[*`\s]*:[*`\s]*(.*)$/i.exec(line);
+    if (part) said[part[1].toLowerCase()] = part[2].replace(/[*`"“”]/g, '').trim();
+  });
+  return { said: said, rest: found ? text.slice(0, found.index) + text.slice(found.index + found[0].length).replace(/^[*`\s]*(?:THE )?PLAN\b[*:`\s]*\n/, '') : text };
+}
+
+const SECRETS_NOTE = `## Keep secrets out of it
+Never write passwords, PIN codes, or bank, card, insurance or ID numbers in this app. The list is not locked, and it goes to the AI along with each question. For passwords and codes, use an app made to lock them away, such as Bitwarden (https://bitwarden.com).`;
+
 // The steps go where the AI left room for them, or at the end.
 function planWithSteps(plan, words) {
   const steps = BUILD_STEPS + (words && words.live === 'page' ? '\n\n' + PAGE_STEPS : '') + '\n\n' + BUILD_COSTS;
   const room = /^[*`\s]*\[STEPS\][*`\s]*$/m;
-  return (room.test(plan) ? plan.replace(room, () => '\n' + steps + '\n') : plan + '\n\n' + steps) + '\n\n' + GROW_STEPS;
+  const first = words && words.secrets ? SECRETS_NOTE + '\n\n' : '';
+  return (room.test(plan) ? plan.replace(room, () => '\n' + first + steps + '\n') : plan + '\n\n' + first + steps) + '\n\n' + GROW_STEPS;
 }
 
 const STARTER_KEY = 'orcaapp_starter';

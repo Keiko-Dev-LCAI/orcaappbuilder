@@ -51,6 +51,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:18px/1.55 Inter,system
 header,main,footer{width:100%;padding:0 max(20px,4vw)}
 header{padding-top:22px}
 a{color:var(--muted)}
+.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .home{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;color:var(--text);text-decoration:none}
 .home img{width:36px;height:36px;border-radius:50%}
 h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:14px 0 8px}
@@ -74,7 +75,7 @@ footer{padding-top:34px;padding-bottom:40px}
 </head>
 <body>
 <header>
-  <a class="home" href="./"><img src="icon-192.png" alt="">OrcaAppBuilder</a>
+  <div class="top"><a class="home" href="./"><img src="icon-192.png" alt="">OrcaAppBuilder</a><a class="go" href="./">Tell us your app idea</a></div>
   <h1>Glossary: tech words in plain English</h1>
   <p>${words.length} words you may meet when you make an app, use AI, or hear about crypto and Lightchain. You do not have to learn them. Look one up when you need it.</p>
   <label for="find">Find a word</label>

@@ -26,6 +26,16 @@ ok('an unknown connection is none', readStarter('STARTER\nlive facts: stocks\nli
 ok('the way on is in every plan', /Keep going, one change at a time/.test(planWithSteps('p', {})));
 const kinds = [...fs.readFileSync(path.join(root, 'starter/main.py'), 'utf8').matchAll(/^    '(\w+)': \(\w+, '/gm)].map(m => m[1]).join();
 ok('the list and the app know the same connections', kinds === CONNECTIONS.map(c => c[0]).filter(Boolean).join());
+const thought = 'THINK\nsecrets: bank account numbers\ninstead: the bank\nreaders: only her\noutside facts: none\n\n## What you are building\nA list.\n[STEPS]\nSTARTER\nname: Banks\nlive facts: rates\nlive questions: a?\nsample: One | Two';
+for (const text of [thought, thought.replace('THINK', '**THINK**').replace('secrets:', '- **secrets:**'), thought.replace('\n\n## What', '\nPLAN\n## What')]) {
+  const kept = readStarter(text, 'x');
+  ok('thoughts stay hidden', kept.plan.startsWith('## What you are building') && !/THINK|readers/.test(kept.plan));
+  ok('facts nobody asked for stay out', kept.words.live === '' && kept.words.sample === 'One');
+  ok('secrets get the note', planWithSteps(kept.plan, kept.words).includes('Keep secrets out of it'));
+}
+const plain = readStarter('THINK\nsecrets: none\nown list: none\ntell visitors: none.\noutside facts: "weather"\n## A\n[STEPS]\nSTARTER\nname: Sky\npeople add: a note\nsample: x\nquestions: b?\neveryone sees: none\nlive facts: weather\nlive questions: d?', 'x').words;
+ok('parts that are not needed stay out', plain.item === '' && !plain.shown.length && !plain.asks.length && plain.live === 'weather' && plain.liveAsks.length === 1);
+ok('no secrets, no note', !planWithSteps(readStarter(thought.replace('bank account numbers', 'none'), 'x').plan, readStarter(thought.replace('bank account numbers', 'none'), 'x').words).includes('Keep secrets'));
 const none = readStarter('Only a plan.', 'a page for my choir');
 ok('no block still gives an app', none.words.name && none.words.job && none.plan.includes('Only a plan.'));
 ok('no room still gives steps', planWithSteps(none.plan).includes(BUILD_STEPS));

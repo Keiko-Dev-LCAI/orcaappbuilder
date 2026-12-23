@@ -1368,7 +1368,7 @@ foundryup</pre></div>
           <div class="card-title">🔑 Get a key</div>
           <ol>
             <li>Open <a href="https://chat.lightchain.ai" target="_blank" style="color:var(--cyan);">chat.lightchain.ai</a> and sign in with your wallet. Use a wallet you made just for this app.</li>
-            <li>Open the Developer page, add some LCAI to your balance, and make a key. Give the key a spending limit.</li>
+            <li>Open the Developer page, add some LCAI to your balance, and make a key. Give the key a spend cap, the most it can ever spend.</li>
             <li>Copy the key right away. It is shown only once.</li>
           </ol>
         </div>
@@ -1456,7 +1456,7 @@ ThreadingHTTPServer(('0.0.0.0', int(os.environ.get('PORT', '8000'))), App).serve
           <ul>
             <li><span class="inline-code">LIGHTCHAIN_API_KEY</span> — the key you copied</li>
             <li><span class="inline-code">SITE_ORIGIN</span> — your page's address with nothing after the name, like <span class="inline-code">https://yourusername.github.io</span></li>
-            <li><span class="inline-code">DAILY_LIMIT</span> — the most answers you want to pay for in a day. It starts at 100. The count starts over if the server restarts, so keep the spending limit on the key too</li>
+            <li><span class="inline-code">DAILY_LIMIT</span> — the most answers you want to pay for in a day. It starts at 100. The count starts over if the server restarts, so keep the spend cap on the key too</li>
           </ul>
         </div>
 
@@ -2214,7 +2214,7 @@ git push origin main</pre></div>
               <li><span class="start-here-num">3</span><span id="bld-start-s3">Stuck on anything? Ask in the chat — you never have to figure out code alone.</span></li>
             </ol>
           </div>
-          <div class="card" id="starter-card" data-file="4bddf8e157" style="display:none;margin-top:16px;">
+          <div class="card" id="starter-card" data-file="8ebf5d39d1" style="display:none;margin-top:16px;">
             <div class="card-title">Your starter app</div>
             <p class="starter-soft">This is a working app, already connected to Lightchain's AI. We filled it in from your idea. Change any words you like, then download it. You can come back and do it again.</p>
             <div id="starter-fields" class="starter-fields"></div>
@@ -2754,7 +2754,7 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
 
 <script src="words.js?v=c031cf263c"></script>
 <script src="app-maker.js?v=e0fd9b45ae"></script>
-<script src="starter.js?v=bd9c43d9f2"></script>
+<script src="starter.js?v=7b9c102859"></script>
 <script src="i18n-ui.js?v=e0cb5fcf73"></script>
 
 <!-- ═══ JAVASCRIPT ═══ -->
@@ -3224,7 +3224,15 @@ Each person gets a starter app: one ready file that already works and is already
 - show one extra button that opens another web page, one link in all
 It cannot share one person's list with others, send reminders, take payments, show pictures or have sign-in.
 
-WRITE THE PLAN with these headings, in plain words, 350 words at most in all:
+FIRST write the word THINK on a line of its own, then these six lines. Nobody sees them. The plan and the STARTER lines have to follow what you write there, so a part that says none here is not in the app and not in the plan:
+secrets: which passwords, PIN codes, or bank, card, insurance or ID numbers people would want to write down in this app, or none
+instead: only if there are secrets: what they write down in their place that is no secret, like the name of the bank and where the paper is. The app, its list, its sample line and its questions are then only about that. Otherwise none
+own list: what people write down for themselves in my idea, or none. An app that only shows or answers something has none
+tell visitors: what the owner has to tell everybody in my idea, like hours, prices, rules or what is for sale, or none
+readers: who writes, and who has to read it. Nobody else ever sees a person's list, also not visitors with the link. What others have to read goes under everyone sees. It is part of the file, so the owner changes it by downloading the app again and putting the new file online
+outside facts: my own words, in quotation marks, that cannot be done without facts from outside. For "see if it rains on my hike" that is "if it rains". Or none. Do not add facts I did not ask for
+
+THEN WRITE THE PLAN with these headings, in plain words, 350 words at most in all:
 ## What you are building
 A name (if I did not give one) and what the first version does, using only what the starter app can do. If it shows live facts, say which and where they come from. If it needs page, say which page the owner should look for, that this connection takes longer and comes after the basic app works, and that I walk them through it.
 If I ask for something that does jobs by itself while nobody has the page open (watch, reply, buy, post, work on a timer), that is an AI agent. Then begin this part with a kind sentence that says so: Orca App Builder makes apps that people open and use, and PurpleAgent is the place for AI agents. Then plan the part of my idea that does work as an app, and do not repeat this below. An app where people ask and get an answer is not an agent, so say nothing about agents then.
@@ -3235,21 +3243,21 @@ What I asked for that the starter app cannot do. If nothing is left out, say so.
 Then one line with only this: [STEPS]
 I put the exact building steps and the costs there myself. Do not write steps, costs, accounts, keys or hosting anywhere in your answer.
 ## When it works, make it better
-One to four next things, only for what was left out. For each, name one real product that does that whole job and that a beginner can use in a browser without code, with its web address, say what to make there, and say to paste its link into the extra button of the starter app. If a part should not be done alone by a beginner (card payments, passwords, other people's health or children's records, a phone app store), say so kindly, and say to show this plan to someone who builds apps.
+One to four next things, only for what was left out. For each, name the product from this list that does that whole job, with its web address, say what to make there, and say to paste its link into the extra button of the starter app: ${READY_PRODUCTS.map(p => p[0] + ' (' + p[1] + ') for ' + p[2]).join('; ')}. You do not know which other products still exist, so name no other. If none of these fits, say what kind of product to look for. If a part should not be done alone by a beginner (card payments, passwords, other people's health or children's records, a phone app store), say so kindly, and say to show this plan to someone who builds apps.
 
 AFTER THE PLAN write the word STARTER on a line of its own, then these lines, each filled in for this app:
 name: the name, 4 words at most
 sentence: what a person can do here, one short sentence
-people add: what one line in the person's own list is, with "a" or "an" (a bill). Write none if visitors only read and ask
-sample: one realistic line for that list, with dates close to today. It holds everything the AI needs for the three questions below. Or none
-questions: exactly three short questions a person would press, with | between them, and nothing else. Each one can be answered from the sample line, the owner's facts and today's date, without the live facts. None of them asks if something is safe for a person
+people add: what one line in the person's own list is, with "a" or "an" (a bill). Write none if my idea is not about writing something down, or if visitors only read and ask
+sample: one realistic line for that list, with a date close to today. It holds everything the AI needs for the three questions below. Or none
+questions: exactly three short questions a person would press, with | between them, and nothing else. Each one can be answered from the sample line, the owner's facts and today's date, without the live facts. None of them asks if something is safe for a person. Write none if people add nothing and the owner has no facts
 everyone sees: only if the owner has facts to share with all visitors: two or three made-up examples, each starting with "Example:", with | between them. Otherwise none
 ai job: two or three sentences that tell the AI how to help in this app
-live facts: the one word from the list (weather, rates, holidays, quakes, books, lookup or page) only when what I asked for cannot be done without it. Otherwise none
-live questions: up to three questions that those live facts answer, with | between them. Otherwise none
+live facts: the one word from the list (weather, rates, holidays, quakes, books, lookup or page) that gives the outside facts from your THINK lines. Otherwise none
+live questions: up to three questions that those live facts answer, with | between them. The person has already typed the town, country or topic in a box, so never name one. Otherwise none
 next changes: three to five things a programmer could build into this app itself later, with | between them. Each is one clear sentence about something new that people see, press or type in the app and what it does for them. Links to other websites do not count, and neither do sign-in, payments, lists shared between people or messages sent while the page is closed
 
-RULES: never tell anyone to write passwords, bank or card numbers, or ID numbers in this app or in another product. Use only what I told you about myself and the people who will use it. No code. No jargon without a few plain words that explain it. Never say the app does something the starter app cannot do. Never promise a price or a feature you are not sure of.`;
+RULES: never tell anyone to write passwords, PIN codes, or bank, card, insurance or ID numbers in this app or in a notebook, sheet or calendar. If I asked for a place to keep them, say kindly in the first part that this app is not that place and what it does instead. Use only what I told you about myself and the people who will use it. No code. No jargon without a few plain words that explain it. Never say the app does something the starter app cannot do. Never promise a price or a feature you are not sure of.`;
 
 function getBuildAudience() {
   return document.getElementById('bld-audience')?.value || 'friends';
@@ -4533,7 +4541,7 @@ function withPlan(question) {
 
 // ── TALKING TO THE SERVER ──
 // Every request goes through apiJson, so a refusal is an error everywhere and never looks like a result.
-const AI_MAX_CHARS = 12000; // the server reads at most this many characters in one message
+const AI_MAX_CHARS = 14000; // the server reads at most this many characters in one message
 function apiError(text, status) {
   const err = new Error(text);
   err.status = status || 0;
@@ -4721,6 +4729,17 @@ function appendAnswerInline(parent, text) {
   if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
 }
 
+// Indented points under a list item go inside that item.
+function fillSmallSteps(item, lines, i) {
+  var small = null;
+  while (i < lines.length && /^\s+[-*•]\s+/.test(lines[i])) {
+    if (!small) small = item.appendChild(document.createElement('ul'));
+    appendAnswerInline(small.appendChild(document.createElement('li')), lines[i].replace(/^\s+[-*•]\s+/, ''));
+    i += 1;
+  }
+  return i;
+}
+
 function fillAnswer(el, raw) {
   if (!el) return;
   el.replaceChildren();
@@ -4758,7 +4777,7 @@ function fillAnswer(el, raw) {
         var item = document.createElement('li');
         appendAnswerInline(item, lines[i].replace(/^[-*•]\s+/, ''));
         ul.appendChild(item);
-        i += 1;
+        i = fillSmallSteps(item, lines, i + 1);
       }
       el.appendChild(ul);
       continue;
@@ -4769,7 +4788,7 @@ function fillAnswer(el, raw) {
         var numbered = document.createElement('li');
         appendAnswerInline(numbered, lines[i].replace(/^\d+\.\s+/, ''));
         ol.appendChild(numbered);
-        i += 1;
+        i = fillSmallSteps(numbered, lines, i + 1);
       }
       el.appendChild(ol);
       continue;
