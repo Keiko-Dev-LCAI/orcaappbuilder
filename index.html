@@ -122,6 +122,14 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;ba
 .f-links{display:flex;gap:22px;margin-left:auto}
 .foot2 a{white-space:nowrap;color:var(--cyan);text-decoration:none;font-weight:600}
 #more-sheet{display:none}
+.starter-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 20px}
+.starter-fields textarea{resize:vertical;line-height:1.45}
+.starter-soft{color:var(--muted);font-size:15px;line-height:1.5;margin:6px 0 14px}
+.phone-only{display:none}
+.on-phone .phone-only{display:block}
+.on-phone .pc-only{display:none!important}
+.phone-card a.btn{justify-content:center;text-align:center;text-decoration:none}
+.phone-card p{margin:0 0 12px;line-height:1.5}
 
 #section-home.section.active{height:100%;}
 .mode-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0;flex-shrink:0;}
@@ -444,23 +452,6 @@ body.bld-sticky-open.build-results-open .main{padding-bottom:calc(var(--sticky-h
 .step-counter{margin-left:auto;color:var(--muted);font-size:13px;}
 
 /* ── OS PICKER ── */
-.os-picker-bar{background:var(--card);border:2px solid rgba(var(--brand-rgb),.2);border-radius:14px;padding:18px 22px;margin-bottom:22px;}
-.os-picker-label{font-size:18px;color:var(--text);font-weight:700;margin-bottom:12px;}
-.os-picker{display:flex;gap:10px;flex-wrap:wrap;}
-.os-btn{background:var(--bg3);border:1px solid var(--border);color:var(--muted);padding:10px 20px;border-radius:10px;cursor:pointer;font-size:18px;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;gap:8px;font-family:inherit;}
-.os-btn:hover{border-color:var(--cyan);color:var(--text);background:var(--bg2);}
-.os-btn.active{border-color:var(--cyan);color:var(--cyan);background:rgba(var(--brand-rgb),.12);}
-.os-please{margin-top:12px;font-size:13px;color:var(--orange);font-style:italic;}
-.os-block{display:none!important;}
-#section-learn.os-win .os-block.win{display:block!important;}
-#section-learn.os-mac .os-block.mac{display:block!important;}
-#section-learn.os-linux .os-block.linux{display:block!important;}
-#section-learn.os-win .os-block.win-mac,#section-learn.os-mac .os-block.win-mac{display:block!important;}
-#section-learn.os-win .os-please,#section-learn.os-mac .os-please,#section-learn.os-linux .os-please{display:none!important;}
-.os-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;margin-right:6px;vertical-align:middle;}
-.os-tag.win{background:rgba(var(--brand-rgb),.2);color:var(--cyan);border:1px solid rgba(var(--brand-rgb),.3);}
-.os-tag.mac{background:rgba(var(--brand-rgb),.15);color:var(--cyan);border:1px solid rgba(var(--brand-rgb),.3);}
-.os-tag.linux{background:rgba(255,152,0,.15);color:var(--orange);border:1px solid rgba(255,152,0,.3);}
 
 /* ── WIZARD (BRAINSTORM / BUILD) ── */
 .wizard-step{display:none;}
@@ -940,16 +931,21 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
       <div class="hd2">
  <div class="hero2">
   <div class="h2-l">
-   <div class="h2-tag" id="hero-kicker">Free plan. No account, no wallet.</div>
+   <div class="h2-tag" id="hero-kicker">Your plan is free. No account needed to get it.</div>
    <h1 class="h2-title" id="hero-title">Turn your idea into an app, one step at a time</h1>
-   <p class="h2-sub" id="hero-sub">Type your idea in everyday words. The AI writes your plan, then helps you build it one step at a time. It does not write the app's code for you.</p>
+   <p class="h2-sub" id="hero-sub">Type your idea in everyday words. You get a plan and a starter app that is already connected to Lightchain's AI. Then we help you put it online, one step at a time.</p>
   </div>
-  <div class="h2-r">
+  <div class="h2-r phone-only phone-card">
+   <p><strong>Building is done on a Windows PC.</strong></p>
+   <p>On your phone you can read everything here: how it works, the glossary and all the lessons. When you are at your PC, open orcaappbuilder.win and type your idea.</p>
+   <div class="h2-act"><button class="btn cta" type="button" onclick="showSection('learn')">See how it works</button><a class="btn btn-ghost" href="mailto:?subject=Build%20my%20app&amp;body=Open%20this%20on%20my%20Windows%20PC%3A%20https%3A%2F%2Forcaappbuilder.win">Email the link to myself</a></div>
+  </div>
+  <div class="h2-r pc-only">
    <label class="h2-lab" id="idea-label" for="idea-box">What do you want to build?</label>
    <textarea id="idea-box" class="h2-box" placeholder="Example: A page where my customers can book a dog grooming time and I see the list for the day."></textarea>
    <div class="h2-act"><button class="btn cta" id="idea-go" type="button" onclick="ideaGo()">Get my free plan</button><button class="btn btn-ghost" id="idea-need" type="button" onclick="showSection('brainstorm')">I need an idea</button></div>
    <p class="h2-note" id="idea-note" role="status"></p>
-   <p class="h2-cost" id="idea-cost">Planning is free. A simple page is free to host on GitHub Pages. An app that needs its own server costs about $5 a month.</p>
+   <p class="h2-cost" id="idea-cost">Planning is free, and so is trying your app with test coins. You build on a Windows PC. Later, each AI answer in your app costs you a little LCAI, which is Lightchain's money.</p>
   </div>
  </div>
  <div class="mode-grid">
@@ -993,21 +989,10 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
         <p class="page-sub" id="learn-sub">Lessons 1 to 3 explain everything in plain words. No code. The rest are for people who write code.</p>
       </div>
 
-      <!-- OS PICKER — persistent across all steps -->
-      <div class="os-picker-bar">
-        <div class="os-picker-label" id="os-picker-label">🖥️ What computer are you using? Pick one and the instructions will adjust to match.</div>
-        <div class="os-picker">
-          <button class="os-btn" id="osbtn-win" onclick="setLearnOs('win')">🪟 Windows</button>
-          <button class="os-btn" id="osbtn-mac" onclick="setLearnOs('mac')">🍎 Mac</button>
-          <button class="os-btn" id="osbtn-linux" onclick="setLearnOs('linux')">🐧 Linux / Ubuntu</button>
-        </div>
-        <div class="os-please" id="os-please">👆 Tap your computer type above — instructions in each step will update automatically.</div>
-      </div>
-
       <div class="steps-nav" id="learn-steps-nav">
         <div class="step-pill active" onclick="showLearnStep(1)" id="spill-1">1 · How it works</div>
         <div class="step-pill" onclick="showLearnStep(2)" id="spill-2">2 · Words</div>
-        <div class="step-pill" onclick="showLearnStep(3)" id="spill-3">3 · Put it online</div>
+        <div class="step-pill" onclick="showLearnStep(3)" id="spill-3">3 · Build and connect</div>
         <details class="code-lessons" id="learn-code-lessons">
         <summary id="learn-coder-label">Lessons for people who write code</summary>
         <div class="steps-nav">
@@ -1032,32 +1017,37 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
         </div>
 
         <div class="card">
-          <div class="card-title">The seven steps</div>
+          <div class="card-title">The road</div>
           <ol>
             <li><strong>You tell us your idea.</strong> Use the words you would use with a friend. You do not need an account.</li>
-            <li><strong>You get a plan.</strong> It lists what to make, in order, and which website to use for each part. The AI needs a minute or two to write it.</li>
-            <li><strong>You build it, one step at a time.</strong> Press <strong>Walk Me Through Step 1</strong>. The AI tells you what to open and what to press. You do it, then ask for the next step. This is the longest part.</li>
-            <li><strong>You try it.</strong> Press every button. Leave boxes empty. Try it on a phone.</li>
-            <li><strong>You put it online.</strong> Until then the app is only on your computer. Lesson 3 shows how to do it for free.</li>
+            <li><strong>You get a plan and a starter app.</strong> The plan says what your app does, and what Lightchain's AI does in it. The starter app is one file that already works. We fill it in from your idea.</li>
+            <li><strong>You put it online.</strong> You need a Windows PC. You make a few free accounts and follow the steps in lesson 3. Press <strong>Walk Me Through Step 1</strong> any time you want help.</li>
+            <li><strong>You try it.</strong> Press every button. Ask the AI a few questions. Open it on a phone too.</li>
             <li><strong>We check it.</strong> <strong>Launch Check</strong> opens your page and lists what to fix.</li>
             <li><strong>You share the link.</strong> Send it like any other web address. You can change the app whenever you like.</li>
           </ol>
         </div>
 
         <div class="card">
+          <div class="card-title">What Lightchain does in your app</div>
+          <p>Lightchain is a blockchain with AI built in. The part that runs the AI is called the AIVM. Many computers around the world answer the questions, and each answer is written down on the blockchain as a job with its own number.</p>
+          <p>Every app you make here is connected to it. In a bill tracker, people can ask "What is due this week?" On a choir page, they can ask "When do we sing next?" You pay for each answer with LCAI, which is Lightchain's money.</p>
+        </div>
+
+        <div class="card">
           <div class="card-title">What it costs</div>
           <ul>
-            <li><strong>Free:</strong> your plan, the help here, Launch Check, and putting a simple page online.</li>
-            <li><strong>About $5 a month:</strong> a server. That is a computer that stays on all day for your app. You need one only if people share information with each other in your app, or if it uses AI.</li>
-            <li><strong>A yearly fee:</strong> your own web address, like yourname.com. You can skip it and use a free address.</li>
-            <li><strong>A little LCAI for each answer:</strong> only if your own app uses Lightchain's AI. LCAI is Lightchain's money.</li>
+            <li><strong>Free:</strong> your plan, your starter app, the help here, Launch Check, and trying your app with test coins.</li>
+            <li><strong>A little LCAI for each AI answer:</strong> about 0.02 to 0.2 LCAI once you switch from test coins to real ones.</li>
+            <li><strong>Nothing, or $5 a month:</strong> a place for your app to run. Railway starts you on a 30-day trial, then you choose its Free plan. No credit card is needed, and the app sleeps when nobody uses it. An app that never sleeps costs $5 a month. That was the price in December 2026.</li>
+            <li><strong>Only if you want it:</strong> your own web address, like yourname.com. It costs a yearly fee, and Railway's $5 plan. The free address you get works just as well.</li>
           </ul>
         </div>
 
         <div class="card">
           <div class="card-title">What this helper cannot do</div>
           <ul>
-            <li id="cannot-code">It does not write the app's code for you. It plans, explains and checks.</li>
+            <li id="cannot-code">It gives you one kind of starter app: a page with your facts, a simple list, and an AI people can ask. It does not write other code for you.</li>
             <li>It cannot see your screen. Tell it what you see, word for word.</li>
             <li>It can be wrong. If a step does not match your screen, say so and ask again.</li>
             <li>Some apps need a person who builds apps for a living. Taking card payments, keeping passwords, and keeping other people's health or children's records are the big ones. Your plan is still useful: show it to them, so they know what you want.</li>
@@ -1084,7 +1074,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
 
         <div class="step-nav">
           <button class="btn btn-ghost" onclick="showLearnStep(1)">← Back</button>
-          <button class="btn btn-primary" onclick="showLearnStep(3)">Next: Put a page online →</button>
+          <button class="btn btn-primary" onclick="showLearnStep(3)">Next: Build it and connect it →</button>
           <span class="step-counter">2 of 11</span>
         </div>
       </div>
@@ -1093,33 +1083,25 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
       <div class="learn-step" id="lstep-3">
         <div class="step-header-row">
           <div class="step-num-big">3</div>
-          <div><div class="step-title">Put a page online</div>
-          <div class="step-desc">For an app that is one file called index.html. It is free, and you need only a web browser.</div></div>
+          <div><div class="step-title">Build it and connect it to Lightchain</div>
+          <div class="step-desc">The same steps for every app made here. Each plan shows them too.</div></div>
+        </div>
+
+        <div class="card" id="lesson-steps"></div>
+
+        <div class="card">
+          <div class="card-title">To change your app later</div>
+          <ol>
+            <li>Come back to your plan here, change the words in <strong>Your starter app</strong>, and download it again.</li>
+            <li>Open your repository on GitHub and upload the new main.py the same way. It takes the place of the old one.</li>
+            <li>Railway sees the change and puts it online by itself. Wait a few minutes, then open your link again.</li>
+          </ol>
+          <p>Want another AI model? In Railway, under Variables, add <strong>LIGHTCHAIN_MODEL</strong> with the model's name. Leave it out and your app uses the one we picked.</p>
         </div>
 
         <div class="callout warn">
           <span class="callout-icon">⚠️</span>
-          <div class="callout-body"><strong>Anyone can see it</strong>Everything in the file can be read by anyone who has the link. Leave out passwords, home addresses and private facts about people.</div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Step by step</div>
-          <ol>
-            <li>Go to <a href="https://github.com" target="_blank" rel="noopener" style="color:var(--cyan);">github.com</a> and make a free account. Pick a user name you are happy to show, because it becomes part of your link.</li>
-            <li>Press the <strong>+</strong> near the top right, then <strong>New repository</strong>. That is a project folder.</li>
-            <li>Type a short name with no spaces, like <strong>quilt-list</strong>. Choose <strong>Public</strong>. Turn on <strong>Add README</strong>. Press <strong>Create repository</strong>. You will see your new folder.</li>
-            <li>Press <strong>Add file</strong>, then <strong>Upload files</strong>. Drag your file in. It must be named exactly <strong>index.html</strong>. Press the green button that says <strong>Commit changes</strong>. "Commit" means save.</li>
-            <li>Press <strong>Settings</strong> along the top, then <strong>Pages</strong> on the left. Under <strong>Source</strong> choose <strong>Deploy from a branch</strong>. Under <strong>Branch</strong> choose <strong>main</strong>. Press <strong>Save</strong>.</li>
-            <li>Wait. It can take up to 10 minutes. Open the Pages screen again and press <strong>Visit site</strong>. That is your app, and its address is your link.</li>
-          </ol>
-        </div>
-
-        <div class="card">
-          <div class="card-title">To change it later</div>
-          <ol>
-            <li>Open the folder on GitHub and upload the new index.html the same way. It takes the place of the old one.</li>
-            <li>Wait a few minutes, then open your link again. If you still see the old page, close the tab and open it once more.</li>
-          </ol>
+          <div class="callout-body"><strong>Anyone with the link can use it</strong>Leave passwords, home addresses and private facts about people out of the facts everyone sees. Questions, and the list that goes with them, are sent to Lightchain's AI.</div>
         </div>
 
         <div class="card">
@@ -1141,7 +1123,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
         <div class="step-header-row">
           <div class="step-num-big">4</div>
           <div><div class="step-title">Set Up Your Tools</div>
-          <div class="step-desc">Start with free accounts. A server on Railway costs about $5 a month after the trial.</div></div>
+          <div class="step-desc">Start with free accounts. A server on Railway is free while it can sleep, or $5 a month to stay awake.</div></div>
         </div>
 
         <div class="callout success">
@@ -1160,7 +1142,7 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
         </div>
 
         <div class="card">
-          <div class="card-title">Tool 2 — Railway (Free Trial, then ~$5/month) · railway.com</div>
+          <div class="card-title">Tool 2 — Railway (free plan, or $5 a month) · railway.com</div>
           <p><strong>What it is:</strong> A service that runs your app's server (the invisible part that processes AI requests) in the cloud, 24/7.</p>
           <p><strong>Why you need it:</strong> If your app uses AI (AIVM), it needs a server running in the background. Railway is the simplest way to do this — just connect your GitHub repo and Railway handles the rest.</p>
           <p><strong>Sign up at:</strong> <a href="https://railway.com" target="_blank" style="color:var(--cyan);">railway.com</a> — start with the free trial.</p>
@@ -1186,10 +1168,8 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
           <div class="card-title">💻 Two Small Things to Install on Your Computer</div>
           <p>Everything above is browser-based. But to push your code to GitHub, you'll want two desktop tools. Pick the versions that match your computer:</p>
         </div>
-
-        <!-- WINDOWS -->
-        <div class="os-block win card" style="border-color:rgba(var(--brand-rgb),.25);">
-          <div class="card-title"><span class="os-tag win">🪟 WINDOWS</span> Desktop Tools to Install</div>
+        <div class="card" style="border-color:rgba(var(--brand-rgb),.25);">
+          <div class="card-title">Desktop Tools to Install</div>
           <p><strong>1. GitHub Desktop</strong> — the easiest way to put your app files onto GitHub. Drag, click, done. No terminal needed.<br>
           👉 Download: <a href="https://desktop.github.com" target="_blank" style="color:var(--cyan);">desktop.github.com</a> — free, just click the Windows installer and run it.</p>
           <p><strong>2. VS Code</strong> — free code editor for editing your HTML files. Much better than Notepad.<br>
@@ -1200,32 +1180,6 @@ body:has(#orca-terms-banner.open) .sidebar{padding-bottom:96px;}
           👉 <a href="https://chrome.google.com/webstore/detail/metamask/nkbihfbeogaeaoehlefnkodbefgpgknn" target="_blank" style="color:var(--cyan);">MetaMask Chrome Extension</a> — for testing wallet features in your browser during development.<br>
           👉 <a href="https://chrome.google.com/webstore/detail/json-formatter/bcjindcccaagfpapjjmafapmmgkkhgoa" target="_blank" style="color:var(--cyan);">JSON Formatter</a> — makes API responses readable when debugging.</p>
         </div>
-
-        <!-- MAC -->
-        <div class="os-block mac card" style="border-color:rgba(var(--brand-rgb),.25);">
-          <div class="card-title"><span class="os-tag mac">🍎 MAC</span> Desktop Tools to Install</div>
-          <p><strong>1. GitHub Desktop</strong> — easiest way to upload your files to GitHub.<br>
-          👉 Download: <a href="https://desktop.github.com" target="_blank" style="color:var(--cyan);">desktop.github.com</a> — free, download the Mac version and drag to Applications.</p>
-          <p><strong>2. VS Code</strong> — free code editor.<br>
-          👉 Download: <a href="https://code.visualstudio.com" target="_blank" style="color:var(--cyan);">code.visualstudio.com</a> — click "Download for Mac", open the zip, drag to Applications.</p>
-          <p><strong>3. Python</strong> — Mac may have Python 3 already. Check by opening Terminal and typing <span class="inline-code">python3 --version</span>. If it shows a version number, you're good. If not:<br>
-          👉 Download: <a href="https://www.python.org/downloads/mac-osx/" target="_blank" style="color:var(--cyan);">python.org/downloads/mac-osx</a></p>
-          <p><strong>4. Chrome Extensions (optional):</strong><br>
-          👉 <a href="https://chrome.google.com/webstore/detail/json-formatter/bcjindcccaagfpapjjmafapmmgkkhgoa" target="_blank" style="color:var(--cyan);">JSON Formatter</a> — useful for debugging API responses.</p>
-        </div>
-
-        <!-- LINUX -->
-        <div class="os-block linux card" style="border-color:rgba(255,152,0,.25);">
-          <div class="card-title"><span class="os-tag linux">🐧 LINUX</span> Desktop Tools to Install</div>
-          <p><strong>1. Git</strong> — usually pre-installed. Check with <span class="inline-code">git --version</span>. If not:</p>
-          <div class="code-block" style="margin:8px 0 12px;">
-            <div class="code-header"><span class="code-label">Install Git (Ubuntu/Debian)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-            <div class="code-content"><pre>sudo apt update && sudo apt install git -y</pre></div>
-          </div>
-          <p><strong>2. VS Code</strong> — <a href="https://code.visualstudio.com/download" target="_blank" style="color:var(--cyan);">code.visualstudio.com/download</a> — download the .deb package and install with <span class="inline-code">sudo dpkg -i code_*.deb</span></p>
-          <p><strong>3. Python 3</strong> — likely installed. Verify with <span class="inline-code">python3 --version</span>. If not: <span class="inline-code">sudo apt install python3 python3-pip -y</span></p>
-        </div>
-
         <div class="card">
           <div class="card-title">📱 You Also Need a Wallet</div>
           <p>To test your app and pay for AIVM calls during development, you'll need a wallet with some LCAI in it. Here's what you need:</p>
@@ -1346,7 +1300,7 @@ contract PaymentGate {
         </div>
 
         <!-- Windows Foundry -->
-        <div class="os-block win">
+        <div class="win-part">
           <div class="callout warn">
             <span class="callout-icon">🪟</span>
             <div class="callout-body">
@@ -1375,40 +1329,6 @@ foundryup</pre></div>
         </div>
 
         <!-- Mac/Linux Foundry -->
-        <div class="os-block mac">
-          <div class="code-block">
-            <div class="code-header"><span class="code-label"><span class="os-tag mac">🍎 MAC</span> Install Foundry (run in Terminal)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-            <div class="code-content"><pre>curl -L https://foundry.paradigm.xyz | bash
-source ~/.zshrc
-foundryup</pre></div>
-          </div>
-          <div class="code-block">
-            <div class="code-header"><span class="code-label">Deploy to Lightchain</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-            <div class="code-content"><pre>forge create PaymentGate.sol:PaymentGate \
-  --rpc-url https://rpc.mainnet.lightchain.ai \
-  --interactive \
-  --broadcast \
-  --constructor-args 5000000000000000000</pre></div>
-          </div>
-        </div>
-
-        <div class="os-block linux">
-          <div class="code-block">
-            <div class="code-header"><span class="code-label"><span class="os-tag linux">🐧 LINUX</span> Install Foundry</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-            <div class="code-content"><pre>curl -L https://foundry.paradigm.xyz | bash
-source ~/.bashrc
-foundryup</pre></div>
-          </div>
-          <div class="code-block">
-            <div class="code-header"><span class="code-label">Deploy to Lightchain</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-            <div class="code-content"><pre>forge create PaymentGate.sol:PaymentGate \
-  --rpc-url https://rpc.mainnet.lightchain.ai \
-  --interactive \
-  --broadcast \
-  --constructor-args 5000000000000000000</pre></div>
-          </div>
-        </div>
-
         <div class="callout warn">
           <span class="callout-icon">⚠️</span>
           <div class="callout-body">
@@ -1800,7 +1720,7 @@ async function purchaseAccess(walletData) {
         </div>
 
         <div class="card">
-          <div class="card-title">🚂 Option B: Railway — For Apps With a Python Server ($5/month)</div>
+          <div class="card-title">🚂 Option B: Railway — For Apps With a Python Server (free plan, or $5 a month)</div>
           <p>If your app needs AIVM or a database, you need a Python server running somewhere. Railway is the simplest option.</p>
           <ol>
             <li>Create a new project on Railway (railway.com)</li>
@@ -1856,9 +1776,9 @@ async function purchaseAccess(walletData) {
         </div>
 
         <!-- GitHub Desktop option (Windows + Mac) -->
-        <div class="os-block win-mac card" style="border-color:rgba(var(--brand-rgb),.2);">
+        <div class="card" style="border-color:rgba(var(--brand-rgb),.2);">
           <div class="card-title">
-            <span class="os-tag win">🪟</span><span class="os-tag mac">🍎</span> GitHub Desktop — Easiest Option (No Terminal)
+            GitHub Desktop — Easiest Option (No Terminal)
           </div>
           <ol>
             <li>Open <strong>GitHub Desktop</strong> (download at <a href="https://desktop.github.com" target="_blank" style="color:var(--cyan);">desktop.github.com</a> if you haven't already)</li>
@@ -1877,30 +1797,10 @@ async function purchaseAccess(walletData) {
           <p>If you prefer the terminal, run these commands from inside your project folder:</p>
         </div>
 
-        <div class="os-block win">
+        <div class="win-part">
           <div class="code-block">
-            <div class="code-header"><span class="code-label"><span class="os-tag win">🪟 WINDOWS</span> Push update — Command Prompt or WSL2</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <div class="code-header"><span class="code-label">Push update — Command Prompt or WSL2</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
             <div class="code-content"><pre>cd C:\Users\YourName\Desktop\your-app-folder
-git add index.html
-git commit -m "Update: describe what you changed"
-git push origin main</pre></div>
-          </div>
-        </div>
-
-        <div class="os-block mac">
-          <div class="code-block">
-            <div class="code-header"><span class="code-label"><span class="os-tag mac">🍎 MAC</span> Push update — Terminal</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-            <div class="code-content"><pre>cd ~/Desktop/your-app-folder
-git add index.html
-git commit -m "Update: describe what you changed"
-git push origin main</pre></div>
-          </div>
-        </div>
-
-        <div class="os-block linux">
-          <div class="code-block">
-            <div class="code-header"><span class="code-label"><span class="os-tag linux">🐧 LINUX</span> Push update</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-            <div class="code-content"><pre>cd ~/Desktop/your-app-folder
 git add index.html
 git commit -m "Update: describe what you changed"
 git push origin main</pre></div>
@@ -2174,10 +2074,11 @@ git push origin main</pre></div>
       </div>
       <div class="callout warn callout-compact">
         <div class="callout-icon"><svg class="ico" aria-hidden="true"><use href="#i-monitor"></use></svg></div>
-        <div class="callout-body"><strong id="build-pc-warn-title">You will need a computer to build</strong><span id="build-pc-warn-body">You can make your plan on a phone. For the building part, use a computer. You will make a free account or two and follow the steps on your screen. The AI explains each step. It does not write the app's code for you. On a phone now? Make your plan, then tap Email it to myself.</span></div>
+        <div class="callout-body"><strong id="build-pc-warn-title">You need a Windows PC to build</strong><span id="build-pc-warn-body">Every step is written for Windows with Chrome or Edge. You will make a few free accounts and follow the steps on your screen. The app you make also works on phones.</span></div>
       </div>
 
-      <div class="wizard-body">
+      <div class="card phone-only phone-card"><p><strong>Building is done on a Windows PC, not on a phone.</strong></p><p>These are the steps you will follow there. The app you make can be used on phones.</p><div id="phone-steps"></div></div>
+      <div class="wizard-body pc-only">
       <div class="wizard-progress" id="build-wiz-progress">
         <div class="wiz-dot active" id="bld-d1"></div>
         <div class="wiz-dot" id="bld-d2"></div>
@@ -2357,6 +2258,13 @@ git push origin main</pre></div>
               <li><span class="start-here-num">2</span><span id="bld-start-s2">Tap the Walk Me Through Step 1 button. The AI guides you through the very first step, one thing at a time.</span></li>
               <li><span class="start-here-num">3</span><span id="bld-start-s3">Stuck on anything? Ask in the chat — you never have to figure out code alone.</span></li>
             </ol>
+          </div>
+          <div class="card" id="starter-card" data-file="e0b284305d" style="display:none;margin-top:16px;">
+            <div class="card-title">Your starter app</div>
+            <p class="starter-soft">This is a working app, already connected to Lightchain's AI. We filled it in from your idea. Change any words you like, then download it. You can come back and do it again.</p>
+            <div id="starter-fields" class="starter-fields"></div>
+            <button type="button" class="btn btn-primary green" id="starter-get" onclick="downloadStarter()">Download my app</button>
+            <p class="starter-soft" id="starter-note" role="status"></p>
           </div>
           <div id="bld-actions" style="display:none;margin-top:16px;">
             <div class="bld-actions-primary">
@@ -2867,7 +2775,8 @@ wpk = load_der_public_key(oid + worker_pub_bytes, backend=default_backend())</pr
 
 <script src="words.js?v=24543fed7a"></script>
 <script src="app-maker.js?v=5b3c89007c"></script>
-<script src="i18n-ui.js?v=78d2fcabfc"></script>
+<script src="starter.js?v=f56f5261df"></script>
+<script src="i18n-ui.js?v=9f93a3fd55"></script>
 
 <!-- ═══ JAVASCRIPT ═══ -->
 <script>
@@ -3077,22 +2986,6 @@ function showSection(name) {
   scrollAppTop();
 }
 
-// ── OS PICKER ──
-let learnOs = '';
-window.learnOs = '';
-function setLearnOs(os) {
-  learnOs = os;
-  window.learnOs = os;
-  const sec = document.getElementById('section-learn');
-  sec.classList.remove('os-win','os-mac','os-linux');
-  sec.classList.add('os-' + os);
-  // Update button highlights
-  ['win','mac','linux'].forEach(o => {
-    const btn = document.getElementById('osbtn-' + o);
-    if (btn) btn.classList.toggle('active', o === os);
-  });
-}
-
 // ── LEARN STEPS ──
 let currentLearnStep = 1;
 const TOTAL_LEARN_STEPS = 11;
@@ -3196,9 +3089,9 @@ function selectAgentShape(el, shape) {
 
 const AGENT_SHAPES = {
   answer: { name: 'Answer agent',
-    spec: `This is an ANSWER AGENT — the default, cheapest shape. It is ONE web page with a question box, plus a small server. When a person types a question and sends it, the server calls the Lightchain AIVM once, pays for that single answer (0.02 to 0.2 LCAI, depending on the AI model), and shows the reply. It does NOTHING when nobody is asking — no background loop, no idle cost. One question, one paid answer.` },
+    spec: `This is an ANSWER AGENT — the default, cheapest shape. A person asks, Lightchain's AI answers once, and that answer costs 0.02 to 0.2 LCAI. It does nothing when nobody is asking.` },
   idea: { name: 'Idea agent',
-    spec: `This is an IDEA AGENT. It runs on its own in the background — generating ideas, or two AI voices talking to each other — without waiting for a person. IMPORTANT: it calls the AIVM on every turn, so it costs 0.02 to 0.2 LCAI PER TURN (it depends on the AI model) whether or not anyone is watching. The plan must state this running cost plainly, and show how to start/stop the loop and cap how often it runs.` },
+    spec: `This is an IDEA AGENT. It runs on its own in the background — generating ideas, or two AI voices talking to each other — without waiting for a person. IMPORTANT: it calls the AIVM on every turn, so it costs 0.02 to 0.2 LCAI PER TURN (it depends on the AI model) whether or not anyone is watching. The plan must state this running cost plainly.` },
   watcher: { name: 'Watcher agent',
     spec: `This is a WATCHER AGENT. It checks something on a schedule — a web page, a price, a feed — and reports changes. Plain watching (fetching and comparing) is FREE. It only calls the AIVM (and pays (0.02 to 0.2 LCAI, depending on the AI model)) when it needs the AI to judge, summarize, or decide something about what it found. The plan must make clear which steps are free vs paid.` }
 };
@@ -3208,7 +3101,7 @@ function buildAgentPrompt(shapeKey, description, users, audiencePrompt, isExisti
   const matBlock = (isExisting && material && material.hasMaterial)
     ? `\n\n=== MY EXISTING MATERIALS (starting point — use these; do not ignore) ===\n${material.fileBlocks ? material.fileBlocks + '\n\n' : ''}${material.pasted ? '--- PASTED CODE ---\n' + material.pasted + '\n\n' : ''}${material.errors ? '--- ERRORS / LOGS ---\n' + material.errors + '\n\n' : ''}=== END MATERIALS ===\n`
     : '';
-  return `I want to build an AI AGENT (not a plain app) on Lightchain. Build me a complete, beginner-friendly plan.
+  return `I want to build an AI AGENT on Lightchain: something that uses AI to answer people or do a job.
 
 ${shape.spec}
 
@@ -3216,20 +3109,9 @@ What my agent should do:
 ${description || '(see materials below)'}
 ${users ? 'Who it is for: ' + users : ''}
 
-${audiencePrompt}
+${audiencePrompt}${matBlock}
 
-An agent here = one web page with a question box + a small server that calls the Lightchain AIVM and pays per answer in LCAI. The AIVM wiring is the SAME as the "connect the AI" lesson in Learn — reuse that, do not invent a new signup or service.${matBlock}
-
-Please create the plan. Include:
-1. Agent name suggestion (if I did not give one)
-2. One-paragraph plain-English description of what the agent does
-3. The one page the person sees — keep it to a question box and the answer area; hide any worker/verification/receipt plumbing from the user
-4. The small server — what it does when someone asks, and how it calls the AIVM and pays per answer
-5. Running cost in plain English — when it costs LCAI and when it is free (be honest about this for THIS shape)
-6. Step-by-step build order (numbered list, 5-8 steps maximum, simplest path first; step 1 must be a concrete build action for THIS agent). Deploy the server to Railway and the page to GitHub Pages, same as an app.
-7. Estimated time to build (in hours, for a complete beginner)
-8. Biggest challenge I should be aware of upfront
-
+The first version is always the starter app below: a page where people ask and the agent answers. If my agent should work by itself while nobody is there, list that under what the first version leaves out, say what it would cost to run, and say that this part needs someone who writes code.
 Write this for someone who has never coded before.${BUILD_PLAN_RULES}`;
 }
 
@@ -3373,10 +3255,10 @@ Please suggest 3 specific, realistic ways I could build this. For each variation
 1. Give it a catchy name
 2. One sentence: what it does
 3. One sentence: who it helps
-4. What tools or approach it uses (Excel, a simple website, phone forms, etc. — blockchain only if it truly fits)
+4. What Lightchain's AI does in it: a question people would ask it and what it tells them
 5. Difficulty: Easy / Medium / Hard
 
-Do NOT tell me to visit lightchain.io, Lightnode, lightchain.ai, or any blockchain signup site. Keep ideas practical for someone who has never coded.
+Each one must work as a page with a few facts, a simple list each person keeps on their own device, and an AI they can ask. Keep ideas practical for someone who has never coded.
 
 After the 3 ideas, recommend which one you think is the best fit for a first-time builder and explain why in 2 sentences.`
     : `I am interested in building an app in the category: ${category}.
@@ -3386,10 +3268,10 @@ Please suggest 3 specific, realistic app ideas I could actually build. For each 
 1. Give it a catchy name
 2. One sentence: what it does
 3. One sentence: who it helps
-4. What tools or approach it uses (Excel, Google Sheets, a simple website, etc. — blockchain only if it truly fits)
+4. What Lightchain's AI does in it: a question people would ask it and what it tells them
 5. Difficulty: Easy / Medium / Hard
 
-Do NOT tell me to visit lightchain.io, Lightnode, lightchain.ai, or any blockchain signup site. Keep ideas practical for someone who has never coded.
+Each one must work as a page with a few facts, a simple list each person keeps on their own device, and an AI they can ask. Keep ideas practical for someone who has never coded.
 
 After the 3 ideas, recommend which one you think is the best fit for a first-time builder and explain why in 2 sentences.`;
 
@@ -3426,24 +3308,36 @@ After the 3 ideas, recommend which one you think is the best fit for a first-tim
 // ── BUILD WIZARD ──
 const BUILD_PLAN_RULES = `
 
-CRITICAL — this person has NEVER built an app and knows NOTHING about coding:
-- Write ONLY in plain English (like explaining to a friend)
-- Do NOT include any code, code blocks, Solidity, HTML, JavaScript, Python, JSON, terminal commands, or file contents
-- Treat this as a regular APP first unless they clearly asked for blockchain/Lightchain features
-- Default: smart contract = No, Lightchain wallet = not needed, dApp Hub = skip unless they asked for public hub listing
-- If they named tools or platforms in their description or uploaded materials, use THOSE
-- For every other part, choose ONE real product by name that a beginner can use in a web browser without code, and give its web address the first time you name it. Prefer one with a free plan, and let one product do several parts when it can. Never write only "a database", "a form", "a web host" or "a server in the cloud": always say which product does that job
-- Every step says three things: which product or website to open, what to make or press there, and what they will see when it worked
-- Say plainly if a part cannot be done without code, and what the simplest version without code would be
-- Begin with a short part called "How this will go": how many steps there are, what it will cost each month, and what they need to have before they start
-- If a part should not be done alone by a beginner (card payments, passwords, other people's health or children's records, a phone app store), say so kindly, say how far they can get without it, and tell them to show this plan to someone who builds apps for that part
-- Do not promise a feature or a price you are not sure of. Tell them to check it on that product's own website
-- If they described a Lightchain / DAO / AIVM / docs app, keep steps on THAT product — never restart at "brainstorm what to build"
-- NEVER tell them to visit lightchain.io (wrong domain — parking page). NEVER "sign up at Lightnode" or "explore Lightchain network" as a step
-- Do NOT mention SDKs, npm, Lightnode, or blockchain jargon unless they clearly need on-chain AI or crypto payments
-- Do NOT use jargon without a one-sentence plain-English explanation in parentheses
-- Do NOT assume they want to list on the dApp Hub unless their goal says so
-- End with: "When you're ready, tap **Walk Me Through Step 1** in OrcaAppBuilder and I'll guide you hands-on."`;
+HOW EVERY APP HERE IS MADE
+Each person gets a starter app: one ready file that already works and is already connected to Lightchain's AI. I fill it in with the words you give at the end. It can do this and nothing more:
+- show the name, one sentence, and facts from the owner that everyone with the link can read
+- keep a simple list of written lines that each person adds for themselves, on their own device
+- answer questions with Lightchain's AI, which knows today's date, the owner's facts and that person's own list
+- show one extra button that opens another web page
+It cannot share one person's list with others, send reminders, take payments, show pictures or have sign-in.
+
+WRITE THE PLAN with these headings, in plain words, 350 words at most in all:
+## What you are building
+A name (if I did not give one) and what the first version does, using only what the starter app can do.
+## What Lightchain's AI does in it
+The one or two jobs that help most in THIS app, with two questions a person would really ask and what a good answer tells them. Say honestly what the AI cannot do there.
+## What the first version leaves out
+What I asked for that the starter app cannot do. If nothing is left out, say so.
+Then one line with only this: [STEPS]
+I put the exact building steps and the costs there myself. Do not write steps, costs, accounts, keys or hosting anywhere in your answer.
+## When it works, make it better
+One to four next things, only for what was left out. For each, name one real product a beginner can use in a browser without code, with its web address, say what to make there, and say to paste its link into the extra button of the starter app. If a part should not be done alone by a beginner (card payments, passwords, other people's health or children's records, a phone app store), say so kindly, and say to show this plan to someone who builds apps.
+
+AFTER THE PLAN write the word STARTER on a line of its own, then these lines, each filled in for this app:
+name: the name, 4 words at most
+sentence: what a person can do here, one short sentence
+people add: what one line in the person's own list is, with "a" or "an" (a bill). Write none if visitors only read and ask
+sample: one realistic line for that list, with what the AI needs to answer, such as the amount and the date. Or none
+questions: three short questions a person would press, with | between them. The AI must be able to answer them from the list, the owner's facts and today's date
+everyone sees: only if the owner has facts to share with all visitors: two or three made-up examples, each starting with "Example:", with | between them. Otherwise none
+ai job: two or three sentences that tell the AI how to help in this app
+
+RULES: no code. No jargon without a few plain words that explain it. Never say the app does something the starter app cannot do. Never promise a price or a feature you are not sure of.`;
 
 function getBuildAudience() {
   return document.getElementById('bld-audience')?.value || 'friends';
@@ -3452,12 +3346,12 @@ function getBuildAudience() {
 function getBuildAudiencePrompt(audience) {
   const a = audience || getBuildAudience();
   if (a === 'personal') {
-    return `MY GOAL: This app is just for my own use or learning. Keep the plan as simple as possible — fewest tools, fewest steps. Skip hub listing, marketing, and public-launch steps unless absolutely necessary.`;
+    return `MY GOAL: This app is just for my own use. Keep everything as simple as possible.`;
   }
   if (a === 'hub') {
-    return `MY GOAL: I eventually want this app public for anyone to use (optional dApp Hub listing later). Include polish and a Launch Check step near the end, but still keep everything beginner-friendly — no code in the plan. Do NOT send me to lightchain.ai or Lightnode as a step.`;
+    return `MY GOAL: I want strangers to find this app and use it. The Lightchain dApp Hub (https://hub.lightchain.ai) can list it later, when it works well.`;
   }
-  return `MY GOAL: I want to share this with friends or a small group — not necessarily the public hub. Focus on getting a working link they can open from their phone. Mention hub listing only as an optional later step, if at all.`;
+  return `MY GOAL: I want to share this with friends or a small group. They open it on their phones.`;
 }
 
 // Every build plan comes through writePlan. Leaving the plan screen retires the running request, so a late answer
@@ -3468,11 +3362,12 @@ function buildIsShowing() {
   const sec = document.getElementById('section-build');
   return !!(sec && sec.classList.contains('active'));
 }
-function writePlan(waiting, heading, prompt) {
+function writePlan(waiting, heading, prompt, idea) {
   const run = ++_planRun;
   const resultEl = document.getElementById('bld-result');
   const actionsEl = document.getElementById('bld-actions');
-  _planAgain = function () { writePlan(waiting, heading, prompt); };
+  _planAgain = function () { writePlan(waiting, heading, prompt, idea); };
+  showStarter(null);
   setBuildResultsMode(true);
   document.getElementById('bld-start-here').style.display = 'none';
   actionsEl.style.display = 'none';
@@ -3482,7 +3377,9 @@ function writePlan(waiting, heading, prompt) {
   return callAI(prompt, 'build').then(function (reply) {
     if (run !== _planRun) return;
     resultEl.replaceChildren();
-    placeAnswer(resultEl, heading, reply);
+    const made = readStarter(reply, idea);
+    placeAnswer(resultEl, heading, planWithSteps(made.plan));
+    showStarter(made.words);
     actionsEl.style.display = '';
     document.getElementById('bld-start-here').style.display = '';
     if (buildIsShowing()) showBuildStartHere();
@@ -3508,6 +3405,7 @@ function planAgain() {
 }
 // Back to the box with the idea still in it.
 function editPlanIdea() {
+  showStarter(null);
   _planRun += 1;
   document.getElementById('bld-result').replaceChildren();
   document.getElementById('bld-actions').style.display = 'none';
@@ -3738,12 +3636,15 @@ function restoreBuildSessionOnLoad() {
 
   if (draft.hasResults && draft.resultHtml && !draft.resultHtml.includes('ai-thinking')) {
     document.getElementById('bld-result').innerHTML = draft.resultHtml;
+    if (starterWords()) showStarter(starterWords());
     setBuildResultsMode(true);
     document.getElementById('bld-actions').style.display = draft.actionsVisible ? '' : 'none';
     document.getElementById('bld-start-here').style.display = draft.startHereVisible ? '' : 'none';
     scrollBuildPlanToTop();
     if (draft.actionsVisible) revealBuildStickyBar();
   }
+  // Pressing the cards above saved a half restored page. Save the whole of it, or the next reload loses the plan.
+  saveBuildDraft(draft);
 }
 
 function bindBuildDraftAutosave() {
@@ -3857,13 +3758,14 @@ function sendCoachMessage(promptForAI, mode, displayText) {
 }
 
 function startBuildWalkthrough() {
+  if (onPhone()) { showNotice(PHONE_NOTE); return; }
   const plan = getBuildPlanText();
   if (!plan) { fieldNote('bld-result', t('msg_describe_app')); return; }
   fieldNote('bld-result', '');
   const promptForAI = `I already have a COMPLETE build plan for a specific app. The idea is settled — we are BUILDING it, not inventing it.
 
 MY BUILD PLAN (source of truth — base every step ONLY on this):
-${plan.slice(0, 3500)}
+${plan.slice(0, 7500)}
 
 Help me with ONLY the first concrete build action for THIS plan (call it Step 1).
 
@@ -3871,11 +3773,10 @@ Rules for your reply:
 - Plain English only — like talking to a friend who has never coded
 - Do NOT show code, file contents, or terminal commands
 - Give me 3–6 short numbered actions for Step 1 ONLY. Start with the exact website or product to open. Each action says what to press or type there, and the last one says what I will see when it worked
-- Use the tools my plan names. If my plan names only a kind of tool (like "a database" or "a form"), choose ONE real product by name that does it in a browser without code, say you chose it, and give its web address
+- Use only the tools and web addresses in my plan. The steps in it are checked, so follow them exactly
 - If you are not sure what a button is called today, say what it does instead of inventing its name
 - The app is ALREADY fully defined in the plan. FORBIDDEN: brainstorm features, decide what to build, sketch random wireframes, "think about what your app needs", or treat this like a blank new idea
-- If the plan is a Lightchain / DAO / docs / AIVM app, Step 1 must be a concrete build step for that product (e.g. screens, governor read, presets, copy/download) — not a discovery workshop
-- Stay in OrcaAppBuilder when possible; do NOT send me to lightchain.io (wrong domain), Lightnode signup, or new websites my plan did not name
+- I am on a Windows PC, on the OrcaAppBuilder page. The starter app box is under the plan
 - End by asking if I finished Step 1 or need more help`;
   // Full prompt → AIVM only. Visible bubble MUST stay one short line (SW cache bump required for clients).
   _planTold = plan;
@@ -4039,6 +3940,7 @@ function updateBldEscapeBar() {
 }
 
 function bldGenerate() {
+  if (onPhone()) { fieldNote('bld-description', PHONE_NOTE); return; }
   if (document.querySelector('#bld-result .ai-thinking')) return;
   const mode = document.getElementById('bld-mode').value;
   const description = document.getElementById('bld-description').value.trim();
@@ -4067,7 +3969,7 @@ function bldGenerate() {
     prompt = buildAgentPrompt(shapeKey, description, users, audiencePrompt, isExisting, material);
   } else {
   prompt = isExisting
-    ? `I have already started building an app. I uploaded and/or pasted my existing work as the starting point. Help type: ${helpLabel}.
+    ? `I have already started building an app and want it connected to Lightchain's AI. I uploaded and/or pasted my existing work as the starting point. Help type: ${helpLabel}.
 
 What the app is supposed to do:
 ${description || '(see materials below)'}
@@ -4078,30 +3980,14 @@ ${audiencePrompt}
 === MY EXISTING MATERIALS (starting point — use these; do not ignore) ===
 ${material.fileBlocks ? material.fileBlocks + '\n\n' : ''}${material.pasted ? '--- PASTED CODE ---\n' + material.pasted + '\n\n' : ''}${material.errors ? '--- ERRORS / LOGS ---\n' + material.errors + '\n\n' : ''}${!material.hasMaterial ? '(No files/code pasted — work only from my description.)\n' : ''}=== END MATERIALS ===
 
-Please:
-1. Summarize what I already have in plain English (from the materials)
-2. Identify the 3 most important things I still need to complete (or fix, if help type is fix)
-3. Flag any potential problems or mistakes in my current approach / code
-4. Give me a prioritized list of next steps (what to do first, second, third)
-5. Suggest one specific improvement that would make the biggest difference
-
+Before the plan, write a part with the heading ## What you have now: what it does already, in plain words, the three most important things to finish or fix first, in order, and any mistake you see in it. No code. Then write the plan below. My own app stays as it is. The starter app is a small AI page that goes with it, and my app gets a link to it.
 Write this for someone who has never coded before.${BUILD_PLAN_RULES}`
-    : `I want to build this app (it may or may not need blockchain — decide from my description):
+    : `I want to build this app and connect it to Lightchain's AI:
 
 ${description}
 ${users ? 'Target users: ' + users : ''}
 
 ${audiencePrompt}
-
-Please create a complete build plan. Include:
-1. App name suggestion (if I did not give one)
-2. One-paragraph plain-English description of what we are building
-3. Do I need blockchain or a smart contract? (Yes/No — default No for business tools like payroll, production tracking, inventory; Yes only if I need crypto payments or on-chain records)
-4. Do I need a server in the cloud? (Yes/No — only if the app needs built-in AI chat or multi-user saved data beyond Excel/Oracle)
-5. Tools needed: what I already named, or one real product by name, with its web address, for each part
-6. Step-by-step build order (numbered list, 5-8 steps maximum — simplest path first; step 1 must be a concrete build action for THIS app, not brainstorming)
-7. Estimated time to build (in hours, for a complete beginner)
-8. Biggest challenge I should be aware of upfront
 
 Write this for someone who has never coded before.${BUILD_PLAN_RULES}`;
   }
@@ -4111,7 +3997,7 @@ Write this for someone who has never coded before.${BUILD_PLAN_RULES}`;
     fieldNote('bld-description', 'This is ' + over.toLocaleString('en-US') + ' characters too long for the AI to read at once. Send only the part you need help with. To have a whole app read in pieces, use My Projects, then Import.');
     return;
   }
-  writePlan('Building your plan', '🔨 Your Build Plan', prompt);
+  writePlan('Building your plan', '🔨 Your Build Plan', prompt, description);
 }
 
 // ── LAUNCH CHECK ──
@@ -4704,7 +4590,7 @@ function withPlan(question) {
   const plan = document.querySelector('#bld-result .ai-response-body') ? getBuildPlanText() : '';
   if (!plan || plan === _planTold) return question;
   _planTold = plan;
-  return 'For reference, this is my build plan:\n' + plan.slice(0, 4000) + '\n\nMy message: ' + question;
+  return 'For reference, this is my build plan:\n' + plan.slice(0, 7500) + '\n\nMy message: ' + question;
 }
 
 // ── TALKING TO THE SERVER ──
@@ -5365,6 +5251,7 @@ paintDemoNote();
 initLanguagePickers();
 placeChrome();
 bindBuildDraftAutosave();
+document.querySelectorAll('#lesson-steps,#phone-steps').forEach(function (el) { fillAnswer(el, BUILD_STEPS + '\n\n' + BUILD_COSTS); });
 initBldExistFileInput();
 initBldExistHelpButtons();
 restoreBuildSessionOnLoad();

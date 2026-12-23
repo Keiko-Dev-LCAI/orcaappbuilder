@@ -18,6 +18,13 @@ for (const name in want) {
   if (process.argv[2] === 'write') html = html.replace(tag, '$1?v=' + want[name] + '"');
   else { bad++; console.log('FAIL ' + name + ' has the mark ' + now + ' and needs ' + want[name]); }
 }
+// The starter app is a file people download, so it needs a mark as well.
+const fileMark = mark(['starter/main.py']);
+const card = /(id="starter-card" data-file=")([^"]*)"/;
+if ((html.match(card) || [])[2] !== fileMark) {
+  if (process.argv[2] === 'write') html = html.replace(card, '$1' + fileMark + '"');
+  else { bad++; console.log('FAIL starter/main.py needs the mark ' + fileMark); }
+}
 if (process.argv[2] === 'write') fs.writeFileSync(path.join(root, 'index.html'), html);
 console.log(bad ? 'VERSIONS FAILED' : 'VERSIONS OK');
 process.exit(bad ? 1 : 0);
